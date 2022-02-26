@@ -1,11 +1,11 @@
 ### Instructions for setting up a v2.10.0 software area
-25-Feb-2022 - Work in progress (the following steps have been verified to work)
+26-Feb-2022 - Work in progress (the following steps have been verified to work)
 
 &#x1F53A;Please Note:&#x1F53A; as of 25-Feb, these instructions have been updated to use the _daqconf_ repo for configuration generation.  Also, they include a note on how to create a software area on a CS8 node (_hint:_ use the yy-mm-dd-**cs8** nightly build identifier).
 
 [Here are some reference links: [v2.10.0 tag collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk/edit#gid=255871091), [NP04 computer inventory](https://twiki.cern.ch/twiki/bin/view/CENF/ComputerAssignments), [Working Group task lists](https://docs.google.com/spreadsheets/d/1q-aWGE42HWq0U6Cns2xQfGpxpBKQsgCIF8KxFdRsa5s/edit#gid=1702633254)]
 
-1. create a new software area based on the 25-Feb release (see step 1.iv for the exact `dbt-create` command to use)
+1. create a new software area based on the 26-Feb release (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
    1. If you are using one of the _np04daq_ computers, enable the web proxy:
@@ -17,7 +17,7 @@
       cd <directory_above_where_you_want_the_new_v2.10_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt dunedaq-v2.9.0
-      dbt-create.sh -c -n N22-02-25 <work_dir>  # or dbt-create.sh -c -n N22-02-25-cs8 <work_dir>
+      dbt-create.sh -c -n N22-02-26 <work_dir>  # or dbt-create.sh -c -n N22-02-26-cs8 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -46,7 +46,7 @@
    ```
    dbt-workarea-env
    dbt-build.py
-   cd sourcecode/integrationtest ; pip install -U . ; cd ..
+   cd sourcecode/integrationtest ; pip install -U . ; cd ../..
 
    ```
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
