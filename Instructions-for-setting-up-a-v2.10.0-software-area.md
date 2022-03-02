@@ -1,11 +1,13 @@
 ### Instructions for setting up a v2.10.0 software area
-01-Mar-2022 - Work in progress (the following steps have been verified to work)
+02-Mar-2022 - Work in progress (the following steps have been verified to work)
+
+&#x1F53A;These instructions are in flux&#x1F53A; as ongoing changes are pushed to the _develop_ branches in various repositories. The "build" parts of this have been demonstrated to work as of 16:10 02-March, Chicago time.
 
 &#x1F53A;Please Note:&#x1F53A; as of 25-Feb, these instructions have been updated to use the _daqconf_ repo for configuration generation.  Also, they include a note on how to create a software area on a CS8 node (_hint:_ use the yy-mm-dd-**cs8** nightly build identifier).
 
 [Here are some reference links: [v2.10.0 tag collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk/edit#gid=255871091), [NP04 computer inventory](https://twiki.cern.ch/twiki/bin/view/CENF/ComputerAssignments), [Working Group task lists](https://docs.google.com/spreadsheets/d/1q-aWGE42HWq0U6Cns2xQfGpxpBKQsgCIF8KxFdRsa5s/edit#gid=1702633254)]
 
-1. create a new software area based on the 01-Mar release (see step 1.iv for the exact `dbt-create` command to use)
+1. create a new software area based on the 02-Mar release (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
    1. If you are using one of the _np04daq_ computers, enable the web proxy:
@@ -17,7 +19,7 @@
       cd <directory_above_where_you_want_the_new_v2.10_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt dunedaq-v2.9.0
-      dbt-create.sh -c -n N22-03-01 <work_dir>  # or dbt-create.sh -c -n N22-03-01-cs8 <work_dir>
+      dbt-create.sh -c -n N22-03-02 <work_dir>  # or dbt-create.sh -c -n N22-03-02-cs8 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -35,7 +37,19 @@
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
+            git clone https://github.com/DUNE-DAQ/appfwk.git -b develop
             git clone https://github.com/DUNE-DAQ/daqconf.git -b develop
+            git clone https://github.com/DUNE-DAQ/daqdataformats.git -b develop
+            git clone https://github.com/DUNE-DAQ/detdataformats.git -b develop
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b kbiery/new_hdf5_attributes
+            git clone https://github.com/DUNE-DAQ/hdf5libs.git -b develop
+            git clone https://github.com/DUNE-DAQ/readoutlibs.git -b develop
+            git clone https://github.com/DUNE-DAQ/readoutmodules.git -b develop
+            git clone https://github.com/DUNE-DAQ/timing.git -b develop
+            git clone https://github.com/DUNE-DAQ/timinglibs.git -b develop
+            git clone https://github.com/DUNE-DAQ/trigger.git -b develop
+            git clone https://github.com/DUNE-DAQ/triggeralgs.git -b develop
+            git clone https://github.com/DUNE-DAQ/utilities.git -b develop
             cd ..
         fi
 
@@ -43,6 +57,10 @@
 1. setup the work area and build the software
    ```
    dbt-workarea-env
+   cd sourcecode
+   sed -i 's/"flxlibs" "hdf5libs" "dfmodules/"flxlibs" "dfmodules/' dbt-build-order.cmake
+   sed -i 's/"timinglibs" "trigger"/"timinglibs" "hdf5libs" "trigger"/' dbt-build-order.cmake
+   cd ..
    dbt-build.py
 
    ```
