@@ -36,7 +36,6 @@
         else
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/daqconf.git -b develop
-            cd daqconf; git checkout tp_frag_config_fixes; cd .. # this command may fail once the branch is merged, but that will be OK since the changes will be on the develop branch
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             cd dfmodules; git checkout kbiery/new_hdf5_attributes; cd .. # this command may fail once the branch is merged, but that will be OK since the changes will be on the develop branch
             git clone https://github.com/DUNE-DAQ/trigger.git -b develop
