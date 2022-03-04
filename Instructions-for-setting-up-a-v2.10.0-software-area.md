@@ -16,8 +16,8 @@
       ```
       cd <directory_above_where_you_want_the_new_v2.10_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-      setup_dbt dunedaq-v2.9.0
-      dbt-create.sh -c -n N22-03-04 <work_dir>  # or dbt-create.sh -c -n N22-03-04-cs8 <work_dir>
+      setup_dbt v4.1.4  # or setup_dbt latest
+      dbt-create.py -c -n N22-03-04 <work_dir>  # or dbt-create.py -c -n N22-03-04-cs8 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -108,7 +108,7 @@ It is also possible to monitor the system using a [graphic interface](https://gi
 ### Steps to enable and view TRACE debug messages 
 
 Here are suggested steps for enabling and viewing debug messages in the TRACE memory buffer:
-* set up your software area, if needed (e.g. `cd <work_dir>; source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh; setup_dbt dunedaq-v2.9.0; dbt-workarea-env`)
+* set up your software area, if needed (e.g. `cd <work_dir>; source ./dbt-env.sh ; dbt-workarea-env`)
 * `export TRACE_FILE=$DBT_AREA_ROOT/log/${USER}_dunedaq.trace`
    * this tells TRACE which file on disk to use for its memory buffer, and in this way, enables TRACE in your shell environment and in subsequent runs of the system with `nanorc`.
 * run the application using the `nanorc` commands described above
