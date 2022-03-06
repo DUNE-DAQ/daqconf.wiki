@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.10.0 software area
-04-Mar-2022 - Work in progress (the following steps have been verified to work)
+05-Mar-2022 - Work in progress (the following steps have been verified to work)
 
 &#x1F53A;Please Note:&#x1F53A; as of 25-Feb, these instructions have been updated to use the _daqconf_ repo for configuration generation.  Also, they include a note on how to create a software area on a CS8 node (_hint:_ use the yy-mm-dd-**cs8** nightly build identifier).
 
@@ -38,7 +38,8 @@
             git clone https://github.com/DUNE-DAQ/daqconf.git -b develop
             git clone https://github.com/DUNE-DAQ/daqdataformats.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
-            cd dfmodules; git checkout kbiery/new_hdf5_attributes; cd .. # this command may fail once the branch is merged, but that will be OK since the changes will be on the develop branch
+            git clone https://github.com/DUNE-DAQ/dqm.git -b develop
+            git clone https://github.com/DUNE-DAQ/hdf5libs.git -b develop
             cd ..
         fi
 
