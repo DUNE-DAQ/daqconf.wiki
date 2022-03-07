@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.10.0 software area
-05-Mar-2022 - Work in progress (the following steps have been verified to work)
+07-Mar-2022 - Work in progress (the following steps have been verified to work)
 
 &#x1F53A;Please Note:&#x1F53A; as of 25-Feb, these instructions have been updated to use the _daqconf_ repo for configuration generation.  Also, they include a note on how to create a software area on a CS8 node (_hint:_ use the yy-mm-dd-**cs8** nightly build identifier).
 
@@ -37,9 +37,15 @@
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/daqconf.git -b develop
             git clone https://github.com/DUNE-DAQ/daqdataformats.git -b develop
+            git clone https://github.com/DUNE-DAQ/detdataformats.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/dqm.git -b develop
+            git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b develop
+            git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop
             git clone https://github.com/DUNE-DAQ/hdf5libs.git -b develop
+            git clone https://github.com/DUNE-DAQ/readoutlibs.git -b develop
+            git clone https://github.com/DUNE-DAQ/readoutmodules.git -b develop
+            git clone https://github.com/DUNE-DAQ/sspmodules.git -b develop
             cd ..
         fi
 
