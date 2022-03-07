@@ -43,6 +43,8 @@
             git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b develop
             git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop
             git clone https://github.com/DUNE-DAQ/hdf5libs.git -b develop
+            git clone https://github.com/DUNE-DAQ/ipm.git -b develop
+            git clone https://github.com/DUNE-DAQ/networkmanager.git -b develop
             git clone https://github.com/DUNE-DAQ/readoutlibs.git -b develop
             git clone https://github.com/DUNE-DAQ/readoutmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/sspmodules.git -b develop
