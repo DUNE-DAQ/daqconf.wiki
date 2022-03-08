@@ -48,6 +48,8 @@
 1. setup the work area and build the software
    ```
    dbt-workarea-env
+   git clone https://github.com/DUNE-DAQ/nanorc.git -b develop
+   cd nanorc ; pip install -U . ; cd ..
    dbt-build.py
 
    ```
