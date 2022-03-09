@@ -21,17 +21,17 @@ daq_module = DAQModule(plugin, conf, extra_commands, connections, name)
 Where:
  - `plugin` is the string of the name of the C++ plugin,
  - `conf` is the configuration that has been filled from a `moo` configuration schema,
- - `extra_commmands` is a dictionary containing extra commands,
- - `connections` is a dictionary of the connections to other DAQModule,
- - `name` can generally be omitted.
+ - `extra_commmands` is currently unused,
+ - `connections` is a dictionary of the connections to other DAQModules,
+ - `name` is the name of the module by which other modules and commands will refer to it
 
 If you have written the C++ code, then the first 2 arguments should be relatively simple to figure out.
 
-The `extra_commands` will be described later.
-
 ### DAQModule connections
 
-For `connections`, let's have a look at an example (this particular code is in [trigger_gen.py](https://github.com/DUNE-DAQ/daqconf/blob/develop/python/daqconf/apps/trigger_gen.py#L93=L96)):
+We make entries in the `connections` dictionary only for _outgoing_ connections from the module. Each incoming connection to the module either comes from an outgoing connection of another module, or from another application, in which case it's defined by an incoming endpoint (see below).
+
+Let's have a look at an example (this particular code is in [trigger_gen.py](https://github.com/DUNE-DAQ/daqconf/blob/develop/python/daqconf/apps/trigger_gen.py#L93=L96)):
 ```
 heartbeatmaker = DAQModule(
   name = 'heartbeatmaker',
@@ -40,7 +40,7 @@ heartbeatmaker = DAQModule(
   connections = {'tpset_sink': Connection(f"zip_region0.input")}
 )
 ```
-The dictionary key is the name of the queue in the plugin C++ code, so for example `tpset_sink`, one can see that in [`FakeTPCreatorHeartbeatMaker.cxx`](https://github.com/DUNE-DAQ/trigger/blob/develop/plugins/FakeTPCreatorHeartbeatMaker.cpp#L34) has:
+ The dictionary key is the name of the queue in the plugin C++ code, so for example `tpset_sink`, one can see that in [`FakeTPCreatorHeartbeatMaker.cxx`](https://github.com/DUNE-DAQ/trigger/blob/develop/plugins/FakeTPCreatorHeartbeatMaker.cpp#L34) has:
 ```
 m_output_queue.reset(new sink_t(appfwk::queue_inst(iniobj, "tpset_sink")));
 ```
@@ -53,10 +53,12 @@ Connection parameters are as follow:
 connection = Connection(to, queue_kind, queue_capacity, queue_name, toposort)
 ```
  - `to`: The name of the DAQModule to which this queue goes and the name of the queue, separated by a dot. In the above example, `zip_region0.input` means that there is a DAQModule of name `zip_region0` in the same `App`, that is initiating a queue as such: `appfwk::queue_inst(ini, "input")`,
- - `queue_kind`: this is the kind of queue, by default, it's `FollyMPMCQueue`, but it could be `FollySPSCQueue` or other (TODO which exactly?),
+ - `queue_kind`: this is the kind of queue, by default, it's `FollyMPMCQueue`, but it could be `FollySPSCQueue` or `StdDeQueue`,
  - `queue_capacity`: how big the queue is, by default 1,000,
- - `queue_name`: the name of the queue,
- - `toposort`: whether this queue is going to be used to generate a `DiGraph` of the `App` (we will see that later in more details).
+ - `queue_name`: the name of the queue. By default this is formed automatically by the configuration generation code, but some modules rely explicitly on the queue "inst", so this option is sometimes needed,
+ - `toposort`: whether this queue is going to be used in the calculation of module start order for the application. Modules are created from downstream to upstream, based on the flow of data in queues. But there may be cycles in this graph. If so, you should set `toposort=False` on the connection that should not be considered in the downstream-to-upstream calculation
+
+Typically you will only need to specify the `to` argument.
 
 ## ModuleGraph
 Once you have created all your DAQModules, you need to "compose" them to form an `App`. To do that, you should initiate a ModuleGraph from them. The ModuleGraph is defined [here](https://github.com/DUNE-DAQ/appfwk/blob/develop/python/appfwk/app.py#L5) and available after the following import:
