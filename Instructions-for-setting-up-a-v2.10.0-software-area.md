@@ -39,6 +39,7 @@
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/lbrulibs.git -b develop
             git clone https://github.com/DUNE-DAQ/erskafka.git -b develop
+            git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop
             cd ..
         fi
 
