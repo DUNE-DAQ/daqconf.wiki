@@ -36,6 +36,7 @@
         else
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/daqconf.git -b develop
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/lbrulibs.git -b develop
             git clone https://github.com/DUNE-DAQ/erskafka.git -b develop
             cd ..
