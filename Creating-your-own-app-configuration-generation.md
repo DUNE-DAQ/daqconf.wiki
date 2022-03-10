@@ -141,13 +141,12 @@ The keys of this dictionary are strings that are of the form `upstream_app.endpo
 ```
 system.app_connections["app_name.endpoint_name"] = AppConnection(nwmgr_connection, receivers, topics, msg_type, msg_module_name, use_nwqa)
 ```
-TODO: check that
  - `nwmgr_connection` is the name of the network manager connection,
  - `receivers` is a list of receivers, of the form `app_name.endpoint_name`,
  - `topics` is a list of topics in case the connection should be pub/sub,
- - `msg_type` is the C++ class of the objects that are passed (optional),
- - `msg_module_name` is the name of the C++ plugin that is created to on the receiving end,
- - `use_nwqa` is a boolean to use network queue adapter.
+ - `msg_type` is the C++ class of the objects that are passed, to be passed when the connection uses `QueueToNetwork`/`NetworkToQueue`
+ - `msg_module_name` is the name of the C++ plugin that holds the `QueueToNetwork`/`NetworkToQueue` logic for this object type (if required)
+ - `use_nwqa` is unused - whether to use `QueueToNetwork`/`NetworkToQueue` is determined by whether the application endpoints connect to an internal queue, or directly into a module
 
 ## Connecting fragment producers to dataflow App
 The dataflow App is responsible for passing the data request to the various fragment producers, and writing out this data. To connect the fragment producer to the dataflow App, simply use:
@@ -160,11 +159,11 @@ from daqconf.core.fragment_producers import connect_all_fragment_producers
 ```
 
 ## Telling the MLT which fragment producers exist
-The ModuleLevelTrigger (MLT) needs to know which fragment producers exist to create TriggerDecision, for that, there needs to be an additionnal step after all the fragment producers are created to modify the MLT. This is done in [here](https://github.com/DUNE-DAQ/daqconf/blob/develop/python/daqconf/core/fragment_producers.py#L37), and is available from:
+The ModuleLevelTrigger (MLT) needs to know which fragment producers exist to create TriggerDecision, for that, there needs to be an additional step after all the fragment producers are created to modify the MLT. This is done in [here](https://github.com/DUNE-DAQ/daqconf/blob/develop/python/daqconf/core/fragment_producers.py#L37), and is available from:
 ```
 set_mlt_links(system, mlt_app_name)
 ```
-where the `mlt_app_name` is the app which has the `MLT` `DAQModule`. This function is available after the following import:
+where the `mlt_app_name` is the app which has the `mlt` `DAQModule`. This function is available after the following import:
 ```
 from daqconf.core.fragment_producers import set_mlt_links
 ```
