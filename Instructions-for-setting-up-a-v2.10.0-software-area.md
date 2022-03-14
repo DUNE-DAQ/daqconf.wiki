@@ -46,7 +46,6 @@
    ```
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
    * e.g. `curl -o frames.bin -O https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download`
-   * if you want to test with TPs, choose files as described ([here](https://github.com/DUNE-DAQ/readoutmodules#enabling-the-software-tpg))
 1. `daqconf_multiru_gen --host-ru localhost <other_options> <subdir name to use for generated config files>`
    * e.g. `daqconf_multiru_gen --host-ru localhost --latency-buffer-size 200000 -d ./frames.bin -o . -s 10 mdapp_5proc`
 1. `nanorc <config name> boot init conf start <run number> wait 60 stop scrap terminate`
