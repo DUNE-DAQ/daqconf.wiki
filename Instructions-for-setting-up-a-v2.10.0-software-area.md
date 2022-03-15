@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.10.0 software area
-13-Mar-2022 - Work in progress (the following steps have been verified to work)
+15-Mar-2022 - Work in progress (the following steps have been verified to work)
 
 [Here are some reference links: [v2.10.0 tag collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk/edit#gid=255871091), [v2.10.0 testing spreadsheet](https://docs.google.com/spreadsheets/d/1RWYkr01rELXjkr_CxNu47nuu-0s8uWkBFMjRt2CMK9k/edit#gid=641992019), [NP04 computer inventory](https://twiki.cern.ch/twiki/bin/view/CENF/ComputerAssignments), [Working Group task lists](https://docs.google.com/spreadsheets/d/1q-aWGE42HWq0U6Cns2xQfGpxpBKQsgCIF8KxFdRsa5s/edit#gid=1702633254)]
 
@@ -33,7 +33,7 @@
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/daqconf.git -b v5.0.1
+            git clone https://github.com/DUNE-DAQ/daqconf.git -b v5.0.2
             cd ..
         fi
 
