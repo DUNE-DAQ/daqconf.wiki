@@ -1,7 +1,7 @@
 ### Instructions for setting up a v2.10.1 software area
 24-Mar-2022 - Work in progress (the following steps have been verified to work)
 
-[Here are some reference links: [v2.10.1 tag collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk/edit#gid=255871091), [Github Project(Beta) View of 2.10.1 Issues](https://github.com/orgs/DUNE-DAQ/projects/5/views/3)], [NP04 computer inventory](https://twiki.cern.ch/twiki/bin/view/CENF/ComputerAssignments)
+[Here are some reference links: [v2.10.1 tag collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk/edit#gid=255871091), [Github Project(Beta) View of 2.10.1 Issues](https://github.com/orgs/DUNE-DAQ/projects/5/views/3), [NP04 computer inventory](https://twiki.cern.ch/twiki/bin/view/CENF/ComputerAssignments)
 
 &#x1F53A;Please Note:&#x1F53A; For this patch release, we will use branches in the relevant repositories with a branch name of "_patch/v2.10.1_".  The branch-point for these branches should be the _dunedaq-v2.10.0_ tag.  If the changes have already been committed to the _develop_ branch, they should be cherry-picked into the _patch/v2.10.1_ branch.  And, when the time comes for new tags, please tag the code on the _patch/v2.10.1_ branches.
 
