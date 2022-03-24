@@ -3,6 +3,8 @@
 
 [Here are some reference links: [v2.10.1 tag collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk/edit#gid=255871091), [NP04 computer inventory](https://twiki.cern.ch/twiki/bin/view/CENF/ComputerAssignments), [Github Project(Beta) View of 2.10.1 Issues](https://github.com/orgs/DUNE-DAQ/projects/5/views/3)]
 
+&#x1F53A;Please Note:&#x1F53A; For this patch release, we will use branches in the relevant repositories with a branch name of "_patch/v2.10.1_".  The branch-point for these branches should be the _dunedaq-v2.10.0_ tag.  If the changes have already been committed to the _develop_ branch, they should be cherry-picked into the _patch/v2.10.1_ branch.  And, when the time comes for new tags, please tag the code on the _patch/v2.10.1_ branches.
+
 1. create a new software area based on the dunedaq-v2.10.0 release (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
