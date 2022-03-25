@@ -35,11 +35,13 @@
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/daqconf.git -b develop  # branch coming soon
+            git clone https://github.com/DUNE-DAQ/daqconf.git -b patch/v2.10.1
             git clone https://github.com/DUNE-DAQ/dqm.git -b dunedaq-v2.10.0  # branch coming soon
             git clone https://github.com/DUNE-DAQ/hdf5libs.git -b dunedaq-v2.10.0  # branch coming soon
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b dunedaq-v2.10.0  # branch coming soon
+            git clone https://github.com/DUNE-DAQ/daqdataformats.git -b dunedaq-v2.10.0  # branch coming soon
             git clone https://github.com/DUNE-DAQ/timinglibs.git -b patch/v2.10.1
-            git clone https://github.com/DUNE-DAQ/trigger.git -b develop
+            git clone https://github.com/DUNE-DAQ/trigger.git -b patch/v2.10.1
             cd ..
         fi
 
