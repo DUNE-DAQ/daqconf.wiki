@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.10.1 software area
-24-Mar-2022 - Work in progress (the following steps have been verified to work)
+25-Mar-2022 - Work in progress (the following steps have been verified to work)
 
 [Here are some reference links: [v2.10.1 tag collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk/edit#gid=255871091), [Github Project(Beta) View of 2.10.1 Issues](https://github.com/orgs/DUNE-DAQ/projects/5/views/3), [NP04 computer inventory](https://twiki.cern.ch/twiki/bin/view/CENF/ComputerAssignments)
 
@@ -35,11 +35,11 @@
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/daqconf.git -b dunedaq-v2.10.0  # branch coming soon
+            git clone https://github.com/DUNE-DAQ/daqconf.git -b develop  # branch coming soon
             git clone https://github.com/DUNE-DAQ/dqm.git -b dunedaq-v2.10.0  # branch coming soon
             git clone https://github.com/DUNE-DAQ/hdf5libs.git -b dunedaq-v2.10.0  # branch coming soon
-            git clone https://github.com/DUNE-DAQ/timinglibs.git -b dunedaq-v2.10.0  # branch coming soon
-            git clone https://github.com/DUNE-DAQ/trigger.git -b dunedaq-v2.10.0  # branch coming soon
+            git clone https://github.com/DUNE-DAQ/timinglibs.git -b patch/v2.10.1
+            git clone https://github.com/DUNE-DAQ/trigger.git -b develop
             cd ..
         fi
 
