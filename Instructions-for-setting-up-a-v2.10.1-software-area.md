@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.10.1 software area
-28-Mar-2022 - Work in progress (the following steps have been verified to work)
+29-Mar-2022 - Work in progress (the following steps have been verified to work)
 
 [Here are some reference links: [v2.10.1 tag collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk/edit#gid=255871091), [Github Project(Beta) View of 2.10.1 Issues](https://github.com/orgs/DUNE-DAQ/projects/5/views/3), [NP04 computer inventory](https://twiki.cern.ch/twiki/bin/view/CENF/ComputerAssignments)
 
@@ -17,7 +17,7 @@
       cd <directory_above_where_you_want_the_new_v2.10_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt dunedaq-v2.10.0
-      dbt-create.py -c dunedaq-v2.10.0-c7 <work_dir>  # or dbt-create.py -c dunedaq-v2.10.0-cs8 <work_dir>
+      dbt-create.py -c dunedaq-v2.10.1-c7 <work_dir>  # or dbt-create.py -c dunedaq-v2.10.1-cs8 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -35,13 +35,7 @@
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/daqconf.git -b v5.0.3  # patch/v2.10.1
-            git clone https://github.com/DUNE-DAQ/dqm.git -b v1.3.3  # patch/v2.10.1
-            git clone https://github.com/DUNE-DAQ/hdf5libs.git -b v2.1.0  # patch/v2.10.1
-            git clone https://github.com/DUNE-DAQ/dfmodules.git -b v2.5.2  # patch/v2.10.1
-            git clone https://github.com/DUNE-DAQ/daqdataformats.git -b v3.3.2  # patch/v2.10.1
-            git clone https://github.com/DUNE-DAQ/timinglibs.git -b v1.6.3  # patch/v2.10.1
-            git clone https://github.com/DUNE-DAQ/trigger.git -b v1.3.2  # patch/v2.10.1
+            git clone https://github.com/DUNE-DAQ/daqconf.git -b v5.0.3
             cd ..
         fi
 
