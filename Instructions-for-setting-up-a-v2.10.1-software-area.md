@@ -16,7 +16,7 @@
       ```
       cd <directory_above_where_you_want_the_new_v2.10_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-      setup_dbt dunedaq-v2.10.0
+      setup_dbt dunedaq-v2.10.1
       dbt-create.py -c dunedaq-v2.10.1-c7 <work_dir>  # or dbt-create.py -c dunedaq-v2.10.1-cs8 <work_dir>
       cd <work_dir>
       ```
