@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.10.2 software area
-08-Apr-2022 - Work in progress (the following steps have been verified to work)
+11-Apr-2022 - Work in progress (the following steps have been verified to work)
 
 [Here are some reference links: [v2.10.2 tag collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk/edit#gid=255871091), [Github Project(Beta) View of 2.10.2 Issues](https://github.com/orgs/DUNE-DAQ/projects/5/views/10), [NP04 computer inventory](https://twiki.cern.ch/twiki/bin/view/CENF/ComputerAssignments)
 
@@ -36,12 +36,12 @@
         else
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/daqconf.git -b patch/v2.10.2
-            git clone https://github.com/DUNE-DAQ/detdataformats.git -b patch/v2.10.2
-            git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b patch/v2.10.2
-            git clone https://github.com/DUNE-DAQ/readoutlibs.git -b develop
-            git clone https://github.com/DUNE-DAQ/readoutmodules.git -b patch/v2.10.2
-            git clone https://github.com/DUNE-DAQ/trigger.git -b patch/v2.10.2
-            git clone https://github.com/DUNE-DAQ/triggeralgs.git -b patch/v2.10.2
+            git clone https://github.com/DUNE-DAQ/detdataformats.git -b v3.3.3
+            git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b v1.1.0
+            git clone https://github.com/DUNE-DAQ/readoutlibs.git -b v1.0.3
+            git clone https://github.com/DUNE-DAQ/readoutmodules.git -b v1.0.3
+            git clone https://github.com/DUNE-DAQ/trigger.git -b v1.3.4
+            git clone https://github.com/DUNE-DAQ/triggeralgs.git -b v1.1.0
             cd ..
         fi
 
