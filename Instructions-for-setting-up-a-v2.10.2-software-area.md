@@ -1,11 +1,11 @@
 ### Instructions for setting up a v2.10.2 software area
-11-Apr-2022 - Work in progress (the following steps have been verified to work)
+12-Apr-2022 - Work in progress (the following steps have been verified to work)
 
 [Here are some reference links: [v2.10.2 tag collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk/edit#gid=255871091), [Github Project(Beta) View of 2.10.2 Issues](https://github.com/orgs/DUNE-DAQ/projects/5/views/10), [NP04 computer inventory](https://twiki.cern.ch/twiki/bin/view/CENF/ComputerAssignments)
 
 &#x1F53A;Please Note:&#x1F53A; For this patch release, we will use branches in the relevant repositories with a branch name of "_patch/v2.10.2_".  The branch-point for these branches should be the _dunedaq-v2.10.1_ tag.  Please do not merge changes to the _develop_ branch, and merge them to the _patch/v2.10.2_ branch (our Software Coordination colleagues will merge them to _develop_ once the release has been cut).  And, when the time comes for new tags, please tag the code on the _patch/v2.10.2_ branches.
 
-1. create a new software area based on the dunedaq-v2.10.1 release (see step 1.iv for the exact `dbt-create` command to use)
+1. create a new software area based on the dunedaq-v2.10.2 release (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
    1. If you are using one of the _np04daq_ computers, enable the web proxy:
@@ -16,8 +16,8 @@
       ```
       cd <directory_above_where_you_want_the_new_v2.10_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-      setup_dbt dunedaq-v2.10.1
-      dbt-create.py -c dunedaq-v2.10.1-c7 <work_dir>  # or dbt-create.py -c dunedaq-v2.10.1-cs8 <work_dir>
+      setup_dbt dunedaq-v2.10.2
+      dbt-create.py -c dunedaq-v2.10.2-c7 <work_dir>  # or dbt-create.py -c dunedaq-v2.10.2-cs8 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -35,13 +35,7 @@
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/daqconf.git -b patch/v2.10.2
-            git clone https://github.com/DUNE-DAQ/detdataformats.git -b v3.3.3
-            git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b v1.1.0
-            git clone https://github.com/DUNE-DAQ/readoutlibs.git -b v1.0.3
-            git clone https://github.com/DUNE-DAQ/readoutmodules.git -b v1.0.3
-            git clone https://github.com/DUNE-DAQ/trigger.git -b v1.3.4
-            git clone https://github.com/DUNE-DAQ/triggeralgs.git -b v1.1.0
+            git clone https://github.com/DUNE-DAQ/daqconf.git -b v5.0.4
             cd ..
         fi
 
