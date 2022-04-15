@@ -46,8 +46,8 @@
    git clone https://github.com/DUNE-DAQ/integrationtest.git -b develop
    cd integrationtest ; pip install -U . ; cd ..
    dbt-build.py
-   dbt-workarea-env
-
+   dbt-workarea-env  # we re-run this to pick up locally-built libraries, binaries, and scripts
+ 
    ```
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
    * e.g. `curl -o frames.bin -O https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download`
