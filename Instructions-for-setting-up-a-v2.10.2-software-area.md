@@ -44,6 +44,7 @@
    ```
    dbt-workarea-env
    dbt-build.py
+   dbt-workarea-env  # we re-run this to pick up locally-built libraries, binaries, and scripts
 
    ```
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
