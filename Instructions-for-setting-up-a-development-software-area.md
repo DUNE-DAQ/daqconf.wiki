@@ -1,5 +1,5 @@
 ### Instructions for setting up a development software area
-20-Apr-2022 - Work in progress (the following steps have been verified to work)
+20-Apr-2022, 17:15 CDT - Work in progress (the following steps have been verified to work)
 
 &#x1F53A;Please Note&#x1F53A; that as of 20-Apr, the ability to use a Spack-based nightly builds as the basis for your software area is now available.  The selection of whether to use UPS or Spack is encapsulated in whether you run `setup_dbt v2.10.2` or `setup_dbt latest-spack`.  This is mentioned in the appropriate location below, but we wanted to advertise this option at the start of these instructions also.
 
@@ -35,7 +35,14 @@
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
+            git clone https://github.com/DUNE-DAQ/appfwk.git -b develop
+            cd appfwk ; git checkout cf6ebfec4; cd ..
             git clone https://github.com/DUNE-DAQ/daqconf.git -b develop
+            git clone https://github.com/DUNE-DAQ/networkmanager.git -b develop
+            git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b develop
+            git clone https://github.com/DUNE-DAQ/readoutlibs.git -b develop
+            git clone https://github.com/DUNE-DAQ/readoutmodules.git -b develop
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             cd ..
         fi
 
