@@ -75,5 +75,5 @@
 
 ### Sample integration tests
 
-There is a integration test available in the _integtest_ directory of the _listrev_ package.  To run it, `cd sourcecode/listrev/integtest`, `pytest -s listrev_test.py --frame-file $PWD/frames.bin`.)
+There is a integration test available in the _integtest_ directory of the _listrev_ package.  To run it, `cd sourcecode/listrev/integtest`, `pytest -s listrev_test.py --frame-file $DBT_AREA_ROOT/frames.bin`.)
 
