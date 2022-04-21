@@ -1,5 +1,5 @@
 ### Instructions for setting up a development software area
-21-Apr-2022, 17:15 CDT - Work in progress (the following steps have been verified to work)
+21-Apr-2022 - Work in progress (the following steps have been verified to work)
 
 &#x1F53A;Please Note&#x1F53A; that as of 20-Apr, the ability to use a Spack-based nightly builds as the basis for your software area is now available.  The selection of whether to use UPS or Spack is encapsulated in whether you run `setup_dbt v2.10.2` or `setup_dbt latest-spack`.  This is mentioned in the appropriate location below, but we wanted to advertise this option at the start of these instructions also.
 
@@ -41,7 +41,9 @@
             git clone https://github.com/DUNE-DAQ/dqm.git -b develop
             git clone https://github.com/DUNE-DAQ/ipm.git -b develop
             git clone https://github.com/DUNE-DAQ/listrev.git -b develop
+            git clone https://github.com/DUNE-DAQ/opmonlib.git -b develop
             git clone https://github.com/DUNE-DAQ/rcif.git -b develop
+            git clone https://github.com/DUNE-DAQ/trigger.git -b develop
             git clone https://github.com/DUNE-DAQ/uhallibs.git -b develop
             git clone https://github.com/DUNE-DAQ/utilities.git -b develop
             cd ..
