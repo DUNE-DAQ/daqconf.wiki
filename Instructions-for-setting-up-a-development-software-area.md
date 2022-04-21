@@ -38,6 +38,12 @@
             git clone https://github.com/DUNE-DAQ/appfwk.git -b develop
             git clone https://github.com/DUNE-DAQ/daqconf.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
+            git clone https://github.com/DUNE-DAQ/dqm.git -b develop
+            git clone https://github.com/DUNE-DAQ/ipm.git -b develop
+            git clone https://github.com/DUNE-DAQ/listrev.git -b develop
+            git clone https://github.com/DUNE-DAQ/rcif.git -b develop
+            git clone https://github.com/DUNE-DAQ/uhallibs.git -b develop
+            git clone https://github.com/DUNE-DAQ/utilities.git -b develop
             cd ..
         fi
 
