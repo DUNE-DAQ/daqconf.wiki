@@ -1,7 +1,7 @@
 ### Instructions for setting up a v2.11.0 software area
 22-Apr-2022 - Work in progress (the following steps have been verified to work)
 
-[Here are some reference links: [v2.11.0 tag collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk/edit#gid=255871091), [Github Project(Beta) View of 2.11.0 Issues](https://github.com/orgs/DUNE-DAQ/projects/5/views/5), [NP04 computer inventory](https://twiki.cern.ch/twiki/bin/view/CENF/ComputerAssignments, [v2.11.0 Test Spreadsheet](https://docs.google.com/spreadsheets/d/1evkkKLD_UkJjNwtErUqmdgFzG7qjgS_9rt8egRmEI8I/edit?usp=sharing))
+[Here are some reference links: [v2.11.0 tag collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk/edit#gid=255871091), [Github Project(Beta) View of 2.11.0 Issues](https://github.com/orgs/DUNE-DAQ/projects/5/views/5), [NP04 computer inventory](https://twiki.cern.ch/twiki/bin/view/CENF/ComputerAssignments), [v2.11.0 Test Spreadsheet](https://docs.google.com/spreadsheets/d/1evkkKLD_UkJjNwtErUqmdgFzG7qjgS_9rt8egRmEI8I/edit?usp=sharing)
 
 1. create a new software area based on the dunedaq-v2.11.0 release (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
@@ -15,7 +15,7 @@
       cd <directory_above_where_you_want_the_new_v2.11_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt dunedaq-v2.11.0  # or setup_dbt dunedaq-v2.11.0-spack
-      dbt-create.py -c dunedaq-v2.10.2-c7 <work_dir>  # or dbt-create.py -c dunedaq-v2.10.2-cs8 <work_dir>
+      dbt-create.py -c dunedaq-v2.11.0-c7 <work_dir>  # or dbt-create.py -c dunedaq-v2.11.0-cs8 <work_dir>
       # note that 'dbt-create.py -c dunedaq-v2.11.0 <work_dir>'  # works for both c7 and cs8 nodes when using Spack
       cd <work_dir>
       ```
@@ -35,6 +35,8 @@
         else
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/daqconf.git -b v5.1.1
+            git clone https://github.com/DUNE-DAQ/trigger.git -b v1.3.7
+            git clone https://github.com/DUNE-DAQ/triggeralgs.git -b v1.1.1
             cd ..
         fi
 
