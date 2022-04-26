@@ -41,7 +41,7 @@
             git clone https://github.com/DUNE-DAQ/utilities.git -b feature/iomanager
             # Update dbt-build-order.cmake
             cp dbt-build-order.cmake{,.bak} # Make a backup
-            # Explaination: Add "serialization" and "iomanager" after "networkmanager", delete two lines following "listrev" ("serialization" and "nwqueueadapters")
+            # Explaination: Add "serialization" and "iomanager" after "networkmanager", delete the line following "listrev" ("serialization")
             sed -i -e '/"networkmanager"/a\                "serialization"\n                "iomanager"' -e '/"listrev"/{n;d}' dbt-build-order.cmake
             cd ..
             # Fetch NanoRC
