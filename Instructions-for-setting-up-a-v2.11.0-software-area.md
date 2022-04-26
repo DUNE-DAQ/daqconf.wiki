@@ -35,8 +35,6 @@
         else
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/daqconf.git -b v5.1.2
-            git clone https://github.com/DUNE-DAQ/trigger.git -b v1.3.7
-            git clone https://github.com/DUNE-DAQ/triggeralgs.git -b v1.1.1
             cd ..
         fi
 
