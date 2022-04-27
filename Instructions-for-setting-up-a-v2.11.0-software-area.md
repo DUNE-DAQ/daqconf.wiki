@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.11.0 software area
-25-Apr-2022 - Work in progress (the following steps have been verified to work)
+27-Apr-2022 - Work in progress (the following steps have been verified to work)
 
 [Here are some reference links: [v2.11.0 tag collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk/edit#gid=255871091), [Github Project(Beta) View of 2.11.0 Issues](https://github.com/orgs/DUNE-DAQ/projects/5/views/5), [NP04 computer inventory](https://twiki.cern.ch/twiki/bin/view/CENF/ComputerAssignments), [v2.11.0 Test Spreadsheet](https://docs.google.com/spreadsheets/d/1evkkKLD_UkJjNwtErUqmdgFzG7qjgS_9rt8egRmEI8I/edit?usp=sharing)
 
@@ -35,6 +35,7 @@
         else
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/daqconf.git -b v5.1.2
+            git clone https://github.com/DUNE-DAQ/timinglibs.git -b v1.6.4
             cd ..
         fi
 
@@ -42,6 +43,8 @@
 1. setup the work area and build the software
    ```
    dbt-workarea-env
+   git clone https://github.com/DUNE-DAQ/nanorc.git -b v3.2.1
+   cd nanorc ; pip install -U . ; cd ..
    dbt-build.py
    dbt-workarea-env  # we re-run this to pick up locally-built libraries, binaries, and scripts
 
