@@ -35,7 +35,6 @@
         else
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/daqconf.git -b v5.1.2
-            git clone https://github.com/DUNE-DAQ/timinglibs.git -b v1.6.4
             cd ..
         fi
 
@@ -43,8 +42,6 @@
 1. setup the work area and build the software
    ```
    dbt-workarea-env
-   git clone https://github.com/DUNE-DAQ/nanorc.git -b v3.2.1
-   cd nanorc ; pip install -U . ; cd ..
    dbt-build.py
    dbt-workarea-env  # we re-run this to pick up locally-built libraries, binaries, and scripts
 
