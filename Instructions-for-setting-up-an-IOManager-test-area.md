@@ -39,6 +39,7 @@
             git clone https://github.com/DUNE-DAQ/networkmanager.git -b feature/iomanager
             git clone https://github.com/DUNE-DAQ/serialization.git -b feature/iomanager
             git clone https://github.com/DUNE-DAQ/utilities.git -b feature/iomanager
+            git clone https://github.com/DUNE-DAQ/daqconf.git -b feature/iomanager
             # Update dbt-build-order.cmake
             cp dbt-build-order.cmake{,.bak} # Make a backup
             # Explaination: Add "serialization" and "iomanager" after "networkmanager", delete the line following "listrev" ("serialization")
