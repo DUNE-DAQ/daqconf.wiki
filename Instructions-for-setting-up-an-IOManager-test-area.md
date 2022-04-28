@@ -1,5 +1,5 @@
 ### Instructions for setting up an IOManager test area
-21-Apr-2022 - Work in progress (the following steps have been verified to work)
+28-Apr-2022 - Work in progress (the following steps have been verified to work)
 
 1. create a new software area based on the latest nightly release (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
@@ -45,15 +45,16 @@
             # Explaination: Add "serialization" and "iomanager" after "networkmanager", delete the line following "listrev" ("serialization")
             sed -i -e '/"networkmanager"/a\                "serialization"\n                "iomanager"' -e '/"listrev"/{n;d}' dbt-build-order.cmake
             cd ..
-            # Fetch NanoRC
-            git clone https://github.com/DUNE-DAQ/nanorc.git -b feature/iomanager
-            pip install -U ./nanorc
         fi
 
         ```
 1. setup the work area and build the software
    ```
    dbt-workarea-env
+   # --- Fetch and install NanoRC (install needs to be done after dbt-workarea-env)
+   git clone https://github.com/DUNE-DAQ/nanorc.git -b feature/iomanager
+   pip install -U ./nanorc
+   # ---
    dbt-build.py
    dbt-workarea-env  # we re-run this to pick up locally-built libraries, binaries, and scripts
 
