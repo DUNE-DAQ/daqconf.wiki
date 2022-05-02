@@ -5,11 +5,11 @@
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
    1. If you are using one of the _np04daq_ computers, enable the web proxy:
-      ```
+      ```sh
       source ~np04daq/bin/web_proxy.sh
       ```
    1. Here are the steps for creating the new software area:
-      ```
+      ```sh
       cd <directory_above_where_you_want_the_new_iomanager_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest
@@ -19,7 +19,7 @@
    1. Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
 1. add only repositories which have been adapted to work with IOManager to the /sourcecode area.
    1. clone the repositories (the following block has some extra directory checking; it can all be copy/pasted into your shell window)
-        ```
+        ```sh
         # change directory to the "sourcecode" subdir, if possible and needed
         if [[ -d "sourcecode" ]]; then
             cd sourcecode
@@ -50,7 +50,7 @@
 
         ```
 1. setup the work area and build the software
-   ```
+   ```sh
    dbt-workarea-env
    # --- Fetch and install NanoRC (install needs to be done after dbt-workarea-env)
    git clone https://github.com/DUNE-DAQ/nanorc.git -b feature/iomanager
