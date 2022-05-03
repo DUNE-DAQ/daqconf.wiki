@@ -41,9 +41,9 @@
             git clone https://github.com/DUNE-DAQ/utilities.git -b feature/iomanager
             git clone https://github.com/DUNE-DAQ/daqconf.git -b feature/iomanager
             git clone https://github.com/DUNE-DAQ/readoutlibs.git -b feature/iomanager
-            git clone https://github.com/DUNE-DAQ/dqm.git -b develop
-            git clone https://github.com/DUNE-DAQ/timinglibs.git -b develop
-            git clone https://github.com/DUNE-DAQ/trigger.git -b develop
+            git clone https://github.com/DUNE-DAQ/dqm.git -b feature/iomanager
+            git clone https://github.com/DUNE-DAQ/timinglibs.git -b feature/iomanager
+            git clone https://github.com/DUNE-DAQ/trigger.git -b feature/iomanager
             # Update dbt-build-order.cmake
             cp dbt-build-order.cmake{,.bak} # Make a backup
             # Explaination: Add "serialization" and "iomanager" after "networkmanager", delete the line following "listrev" ("serialization")
