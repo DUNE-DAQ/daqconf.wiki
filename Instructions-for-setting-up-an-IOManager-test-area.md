@@ -1,5 +1,5 @@
 ### Instructions for setting up an IOManager test area
-28-Apr-2022 - Work in progress (the following steps have been verified to work)
+03-May-2022 - Work in progress (the following steps have been verified to work)
 
 1. create a new software area based on the latest nightly release (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
@@ -41,6 +41,9 @@
             git clone https://github.com/DUNE-DAQ/utilities.git -b feature/iomanager
             git clone https://github.com/DUNE-DAQ/daqconf.git -b feature/iomanager
             git clone https://github.com/DUNE-DAQ/readoutlibs.git -b feature/iomanager
+            git clone https://github.com/DUNE-DAQ/dqm.git -b develop
+            git clone https://github.com/DUNE-DAQ/timinglibs.git -b develop
+            git clone https://github.com/DUNE-DAQ/trigger.git -b develop
             # Update dbt-build-order.cmake
             cp dbt-build-order.cmake{,.bak} # Make a backup
             # Explaination: Add "serialization" and "iomanager" after "networkmanager", delete the line following "listrev" ("serialization")
