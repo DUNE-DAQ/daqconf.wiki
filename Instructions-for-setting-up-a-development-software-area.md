@@ -16,7 +16,7 @@
       ```
       cd <directory_above_where_you_want_the_new_v2.11_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-      setup_dbt dunedaq-v2.11.0-spack  # or setup_dbt dunedaq-v2.11.0
+      setup_dbt latest-spack # or setup_dbt dunedaq-v2.11.0
       dbt-create.py -c -n N22-05-03 <work_dir>  # works for both C7 and CS8
       # different commands are needed for C7 and CS8 when using UPS: dbt-create.py -c -n N22-05-03 <work_dir> vs. dbt-create.py -c -n N22-05-03-cs8 <work_dir>
       cd <work_dir>
