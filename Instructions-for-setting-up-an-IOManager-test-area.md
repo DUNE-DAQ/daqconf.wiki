@@ -47,7 +47,7 @@
             git clone https://github.com/DUNE-DAQ/readoutlibs.git -b feature/iomanager
             git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b feature/iomanager
             git clone https://github.com/DUNE-DAQ/flxlibs.git -b feature/iomanager
-            git clone https://github.com/DUNE-DAQ/ndreadoutlibs.git -b feature/iomanager_hack
+            git clone https://github.com/DUNE-DAQ/ndreadoutlibs.git -b feature/iomanager
             git clone https://github.com/DUNE-DAQ/readoutmodules.git -b feature/iomanager
             git clone https://github.com/DUNE-DAQ/wibmod.git -b develop
             git clone https://github.com/DUNE-DAQ/sspmodules.git -b feature/iomanager
