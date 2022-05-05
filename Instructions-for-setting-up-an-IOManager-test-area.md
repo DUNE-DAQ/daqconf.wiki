@@ -40,6 +40,7 @@
             git clone https://github.com/DUNE-DAQ/serialization.git -b feature/iomanager
             git clone https://github.com/DUNE-DAQ/utilities.git -b feature/iomanager
             git clone https://github.com/DUNE-DAQ/daqconf.git -b feature/iomanager
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b feature/iomanager
             git clone https://github.com/DUNE-DAQ/dqm.git -b feature/iomanager
             git clone https://github.com/DUNE-DAQ/timinglibs.git -b feature/iomanager
             git clone https://github.com/DUNE-DAQ/trigger.git -b feature/iomanager
