@@ -44,7 +44,7 @@
             git clone https://github.com/DUNE-DAQ/dqm.git -b feature/iomanager
             git clone https://github.com/DUNE-DAQ/timinglibs.git -b feature/iomanager
             git clone https://github.com/DUNE-DAQ/trigger.git -b feature/iomanager
-            git clone https://github.com/DUNE-DAQ/readoutlibs.git -b feature/iomanager_glm
+            git clone https://github.com/DUNE-DAQ/readoutlibs.git -b feature/iomanager
             git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b feature/iomanager
             git clone https://github.com/DUNE-DAQ/flxlibs.git -b feature/iomanager
             git clone https://github.com/DUNE-DAQ/ndreadoutlibs.git -b feature/iomanager_hack
