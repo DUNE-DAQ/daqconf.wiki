@@ -36,9 +36,9 @@
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b feature/iomanager
             git clone https://github.com/DUNE-DAQ/flxlibs.git -b feature/iomanager
             git clone https://github.com/DUNE-DAQ/lbrulibs.git -b feature/iomanager
-            git clone https://github.com/DUNE-DAQ/timinglibs.git -b feature/iomanager
             git clone https://github.com/DUNE-DAQ/readoutlibs.git -b feature/iomanager
             git clone https://github.com/DUNE-DAQ/readoutmodules.git -b feature/iomanager
+            git clone https://github.com/DUNE-DAQ/timinglibs.git -b feature/iomanager
             git clone https://github.com/DUNE-DAQ/trigger.git -b feature/iomanager
             cd ..
         fi
