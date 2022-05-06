@@ -31,27 +31,11 @@
             echo ""
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
-            # do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/appfwk.git -b feature/iomanager
-            git clone https://github.com/DUNE-DAQ/dfmessages.git -b feature/iomanager
-            git clone https://github.com/DUNE-DAQ/iomanager.git -b feature/iomanager
-            git clone https://github.com/DUNE-DAQ/ipm.git -b develop
-            git clone https://github.com/DUNE-DAQ/listrev.git -b feature/iomanager
-            git clone https://github.com/DUNE-DAQ/networkmanager.git -b feature/iomanager
-            git clone https://github.com/DUNE-DAQ/serialization.git -b feature/iomanager
-            git clone https://github.com/DUNE-DAQ/utilities.git -b feature/iomanager
+            # do the repo clone(s) (As of NT22-05-06, these packages have changes which are not in the nightly)
             git clone https://github.com/DUNE-DAQ/daqconf.git -b feature/iomanager
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b feature/iomanager
-            git clone https://github.com/DUNE-DAQ/dqm.git -b feature/iomanager
             git clone https://github.com/DUNE-DAQ/timinglibs.git -b feature/iomanager
-            git clone https://github.com/DUNE-DAQ/trigger.git -b feature/iomanager
             git clone https://github.com/DUNE-DAQ/readoutlibs.git -b feature/iomanager
-            git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b feature/iomanager
-            git clone https://github.com/DUNE-DAQ/flxlibs.git -b feature/iomanager
-            git clone https://github.com/DUNE-DAQ/ndreadoutlibs.git -b feature/iomanager
-            git clone https://github.com/DUNE-DAQ/readoutmodules.git -b feature/iomanager
-            git clone https://github.com/DUNE-DAQ/wibmod.git -b develop
-            git clone https://github.com/DUNE-DAQ/sspmodules.git -b feature/iomanager
 
             # Update dbt-build-order.cmake
             cp dbt-build-order.cmake{,.bak} # Make a backup
