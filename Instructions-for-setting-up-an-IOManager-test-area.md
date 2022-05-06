@@ -34,6 +34,7 @@
             # do the repo clone(s) (As of NT22-05-06, these packages have changes which are not in the nightly)
             git clone https://github.com/DUNE-DAQ/daqconf.git -b feature/iomanager
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b feature/iomanager
+            git clone https://github.com/DUNE-DAQ/flxlibs.git -b feature/iomanager
             git clone https://github.com/DUNE-DAQ/lbrulibs.git -b feature/iomanager
             git clone https://github.com/DUNE-DAQ/timinglibs.git -b feature/iomanager
             git clone https://github.com/DUNE-DAQ/readoutlibs.git -b feature/iomanager
