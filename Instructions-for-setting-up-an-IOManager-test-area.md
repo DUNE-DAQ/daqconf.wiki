@@ -14,7 +14,7 @@
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest-spack
       # Example, check for more recent nightlies at /cvmfs/dunedaq-development.opensciencegrid.org/nightly
-      dbt-create.py -c -n NT22-05-06 <work_dir>  # or dbt-create.py -c -n NT22-05-06-cs8 <work_dir>
+      dbt-create.py -c -n NU22-05-06 <work_dir>  # or dbt-create.py -c -n NU22-05-06-cs8 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -38,8 +38,6 @@
             git clone https://github.com/DUNE-DAQ/lbrulibs.git -b feature/iomanager
             git clone https://github.com/DUNE-DAQ/readoutlibs.git -b feature/iomanager
             git clone https://github.com/DUNE-DAQ/readoutmodules.git -b feature/iomanager
-            git clone https://github.com/DUNE-DAQ/timinglibs.git -b feature/iomanager
-            git clone https://github.com/DUNE-DAQ/trigger.git -b feature/iomanager
             cd ..
         fi
 
