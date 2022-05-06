@@ -1,5 +1,5 @@
 ### Instructions for setting up an IOManager test area
-03-May-2022 - Work in progress (the following steps have been verified to work)
+06-May-2022 - Work in progress (the following steps have been verified to work)
 
 1. create a new software area based on the latest nightly release (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
@@ -37,6 +37,8 @@
             git clone https://github.com/DUNE-DAQ/lbrulibs.git -b feature/iomanager
             git clone https://github.com/DUNE-DAQ/timinglibs.git -b feature/iomanager
             git clone https://github.com/DUNE-DAQ/readoutlibs.git -b feature/iomanager
+            git clone https://github.com/DUNE-DAQ/readoutmodules.git -b feature/iomanager
+            git clone https://github.com/DUNE-DAQ/trigger.git -b feature/iomanager
             cd ..
         fi
 
