@@ -12,7 +12,7 @@
       ```sh
       cd <directory_above_where_you_want_the_new_iomanager_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-      setup_dbt latest
+      setup_dbt latest-spack
       # Example, check for more recent nightlies at /cvmfs/dunedaq-development.opensciencegrid.org/nightly
       dbt-create.py -c -n NT22-05-06 <work_dir>  # or dbt-create.py -c -n NT22-05-06-cs8 <work_dir>
       cd <work_dir>
