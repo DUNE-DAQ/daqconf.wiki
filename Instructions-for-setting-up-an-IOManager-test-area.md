@@ -1,5 +1,5 @@
 ### Instructions for setting up an IOManager test area
-06-May-2022 - Work in progress (the following steps have been verified to work)
+09-May-2022 - Work in progress (the following steps have been verified to work)
 
 1. create a new software area based on the latest nightly release (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
@@ -14,7 +14,7 @@
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest-spack
       # Example, check for more recent nightlies at /cvmfs/dunedaq-development.opensciencegrid.org/nightly
-      dbt-create.py -c -n NU22-05-06 <work_dir>  # or dbt-create.py -c -n NU22-05-06-cs8 <work_dir>
+      dbt-create.py -c -n NT22-05-09 <work_dir>  # or dbt-create.py -c -n NT22-05-09-cs8 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -34,10 +34,7 @@
             # do the repo clone(s) (As of NT22-05-06, these packages have changes which are not in the nightly)
             git clone https://github.com/DUNE-DAQ/daqconf.git -b feature/iomanager
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b feature/iomanager
-            git clone https://github.com/DUNE-DAQ/flxlibs.git -b feature/iomanager
             git clone https://github.com/DUNE-DAQ/lbrulibs.git -b feature/iomanager
-            git clone https://github.com/DUNE-DAQ/readoutlibs.git -b feature/iomanager
-            git clone https://github.com/DUNE-DAQ/readoutmodules.git -b feature/iomanager
             cd ..
         fi
 
