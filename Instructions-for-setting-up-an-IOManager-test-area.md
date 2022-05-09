@@ -35,6 +35,8 @@
             git clone https://github.com/DUNE-DAQ/daqconf.git -b feature/iomanager
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b feature/iomanager
             git clone https://github.com/DUNE-DAQ/lbrulibs.git -b feature/iomanager
+            git clone https://github.com/DUNE-DAQ/ipm.git -b feature/iomanager
+            git clone https://github.com/DUNE-DAQ/networkmanager.git -b feature/iomanager
             cd ..
         fi
 
