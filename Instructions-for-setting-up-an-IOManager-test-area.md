@@ -20,7 +20,7 @@
    1. Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
 
 
-**This is not needed anymore, as all feature/iomanager branches were merged back to develop!**
+**All feature/iomanager branches were merged back to develop!**
 1. add only repositories which have been adapted to work with IOManager to the /sourcecode area.
    1. clone the repositories (the following block has some extra directory checking; it can all be copy/pasted into your shell window)
         ```sh
@@ -34,15 +34,7 @@
             echo ""
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
-            # do the repo clone(s) (As of NT22-05-06, these packages have changes which are not in the nightly)
-            git clone https://github.com/DUNE-DAQ/daqconf.git -b feature/iomanager
-            git clone https://github.com/DUNE-DAQ/dfmodules.git -b feature/iomanager
-            git clone https://github.com/DUNE-DAQ/iomanager.git -b feature/iomanager
-            git clone https://github.com/DUNE-DAQ/ipm.git -b feature/iomanager
-            git clone https://github.com/DUNE-DAQ/lbrulibs.git -b feature/iomanager
-            git clone https://github.com/DUNE-DAQ/networkmanager.git -b feature/iomanager
-            git clone https://github.com/DUNE-DAQ/readoutlibs.git -b feature/iomanager
-            git clone https://github.com/DUNE-DAQ/readoutmodules.git -b feature/iomanager           
+            # do the repo clone(s) (As of N22-05-10, all IOManager changes are on develop)           
             cd ..
         fi
 
