@@ -1,4 +1,4 @@
-### Instructions for setting up an IOManager test area
+### Instructions for setting up a v3.0.0 test software area
 10-May-2022 - Work in progress (the following steps have been verified to work)
 
 1. create a new software area based on the latest nightly release (see step 1.iv for the exact `dbt-create` command to use)
