@@ -51,7 +51,7 @@
    git clone https://github.com/DUNE-DAQ/nanorc.git
    pip install -U ./nanorc
    # ---
-   dbt-build -j 16
+   dbt-build -j 16   # dbt-build.py for UPS
    dbt-workarea-env  # we re-run this to pick up locally-built libraries, binaries, and scripts
 
    ```
