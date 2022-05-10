@@ -5,7 +5,7 @@
 
 &#x1F53A;Also Please Note&#x1F53A; that as of 27-Apr, these instructions have modified to use Spack-based nightly builds as the basis for our development software areas.  The selection of whether to use UPS or Spack is encapsulated in whether you run `setup_dbt dunedaq-v2.11.0` or `setup_dbt dunedaq-v2.11.0-spack`, so there is still the option to use a UPS-based nightly build.  This is mentioned in the appropriate location below, but we wanted to also mention this change at the start of these instructions.
 
-[Here are some reference links: [NP04 computer inventory](https://twiki.cern.ch/twiki/bin/view/CENF/ComputerAssignments), [Working Group task lists](https://docs.google.com/spreadsheets/d/1q-aWGE42HWq0U6Cns2xQfGpxpBKQsgCIF8KxFdRsa5s), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
+[Here are some reference links: [NP04 computer inventory](https://twiki.cern.ch/twiki/bin/view/CENF/ComputerAssignments), [Working Group task lists](https://docs.google.com/spreadsheets/d/1q-aWGE42HWq0U6Cns2xQfGpxpBKQsgCIF8KxFdRsa5s), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/), [Testing spreadsheet](https://docs.google.com/spreadsheets/d/17u9ARrAuYHMqPIvBScDB5YA9GcVRUI683BXmScVYyyI/edit?usp=sharing)
 
 1. create a new software area based on the 10-May release (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
