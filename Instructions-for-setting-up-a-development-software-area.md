@@ -1,11 +1,13 @@
 ### Instructions for setting up a development software area
-04-May-2022 - Work in progress (the following steps have been verified to work)
+10-May-2022 - Work in progress (the following steps have been verified to work)
 
-&#x1F53A;Please Note&#x1F53A; that as of 27-Apr, these instructions have modified to use Spack-based nightly builds as the basis for our development software areas.  The selection of whether to use UPS or Spack is encapsulated in whether you run `setup_dbt dunedaq-v2.11.0` or `setup_dbt dunedaq-v2.11.0-spack`, so there is still the option to use a UPS-based nightly build.  This is mentioned in the appropriate location below, but we wanted to also mention this change at the start of these instructions.
+&#x1F53A;Please Note&#x1F53A; that as of 10-May, these instructions have modified to use `dbt-create` and `dbt-build` instead of `dbt-create.py` and `dbt-build.py` (no ".py" extension).
+
+&#x1F53A;Also Please Note&#x1F53A; that as of 27-Apr, these instructions have modified to use Spack-based nightly builds as the basis for our development software areas.  The selection of whether to use UPS or Spack is encapsulated in whether you run `setup_dbt dunedaq-v2.11.0` or `setup_dbt dunedaq-v2.11.0-spack`, so there is still the option to use a UPS-based nightly build.  This is mentioned in the appropriate location below, but we wanted to also mention this change at the start of these instructions.
 
 [Here are some reference links: [NP04 computer inventory](https://twiki.cern.ch/twiki/bin/view/CENF/ComputerAssignments), [Working Group task lists](https://docs.google.com/spreadsheets/d/1q-aWGE42HWq0U6Cns2xQfGpxpBKQsgCIF8KxFdRsa5s), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
 
-1. create a new software area based on the 04-May release (see step 1.iv for the exact `dbt-create` command to use)
+1. create a new software area based on the 10-May release (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
    1. If you are using one of the _np04daq_ computers, enable the web proxy:
@@ -16,9 +18,9 @@
       ```
       cd <directory_above_where_you_want_the_new_v2.11_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-      setup_dbt latest-spack # or setup_dbt dunedaq-v2.11.0
-      dbt-create.py -c -n N22-05-04 <work_dir>  # works for both C7 and CS8
-      # different commands are needed for C7 and CS8 when using UPS: dbt-create.py -c -n N22-05-04 <work_dir> vs. dbt-create.py -c -n N22-05-04-cs8 <work_dir>
+      setup_dbt latest-spack # or setup_dbt latest
+      dbt-create -c -n N22-05-10 <work_dir>  # works for both C7 and CS8
+      # different commands are needed for C7 and CS8 when using UPS: dbt-create -c -n N22-05-10 <work_dir> vs. dbt-create -c -n N22-05-10-cs8 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -44,7 +46,7 @@
 1. setup the work area and build the software
    ```
    dbt-workarea-env
-   dbt-build.py -j 16
+   dbt-build -j 16
    dbt-workarea-env  # we re-run this to pick up locally-built libraries, binaries, and scripts
 
    ```
@@ -68,7 +70,7 @@
    * `cd <work_dir>`
    * `source ./dbt-env.sh`
    * `dbt-workarea-env`
-   * `dbt-build.py`  # if needed
+   * `dbt-build`  # if needed
 
 ### Instructions for using the `hdf5_dump.py` script
 This script can be used to print out information from the HDF5 raw data files.  To invoke it use
@@ -144,7 +146,7 @@ In file included from .../sourcecode/nwqueueadapters/include/nwqueueadapters/Net
 .../sourcecode/nwqueueadapters/include/nwqueueadapters/NetworkObjectReceiver.hpp:14:10: fatal error: nwqueueadapters/networkobjectreceiver/Nljs.hpp: No such file or directory
 ```
 
-If this occurs, simply re-run `dbt-build.py`, and the build should succeed on the second attempt. (If it does not, please report the problem on the #np04-daq-integration slack channel).
+If this occurs, simply re-run `dbt-build`, and the build should succeed on the second attempt. (If it does not, please report the problem on the #np04-daq-integration slack channel).
 
 ### Occasional command timeouts at the start of the day
 
