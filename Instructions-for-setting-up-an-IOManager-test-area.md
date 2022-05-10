@@ -1,5 +1,5 @@
 ### Instructions for setting up an IOManager test area
-09-May-2022 - Work in progress (the following steps have been verified to work)
+10-May-2022 - Work in progress (the following steps have been verified to work)
 
 1. create a new software area based on the latest nightly release (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
@@ -14,10 +14,13 @@
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest-spack
       # Example, check for more recent nightlies at /cvmfs/dunedaq-development.opensciencegrid.org/nightly
-      dbt-create.py -c -n NT22-05-09 <work_dir>  # or dbt-create.py -c -n NT22-05-09-cs8 <work_dir>
+      dbt-create -c -n N22-05-10 <work_dir>  # or dbt-create.py -c -n N22-05-10-cs8 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
+
+
+**This is not needed anymore, as all feature/iomanager branches were merged back to develop!**
 1. add only repositories which have been adapted to work with IOManager to the /sourcecode area.
    1. clone the repositories (the following block has some extra directory checking; it can all be copy/pasted into your shell window)
         ```sh
@@ -48,10 +51,10 @@
    ```sh
    dbt-workarea-env
    # --- Fetch and install NanoRC (install needs to be done after dbt-workarea-env)
-   git clone https://github.com/DUNE-DAQ/nanorc.git -b feature/iomanager
+   git clone https://github.com/DUNE-DAQ/nanorc.git
    pip install -U ./nanorc
    # ---
-   dbt-build.py
+   dbt-build
    dbt-workarea-env  # we re-run this to pick up locally-built libraries, binaries, and scripts
 
    ```
