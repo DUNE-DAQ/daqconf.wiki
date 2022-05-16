@@ -34,7 +34,8 @@
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/daqconf.git -b patch/v2.11.x
+            git clone https://github.com/DUNE-DAQ/daqconf.git -b jmcarcell/wib2-support-v2.11.0 # patch/v2.11.x
+            git clone https://github.com/DUNE-DAQ/dqm.git -b path/v2.11.x  # patch/v2.11.x
             git clone https://github.com/DUNE-DAQ/detdataformats.git -b patch/v2.11.x
             git clone https://github.com/DUNE-DAQ/rawdatautils.git -b wketchum/update_wibdecoder
             git clone https://github.com/DUNE-DAQ/readoutlibs.git -b dunedaq-v2.11.0
