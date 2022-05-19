@@ -42,6 +42,8 @@
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop
             git clone https://github.com/DUNE-DAQ/listrev.git -b develop
+            git clone https://github.com/DUNE-DAQ/timing.git -b develop
+            git clone https://github.com/DUNE-DAQ/timinglibs.git -b develop
             cd ..
         fi
 
