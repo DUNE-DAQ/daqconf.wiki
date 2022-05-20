@@ -40,6 +40,7 @@
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/daqconf.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
+            git clone https://github.com/DUNE-DAQ/dqm.git -b develop
             git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop
             git clone https://github.com/DUNE-DAQ/listrev.git -b develop
             git clone https://github.com/DUNE-DAQ/timing.git -b develop
