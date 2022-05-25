@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.11.1 software area
-16-May-2022 - Work in progress (the following steps have been verified to work)
+25-May-2022 - Work in progress (the following steps have been verified to work)
 
 [Here are some reference links: [v2.11.1 tag collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk), [Github Project(Beta) View of 2.11.1 Issues](https://github.com/orgs/DUNE-DAQ/projects/5/views/18), [NP04 computer inventory](https://twiki.cern.ch/twiki/bin/view/CENF/ComputerAssignments)
 
@@ -37,6 +37,7 @@
             git clone https://github.com/DUNE-DAQ/daqconf.git -b patch/v2.11.x
             git clone https://github.com/DUNE-DAQ/dqm.git -b patch/v2.11.x
             git clone https://github.com/DUNE-DAQ/detdataformats.git -b patch/v2.11.x
+            git clone https://github.com/DUNE-DAQ/detchannelmaps.git -b patch/v2.11.x
             git clone https://github.com/DUNE-DAQ/rawdatautils.git -b patch/v2.11.x
             git clone https://github.com/DUNE-DAQ/readoutlibs.git -b dunedaq-v2.11.0
             git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b dunedaq-v2.11.0
