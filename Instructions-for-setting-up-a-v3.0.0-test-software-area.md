@@ -3,7 +3,7 @@
 
 [Here are some reference links: [v3.0.0 tag collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk/edit#gid=255871091), [Github Project(Beta) View of v3.0.0 Issues](https://github.com/orgs/DUNE-DAQ/projects/5/views/11), [NP04 computer inventory](https://twiki.cern.ch/twiki/bin/view/CENF/ComputerAssignments), [v3.0.0 Test Spreadsheet](https://docs.google.com/spreadsheets/d/1M0izRNNuv1pHVBbMfo4BPeCB3z_-MBFdNUgIS_vSPho/edit?usp=sharing)
 
-1. create a new software area based on the dunedaq-v3.3.0 candidate release (see step 1.iv for the exact `dbt-create` command to use)
+1. create a new software area based on the most recent dunedaq-v3.3.0 candidate release (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools/README_spack/)
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
    1. If you are using one of the _np04daq_ computers, enable the web proxy:
