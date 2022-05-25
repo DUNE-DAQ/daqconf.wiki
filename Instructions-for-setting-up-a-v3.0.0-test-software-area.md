@@ -1,9 +1,4 @@
 ### Instructions for setting up a v3.0.0 test software area
-10-May-2022 - For the moment, please use [the Instructions for setting up a development software](https://github.com/DUNE-DAQ/daqconf/wiki/Instructions-for-setting-up-a-development-software-area) for software work related to v3.0.0.  Once that release becomes available, we'll update this page to provide release-specific instructions.
-
-
-
-### Instructions for setting up a v3.0.0 test software area
 25-May-2022 - Work in progress (the following steps have been verified to work)
 
 [Here are some reference links: [v3.0.0 tag collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk/edit#gid=255871091), [Github Project(Beta) View of v3.0.0 Issues](https://github.com/orgs/DUNE-DAQ/projects/5/views/11), [NP04 computer inventory](https://twiki.cern.ch/twiki/bin/view/CENF/ComputerAssignments), [v3.0.0 Test Spreadsheet](https://docs.google.com/spreadsheets/d/1M0izRNNuv1pHVBbMfo4BPeCB3z_-MBFdNUgIS_vSPho/edit?usp=sharing)
@@ -70,19 +65,14 @@
    * `cd <work_dir>`
    * `source ./dbt-env.sh`
    * `dbt-workarea-env`
-   * `dbt-build.py`  # if needed
+   * `dbt-build`  # if needed
 
 ### Instructions for using the `hdf5_dump.py` script
 This script can be used to print out information from the HDF5 raw data files.  To invoke it use
-* `python3 <path>/hdf5_dump.py -f <filename> -p both`
-
-where
-* `<path>` is one of
-   * `$DBT_AREA_ROOT/sourcecode/dfmodules/scripts/hdf5dump` (if you have the _dfmodules_ repo checked out in your software area), or
-   * `$DFMODULES_FQ_DIR/dfmodules/bin/hdf5dump` (otherwise)
+* `hdf5_dump.py -f <filename> -p all`
 
 To see the list of available command-line options to the script use
-   * `python3 <path>/hdf5_dump.py -h`
+   * `hdf5_dump.py -h`
 
 ### Dumping the binary content of a certain block from HDF5 file
 To do that, there is a dedicated script that creates a binary file: `h5dump-shared`.
@@ -98,7 +88,7 @@ h5dump-shared -d TriggerRecord00001/TPC/APA000/Link00 -bLE -o old.bin swtest_run
 
 ### Sample integration tests
 
-There are a few integration tests available in the _integtest_ directory of the _dfmodules_ package.  To run them, we suggest adding the _dfmodules_ package to your software area, rebuilding your area, `cd sourcecode/dfmodules/integtest`, and cat the README file to view the suggestions listed within it.  (Those suggestions are along the lines of downloading an appropriate input data file and running a test with a command like `pytest -s four_process_quick_test.py --frame-file $PWD/frames.bin`.)
+There are a few integration tests available in the _integtest_ directory of the _dfmodules_ package.  To run them, we suggest adding the _dfmodules_ package to your software area, rebuilding your area, `cd sourcecode/dfmodules/integtest`, and cat the README file to view the suggestions listed within it.  (Those suggestions are along the lines of downloading an appropriate input data file and running a test with a command like `pytest -s minimal_system_quick_test.py --frame-file $PWD/frames.bin`.)
 
 ### Monitoring the system
 
@@ -135,23 +125,6 @@ A couple of additional notes:
    * `toffMg <level>` disables the specified level for *all* TRACE names
    * `tlvlM -n <TRACE name> <mask>` explicitly sets (and un-sets) the levels specified in the bitmask
 
-### Compile errors with `nwqueueadapters`
-
-In some rare circumstances, you may get compile errors like this:
-
-```
-In file included from .../sourcecode/nwqueueadapters/include/nwqueueadapters/NetworkToQueue.hpp:19,
-                 from .../sourcecode/nwqueueadapters/include/nwqueueadapters/AdapterMacros.hpp:14,
-                 from .../sourcecode/dfmessages/plugins/TriggerDecisionTokenNQ.cpp:10:
-.../sourcecode/nwqueueadapters/include/nwqueueadapters/NetworkObjectReceiver.hpp:14:10: fatal error: nwqueueadapters/networkobjectreceiver/Nljs.hpp: No such file or directory
-```
-
-If this occurs, simply re-run `dbt-build.py`, and the build should succeed on the second attempt. (If it does not, please report the problem on the #np04-daq-integration slack channel).
-
-### Occasional command timeouts at the start of the day
-
-Many people have noticed that the first attempt (or first few attempts) to run a MiniDAQ system with _nanorc_ on a given computer system, after being away for a while, can experience timeouts waiting for the commands to be delivered to the `daq_applications`.  This is still being investigated, and there are a couple of options:  simply try again, or increase the time that _nanorc_ waits for replies by using its `--timeout <value>` option.
-
 ### Persistent trouble delivering commands to processes on the NP04 DAQ cluster
 
 This is likely because the HTTP proxy environmental variables have not been unset.  Please try
@@ -159,20 +132,3 @@ This is likely because the HTTP proxy environmental variables have not been unse
 * `source ~np04daq/bin/web_proxy.sh -u` (which runs `unset HTTPS_PROXY; unset HTTP_PROXY; unset https_proxy; unset http_proxy`)
 
 and remember to re-set these env vars when you next want to interact with systems on the wider web, e.g. GitHub.
-
-<!--
-
-### Description of metrics that might be useful for debugging
-We introduced some metrics to understand the issue and the origin of obsolete fragments in the trigger receiver. They are:
- * `total_fragments` : Number of total fragments in the module buffers (books)
- * `trigger_decisions` : Number of trigger decisions in the module buffers that are awaiting for the corresponding triggers
- * `populated_trigger_iss` : Number of trigger ID with at least an associated fragment in the books
- * `old_fragments` : Number of fragments that are too old with respect to the current time. "Too old" is configurable. To be precise the current time is the TS of the latest trigger decision received by the module. 
- * `old_trigger_ids` : Number of Trigger IDs with a fragment that falls under the "old_fragments" category. 
-
-How the 2 middle metrics are with respect to one another is useful to understand what is happening. 
-* `trigger_decisions` = `populated_trigger_ids` : this is the normal operating condition. When the system is far from stressed, they usually are both 0. Still, it does not necessary means all is right. In this condition if `old_fragments` is not 0, it can mean that some fragments are missing and therefore a trigger record cannot be created. 
-* `trigger_decisions` > `populated_trigger_ids` : when this condition persists, we might have some issue with the fragment generator: some requests are late to be processed by the fragment generator
-* `trigger_decisions` < `populated_trigger_ids` : This is probably the most problematic situation. It means that either the fragment generator is producing fragments without a trigger decision, or that a trigger decision has been converted into a trigger record and written to disc, yet some fragments were left behind. 
--->
-
