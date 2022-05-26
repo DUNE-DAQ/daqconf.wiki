@@ -1,13 +1,9 @@
 ### Instructions for setting up a development software area
-25-May-2022 - Work in progress (the following steps have been verified to work)
-
-&#x1F53A;Please Note&#x1F53A; that as of 10-May, these instructions have modified to use `dbt-create` and `dbt-build` instead of `dbt-create.py` and `dbt-build.py` (no ".py" extension). [Although, the ".py" versions may still need to be used for a UPS-based software area.]
-
-&#x1F53A;Also Please Note&#x1F53A; that as of 27-Apr, these instructions have modified to use Spack-based nightly builds as the basis for our development software areas.  The selection of whether to use UPS or Spack is encapsulated in whether you run `setup_dbt dunedaq-v2.11.0` or `setup_dbt dunedaq-v2.11.0-spack`, so there is still the option to use a UPS-based nightly build.  This is mentioned in the appropriate location below, but we wanted to also mention this change at the start of these instructions.
+26-May-2022 - Work in progress (the following steps have been verified to work)
 
 [Here are some reference links: [NP04 computer inventory](https://twiki.cern.ch/twiki/bin/view/CENF/ComputerAssignments), [Working Group task lists](https://docs.google.com/spreadsheets/d/1q-aWGE42HWq0U6Cns2xQfGpxpBKQsgCIF8KxFdRsa5s), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/), [Testing spreadsheet](https://docs.google.com/spreadsheets/d/17u9ARrAuYHMqPIvBScDB5YA9GcVRUI683BXmScVYyyI/edit?usp=sharing)
 
-1. create a new software area based on the 25-May release (see step 1.iv for the exact `dbt-create` command to use)
+1. create a new software area based on the 26-May release (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
    1. If you are using one of the _np04daq_ computers, enable the web proxy:
@@ -18,9 +14,9 @@
       ```
       cd <directory_above_where_you_want_the_new_v2.11_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-      setup_dbt latest-spack # or setup_dbt latest
-      dbt-create -c -n N22-05-25 <work_dir>  # works for both C7 and CS8
-      # different commands are needed for C7 and CS8 when using UPS: dbt-create.py -c -n N22-05-25 <work_dir> vs. dbt-create.py -c -n N22-05-25-cs8 <work_dir>
+      setup_dbt latest-spack # or setup_dbt latest to use UPS
+      dbt-create -c -n N22-05-26 <work_dir>  # works for both C7 and CS8
+      # different commands are needed for C7 and CS8 when using UPS: dbt-create -c -n N22-05-26 <work_dir> vs. dbt-create -c -n N22-05-26-cs8 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -47,8 +43,7 @@
 1. setup the work area and build the software
    ```
    dbt-workarea-env
-   dbt-build -j 16   # dbt-build.py for UPS
-   dbt-workarea-env  # we re-run this to pick up locally-built libraries, binaries, and scripts
+   dbt-build -j 16
 
    ```
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
@@ -75,15 +70,10 @@
 
 ### Instructions for using the `hdf5_dump.py` script
 This script can be used to print out information from the HDF5 raw data files.  To invoke it use
-* `python3 <path>/hdf5_dump.py -f <filename> -p both`
-
-where
-* `<path>` is one of
-   * `$DBT_AREA_ROOT/sourcecode/dfmodules/scripts/hdf5dump` (if you have the _dfmodules_ repo checked out in your software area), or
-   * `$DFMODULES_FQ_DIR/dfmodules/bin/hdf5dump` (otherwise)
+* `hdf5_dump.py -f <filename> -p all`
 
 To see the list of available command-line options to the script use
-   * `python3 <path>/hdf5_dump.py -h`
+   * `hdf5_dump.py -h`
 
 ### Dumping the binary content of a certain block from HDF5 file
 To do that, there is a dedicated script that creates a binary file: `h5dump-shared`.
@@ -99,7 +89,7 @@ h5dump-shared -d TriggerRecord00001/TPC/APA000/Link00 -bLE -o old.bin swtest_run
 
 ### Sample integration tests
 
-There are a few integration tests available in the _integtest_ directory of the _dfmodules_ package.  To run them, we suggest adding the _dfmodules_ package to your software area, rebuilding your area, `cd sourcecode/dfmodules/integtest`, and cat the README file to view the suggestions listed within it.  (Those suggestions are along the lines of downloading an appropriate input data file and running a test with a command like `pytest -s four_process_quick_test.py --frame-file $PWD/frames.bin`.)
+There are a few integration tests available in the _integtest_ directory of the _dfmodules_ package.  To run them, we suggest adding the _dfmodules_ package to your software area, rebuilding your area, `cd sourcecode/dfmodules/integtest`, and cat the README file to view the suggestions listed within it.  (Those suggestions are along the lines of downloading an appropriate input data file and running a test with a command like `pytest -s minimal_system_quick_test.py --frame-file $PWD/frames.bin`.)
 
 ### Monitoring the system
 
@@ -136,23 +126,6 @@ A couple of additional notes:
    * `toffMg <level>` disables the specified level for *all* TRACE names
    * `tlvlM -n <TRACE name> <mask>` explicitly sets (and un-sets) the levels specified in the bitmask
 
-### Compile errors with `nwqueueadapters`
-
-In some rare circumstances, you may get compile errors like this:
-
-```
-In file included from .../sourcecode/nwqueueadapters/include/nwqueueadapters/NetworkToQueue.hpp:19,
-                 from .../sourcecode/nwqueueadapters/include/nwqueueadapters/AdapterMacros.hpp:14,
-                 from .../sourcecode/dfmessages/plugins/TriggerDecisionTokenNQ.cpp:10:
-.../sourcecode/nwqueueadapters/include/nwqueueadapters/NetworkObjectReceiver.hpp:14:10: fatal error: nwqueueadapters/networkobjectreceiver/Nljs.hpp: No such file or directory
-```
-
-If this occurs, simply re-run `dbt-build`, and the build should succeed on the second attempt. (If it does not, please report the problem on the #np04-daq-integration slack channel).
-
-### Occasional command timeouts at the start of the day
-
-Many people have noticed that the first attempt (or first few attempts) to run a MiniDAQ system with _nanorc_ on a given computer system, after being away for a while, can experience timeouts waiting for the commands to be delivered to the `daq_applications`.  This is still being investigated, and there are a couple of options:  simply try again, or increase the time that _nanorc_ waits for replies by using its `--timeout <value>` option.
-
 ### Persistent trouble delivering commands to processes on the NP04 DAQ cluster
 
 This is likely because the HTTP proxy environmental variables have not been unset.  Please try
@@ -160,19 +133,3 @@ This is likely because the HTTP proxy environmental variables have not been unse
 * `source ~np04daq/bin/web_proxy.sh -u` (which runs `unset HTTPS_PROXY; unset HTTP_PROXY; unset https_proxy; unset http_proxy`)
 
 and remember to re-set these env vars when you next want to interact with systems on the wider web, e.g. GitHub.
-
-<!--
-
-### Description of metrics that might be useful for debugging
-We introduced some metrics to understand the issue and the origin of obsolete fragments in the trigger receiver. They are:
- * `total_fragments` : Number of total fragments in the module buffers (books)
- * `trigger_decisions` : Number of trigger decisions in the module buffers that are awaiting for the corresponding triggers
- * `populated_trigger_iss` : Number of trigger ID with at least an associated fragment in the books
- * `old_fragments` : Number of fragments that are too old with respect to the current time. "Too old" is configurable. To be precise the current time is the TS of the latest trigger decision received by the module. 
- * `old_trigger_ids` : Number of Trigger IDs with a fragment that falls under the "old_fragments" category. 
-
-How the 2 middle metrics are with respect to one another is useful to understand what is happening. 
-* `trigger_decisions` = `populated_trigger_ids` : this is the normal operating condition. When the system is far from stressed, they usually are both 0. Still, it does not necessary means all is right. In this condition if `old_fragments` is not 0, it can mean that some fragments are missing and therefore a trigger record cannot be created. 
-* `trigger_decisions` > `populated_trigger_ids` : when this condition persists, we might have some issue with the fragment generator: some requests are late to be processed by the fragment generator
-* `trigger_decisions` < `populated_trigger_ids` : This is probably the most problematic situation. It means that either the fragment generator is producing fragments without a trigger decision, or that a trigger decision has been converted into a trigger record and written to disc, yet some fragments were left behind. 
--->
