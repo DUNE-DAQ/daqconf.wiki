@@ -1,7 +1,7 @@
 ### Instructions for setting up a development software area
 26-May-2022 - Work in progress (the following steps have been verified to work)
 
-[Here are some reference links: [NP04 computer inventory](https://twiki.cern.ch/twiki/bin/view/CENF/ComputerAssignments), [Working Group task lists](https://docs.google.com/spreadsheets/d/1q-aWGE42HWq0U6Cns2xQfGpxpBKQsgCIF8KxFdRsa5s), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/), [Testing spreadsheet](https://docs.google.com/spreadsheets/d/17u9ARrAuYHMqPIvBScDB5YA9GcVRUI683BXmScVYyyI/edit?usp=sharing)
+[Here are some reference links: [NP04 computer inventory](https://twiki.cern.ch/twiki/bin/view/CENF/ComputerAssignments), [Working Group task lists](https://docs.google.com/spreadsheets/d/1q-aWGE42HWq0U6Cns2xQfGpxpBKQsgCIF8KxFdRsa5s), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/), [v3.0.0 tag collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk/edit#gid=255871091), [Github Project(Beta) View of v3.0.0 Issues](https://github.com/orgs/DUNE-DAQ/projects/5/views/11), [v3.0.0 Test Spreadsheet](https://docs.google.com/spreadsheets/d/1M0izRNNuv1pHVBbMfo4BPeCB3z_-MBFdNUgIS_vSPho/edit?usp=sharing)
 
 1. create a new software area based on the 26-May release (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
@@ -43,6 +43,8 @@
 1. setup the work area and build the software
    ```
    dbt-workarea-env
+   git clone https://github.com/DUNE-DAQ/nanorc.git -b develop
+   cd nanorc; pip install -U .; cd ..
    dbt-build -j 16
 
    ```
