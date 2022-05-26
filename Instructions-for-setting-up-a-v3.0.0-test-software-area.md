@@ -1,5 +1,5 @@
 ### Instructions for setting up a v3.0.0 test software area
-25-May-2022 - Work in progress (the following steps have been verified to work)
+26-May-2022 - Work in progress (the following steps have been verified to work)
 
 [Here are some reference links: [v3.0.0 tag collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk/edit#gid=255871091), [Github Project(Beta) View of v3.0.0 Issues](https://github.com/orgs/DUNE-DAQ/projects/5/views/11), [NP04 computer inventory](https://twiki.cern.ch/twiki/bin/view/CENF/ComputerAssignments), [v3.0.0 Test Spreadsheet](https://docs.google.com/spreadsheets/d/1M0izRNNuv1pHVBbMfo4BPeCB3z_-MBFdNUgIS_vSPho/edit?usp=sharing)
 
@@ -15,7 +15,7 @@
       cd <directory_above_where_you_want_the_new_v3.0_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest-spack
-      dbt-create -b candidate -c rc-dunedaq-v3.0.0-3 <work_dir>
+      dbt-create -b candidate -c rc-dunedaq-v3.0.0-4 <work_dir>
       # dbt-create -b candidate -l  # To list all available candidate releases
       cd <work_dir>
       ```
@@ -34,7 +34,7 @@
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/daqconf.git -b v5.2.0
+            git clone https://github.com/DUNE-DAQ/daqconf.git -b v5.2.1
             cd ..
         fi
 
