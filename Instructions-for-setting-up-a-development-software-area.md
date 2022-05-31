@@ -52,8 +52,8 @@
    * e.g. `curl -o frames.bin -O https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download`
 1. `daqconf_multiru_gen --host-ru localhost <other_options> <subdir name to use for generated config files>`
    * e.g. `daqconf_multiru_gen --host-ru localhost --latency-buffer-size 200000 -d ./frames.bin -o . -s 10 mdapp_5proc`
-1. `nanorc <config name> boot init conf start <run number> wait 60 stop scrap terminate`
-   * e.g. `nanorc mdapp_5proc boot init conf start 111 wait 60 stop scrap terminate`
+1. `nanorc <config name> boot ${USER}_test init conf start <run number> wait 60 stop scrap terminate`
+   * e.g. `nanorc mdapp_5proc boot ${USER}_test init conf start 111 wait 60 stop scrap terminate`
    * or, you can simply invoke `nanorc mdapp_5proc` by itself and input the commands individually
    * &#x1F53A;Please Note:&#x1F53A; On the np04 DAQ cluster, the HTTP proxy must be disabled in order to get _nanorc_ to run correctly.  This can be done with `source ~np04daq/bin/web_proxy.sh -u` (which runs `unset HTTPS_PROXY; unset HTTP_PROXY; unset https_proxy; unset http_proxy`).
    * &#x1F53A;Also Please Note:&#x1F53A; On lxplus, you may need to use the "`--kerberos`" option to `nanorc` in order to get the DAQ applications to boot (e.g. `nanorc --kerberos <other options and arguments>`).
