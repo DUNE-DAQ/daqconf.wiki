@@ -45,7 +45,7 @@
             git clone https://github.com/DUNE-DAQ/timing.git -b develop
             git clone https://github.com/DUNE-DAQ/timinglibs.git -b develop
             git clone https://github.com/DUNE-DAQ/trigger.git -b develop
-            git clone https://github.com/DUNE-DAQ/dpm.git -b develop
+            git clone https://github.com/DUNE-DAQ/dqm.git -b develop
             cd ..
         fi
 
