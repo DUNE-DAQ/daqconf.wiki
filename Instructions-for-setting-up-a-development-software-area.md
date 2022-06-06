@@ -19,7 +19,7 @@
       # different commands are needed for C7 and CS8 when using UPS: dbt-create -c -n N22-06-06 <work_dir> vs. dbt-create -c -n N22-06-06-cs8 <work_dir>
       cd <work_dir>
       ```
-   1. Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
+   1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
 1. add any desired repositories to the /sourcecode area. An example is provided here.
    1. clone the repositories (the following block has some extra directory checking; it can all be copy/pasted into your shell window)
         ```
