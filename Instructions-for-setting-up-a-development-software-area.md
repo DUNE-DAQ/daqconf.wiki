@@ -12,7 +12,7 @@
       ```
    1. Here are the steps for creating the new software area:
       ```
-      cd <directory_above_where_you_want_the_new_v2.11_software_area>
+      cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest-spack # or setup_dbt latest to use UPS
       dbt-create -c -n N22-06-06 <work_dir>  # works for both C7 and CS8
