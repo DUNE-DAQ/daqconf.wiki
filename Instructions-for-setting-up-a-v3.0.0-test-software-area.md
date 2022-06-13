@@ -1,5 +1,5 @@
 ### Instructions for setting up a v3.0.0 test software area
-10-Jun-2022 - Work in progress (the following steps have been verified to work)
+13-Jun-2022 - Work in progress (the following steps have been verified to work)
 
 [Here are some reference links: [v3.0.0 tag collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk/edit#gid=255871091), [Github Project(Beta) View of v3.0.0 Issues](https://github.com/orgs/DUNE-DAQ/projects/5/views/11), [NP04 computer inventory](https://twiki.cern.ch/twiki/bin/view/CENF/ComputerAssignments), [v3.0.0 Test Spreadsheet](https://docs.google.com/spreadsheets/d/1M0izRNNuv1pHVBbMfo4BPeCB3z_-MBFdNUgIS_vSPho/edit?usp=sharing)
 
@@ -14,9 +14,8 @@
       ```
       cd <directory_above_where_you_want_the_new_v3.0_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-      setup_dbt latest
-      dbt-create -c -b candidate rc-dunedaq-v3.0.0-5 <work_dir>
-      # dbt-create -b candidate -l  # To list all available candidate releases
+      setup_dbt dunedaq-v3.0.0
+      dbt-create -c dunedaq-v3.0.0 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
