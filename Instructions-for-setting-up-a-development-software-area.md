@@ -1,9 +1,9 @@
 ### Instructions for setting up a development software area
-27-Jun-2022 - Work in progress (the following steps have been verified to work)
+28-Jun-2022 - Work in progress (the following steps have been verified to work)
 
 [Here are some reference links: [NP04 computer inventory](https://twiki.cern.ch/twiki/bin/view/CENF/ComputerAssignments), [Working Group task lists](https://docs.google.com/spreadsheets/d/1q-aWGE42HWq0U6Cns2xQfGpxpBKQsgCIF8KxFdRsa5s), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/), [v3.0.0 tag collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk/edit#gid=255871091), [Github Project(Beta) View of v3.0.0 Issues](https://github.com/orgs/DUNE-DAQ/projects/5/views/11), [v3.0.0 Test Spreadsheet](https://docs.google.com/spreadsheets/d/1M0izRNNuv1pHVBbMfo4BPeCB3z_-MBFdNUgIS_vSPho/edit?usp=sharing), [software package tagging instructions](https://hackmd.io/xkMZpIyNSwyFNCCP35uaDw?view#Tagging-procedure)
 
-1. create a new software area based on the 27-Jun nightly build (see step 1.iv for the exact `dbt-create` command to use)
+1. create a new software area based on the 28-Jun nightly build (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
    1. If you are using one of the _np04daq_ computers, enable the web proxy:
@@ -15,7 +15,7 @@
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest-spack
-      dbt-create -c -n N22-06-27 <work_dir>  # works for both C7 and CS8
+      dbt-create -c -n N22-06-28 <work_dir>  # works for both C7 and CS8
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -35,9 +35,6 @@
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/daqconf.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
-            git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b develop
-            git clone https://github.com/DUNE-DAQ/readoutlibs.git -b develop
-            git clone https://github.com/DUNE-DAQ/readoutmodules.git -b develop
             cd ..
         fi
 
