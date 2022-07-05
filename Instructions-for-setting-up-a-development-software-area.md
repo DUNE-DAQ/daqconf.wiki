@@ -34,7 +34,7 @@
         else
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/daqconf.git -b develop
-            git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b plasorak/partition-not-at-boot
             cd ..
         fi
 
@@ -53,18 +53,18 @@
    * e.g. `curl -o frames.bin -O https://cernbox.cern.ch/index.php/s/0XzhExSIMQJUsp0/download`
 1. `daqconf_multiru_gen --host-ru localhost <other_options> <subdir name to use for generated config files>`
    * e.g. `daqconf_multiru_gen --host-ru localhost --latency-buffer-size 200000 -d ./frames.bin -o . -s 10 mdapp_5proc`
-1. `nanorc <config name> boot ${USER}-test init conf start <run number> wait 60 stop scrap terminate`
-   * e.g. `nanorc mdapp_5proc boot ${USER}-test init conf start 111 wait 60 stop scrap terminate`
-   * or, you can simply invoke `nanorc mdapp_5proc` by itself and input the commands individually
+1. `nanorc <config name> <partition name> boot init conf start <run number> wait 60 stop scrap terminate`
+   * e.g. `nanorc mdapp_5proc ${USER}-test boot init conf start 111 wait 60 stop scrap terminate`
+   * or, you can simply invoke `nanorc mdapp_5proc ${USER}-test` by itself and input the commands individually
    * &#x1F53A;Please Note:&#x1F53A; On the np04 DAQ cluster, the HTTP proxy must be disabled in order to get _nanorc_ to run correctly.  This can be done with `source ~np04daq/bin/web_proxy.sh -u` (which runs `unset HTTPS_PROXY; unset HTTP_PROXY; unset https_proxy; unset http_proxy`).
    * &#x1F53A;Also Please Note:&#x1F53A; On lxplus, you may need to use the "`--kerberos`" option to `nanorc` in order to get the DAQ applications to boot (e.g. `nanorc --kerberos <other options and arguments>`).
 1. You can generate a configuration with multiple processes where supported by adding command-line options:
    1. multiple readout processes: --host-ru
       * `daqconf_multiru_gen --host-ru localhost --host-ru localhost [...] <other_options> mdapp_Nproc`
-      * `nanorc mdapp_Nproc ...`
+      * `nanorc mdapp_Nproc <partition name> ...`
    1. multiple dataflow processes: --host-df
       * `daqconf_multiru_gen --host-df localhost --host-df localhost [...] <other_options> mdapp_Nproc`
-      * `nanorc mdapp_Nproc ...`
+      * `nanorc mdapp_Nproc <partition name>...`
 1. When you return to working with the software area after logging out, the steps that you'll need to redo are the following:
    * `cd <work_dir>`
    * `source ./dbt-env.sh`
