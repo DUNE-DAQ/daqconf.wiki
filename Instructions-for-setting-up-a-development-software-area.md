@@ -35,7 +35,6 @@
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/daqconf.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
-            cd dfmodules; git checkout plasorak/partition-not-at-boot; cd ..
             cd ..
         fi
 
