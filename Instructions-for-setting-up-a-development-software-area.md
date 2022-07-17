@@ -1,5 +1,5 @@
 ### Instructions for setting up a development software area
-13-Jul-2022 - Work in progress (the following steps have been verified to work)
+17-Jul-2022 - Work in progress (the following steps have been verified to work)
 
 Reference links:
 * current dev cycle: [v3.1.0 tag collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk), [Github Project(Beta) View of v3.1.0 Issues](https://github.com/orgs/DUNE-DAQ/projects/5/views/16)
@@ -8,7 +8,7 @@ Reference links:
 * other: [Working Group task lists](https://docs.google.com/spreadsheets/d/1q-aWGE42HWq0U6Cns2xQfGpxpBKQsgCIF8KxFdRsa5s), [List of DUNE-DAQ GitHub teams and repos](https://github.com/DUNE-DAQ/daq-release/blob/develop/docs/team_repos.md)
 * Main [grafana dashboard](http://np04-srv-009:3000/d/ZQf3HyLnz3/daq-overview?orgId=1&refresh=5s)
 
-1. create a new software area based on the 13-Jul nightly build (see step 1.iv for the exact `dbt-create` command to use)
+1. create a new software area based on the 17-Jul nightly build (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
    1. If you are using one of the _np04daq_ computers, enable the web proxy:
@@ -20,7 +20,7 @@ Reference links:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest-spack
-      dbt-create -c -n N22-07-13 <work_dir>  # works for both C7 and CS8
+      dbt-create -c -n N22-07-17 <work_dir>  # works for both C7 and CS8
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -47,10 +47,6 @@ Reference links:
 1. setup the work area and build the software
    ```
    dbt-workarea-env
-   git clone https://github.com/DUNE-DAQ/nanorc.git -b develop
-   cd nanorc; pip install -U .; cd ..
-   git clone https://github.com/DUNE-DAQ/integrationtest.git -b develop
-   cd integrationtest; pip install -U .; cd ..
    dbt-build -j 20
 
    ```
@@ -58,8 +54,8 @@ Reference links:
    * e.g. `curl -o frames.bin -O https://cernbox.cern.ch/index.php/s/0XzhExSIMQJUsp0/download`
 1. `daqconf_multiru_gen --host-ru localhost <other_options> <subdir name to use for generated config files>`
    * e.g. `daqconf_multiru_gen --host-ru localhost --latency-buffer-size 200000 -d ./frames.bin -o . -s 10 mdapp_5proc`
-1. `nanorc <config name> <partition name> boot init conf start <run number> wait 60 stop scrap terminate`
-   * e.g. `nanorc mdapp_5proc ${USER}-test boot init conf start 111 wait 60 stop scrap terminate`
+1. `nanorc <config name> <partition name> boot conf start_run <run number> wait 60 stop_run scrap terminate`
+   * e.g. `nanorc mdapp_5proc ${USER}-test boot conf start_run 111 wait 60 stop_run scrap terminate`
    * or, you can simply invoke `nanorc mdapp_5proc ${USER}-test` by itself and input the commands individually
    * &#x1F53A;Please Note:&#x1F53A; On the np04 DAQ cluster, the HTTP proxy must be disabled in order to get _nanorc_ to run correctly.  This can be done with `source ~np04daq/bin/web_proxy.sh -u` (which runs `unset HTTPS_PROXY; unset HTTP_PROXY; unset https_proxy; unset http_proxy`).
    * &#x1F53A;Also Please Note:&#x1F53A; On lxplus, you may need to use the "`--kerberos`" option to `nanorc` in order to get the DAQ applications to boot (e.g. `nanorc --kerberos <other options and arguments>`).
