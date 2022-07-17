@@ -1,4 +1,7 @@
-### Instructions for setting up a v3.0.0 test software area
+### DRAFT - not ready for use!
+
+
+### Instructions for setting up a v3.1.0 test software area
 17-Jul-2022 - Work in progress (the following steps have been verified to work)
 
 <!--[Here are some reference links: [Official v3.0.0 documentation](https://dune-daq-sw.readthedocs.io/en/v3.0.0/), [v3.0.0 tag collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk/edit#gid=255871091), [Github Project(Beta) View of v3.0.0 Issues](https://github.com/orgs/DUNE-DAQ/projects/5/views/11), [NP04 computer inventory](https://twiki.cern.ch/twiki/bin/view/CENF/ComputerAssignments), [v3.0.0 Test Spreadsheet](https://docs.google.com/spreadsheets/d/1M0izRNNuv1pHVBbMfo4BPeCB3z_-MBFdNUgIS_vSPho/edit?usp=sharing)-->
