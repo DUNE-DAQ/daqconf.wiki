@@ -1,4 +1,4 @@
-### Instructions for setting up a v3.1.0 test software area
+### Instructions for setting up a v3.1.0 software area
 17-Jul-2022 - Work in progress (the following steps have been verified to work)
 
 Reference links:
