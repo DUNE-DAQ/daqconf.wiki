@@ -1,10 +1,12 @@
-### DRAFT - not ready for use!
-
-
 ### Instructions for setting up a v3.1.0 test software area
 17-Jul-2022 - Work in progress (the following steps have been verified to work)
 
-<!--[Here are some reference links: [Official v3.0.0 documentation](https://dune-daq-sw.readthedocs.io/en/v3.0.0/), [v3.0.0 tag collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk/edit#gid=255871091), [Github Project(Beta) View of v3.0.0 Issues](https://github.com/orgs/DUNE-DAQ/projects/5/views/11), [NP04 computer inventory](https://twiki.cern.ch/twiki/bin/view/CENF/ComputerAssignments), [v3.0.0 Test Spreadsheet](https://docs.google.com/spreadsheets/d/1M0izRNNuv1pHVBbMfo4BPeCB3z_-MBFdNUgIS_vSPho/edit?usp=sharing)-->
+Reference links:
+* current dev cycle: [v3.1.0 tag collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk), [Github Project(Beta) View of v3.1.0 Issues](https://github.com/orgs/DUNE-DAQ/projects/5/views/16)
+* general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
+* testing: [v3.0.0 Test Spreadsheet](https://docs.google.com/spreadsheets/d/1M0izRNNuv1pHVBbMfo4BPeCB3z_-MBFdNUgIS_vSPho/edit?usp=sharing), [v3.1.0 Test Spreadsheet](https://docs.google.com/spreadsheets/d/1pwCJKMOY3kYqr3UfVD5UetC4f1lgQWDA9_XWkz_0Zoc/edit?usp=sharing), [NP04 computer inventory](https://twiki.cern.ch/twiki/bin/view/CENF/ComputerAssignments)
+* other: [Working Group task lists](https://docs.google.com/spreadsheets/d/1q-aWGE42HWq0U6Cns2xQfGpxpBKQsgCIF8KxFdRsa5s), [List of DUNE-DAQ GitHub teams and repos](https://github.com/DUNE-DAQ/daq-release/blob/develop/docs/team_repos.md)
+* Main [grafana dashboard](http://np04-srv-009:3000/d/ZQf3HyLnz3/daq-overview?orgId=1&refresh=5s)
 
 1. create a new software area based on the most recent dunedaq-v3.1.0 candidate release (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools/README_spack/)
@@ -17,7 +19,7 @@
       ```
       cd <directory_above_where_you_want_the_new_v3.1_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-      setup_dbt dunedaq-v3.1.0
+      setup_dbt latest-spack
       dbt-create -c -b candidate rc-dunedaq-v3.1.0-1 <work_dir>
       cd <work_dir>
       ```
