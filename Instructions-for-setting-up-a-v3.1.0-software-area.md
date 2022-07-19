@@ -39,7 +39,7 @@ Reference links:
         else
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/daqconf.git -b plasorak/timing_gen_bugfix
-            git clone https://github.com/DUNE-DAQ/daqconf.git -b prep-release/dunedaq-v3.1.0
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b prep-release/dunedaq-v3.1.0
             cd ..
         fi
 
