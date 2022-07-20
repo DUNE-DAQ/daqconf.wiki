@@ -1,5 +1,5 @@
 ### Instructions for setting up a v3.1.0 software area
-18-Jul-2022 - Work in progress (the following steps have been verified to work)
+19-Jul-2022 - Work in progress (the following steps have been verified to work)
 
 Reference links:
 * current dev cycle: [v3.1.0 tag collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk), [Github Project(Beta) View of v3.1.0 Issues](https://github.com/orgs/DUNE-DAQ/projects/5/views/16)
@@ -40,6 +40,7 @@ Reference links:
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/daqconf.git -b prep-release/dunedaq-v3.1.0
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b prep-release/dunedaq-v3.1.0
+            git clone https://github.com/DUNE-DAQ/timinglibs.git -b prep-release/dunedaq-v3.1.0
             cd ..
         fi
 
@@ -47,6 +48,8 @@ Reference links:
 1. setup the work area and build the software
    ```
    dbt-workarea-env
+   git clone https://github.com/DUNE-DAQ/nanorc.git -b prep-release/dunedaq-v3.1.0
+   cd nanorc ; pip install -U . ; cd ..
    dbt-build
 
    ```
