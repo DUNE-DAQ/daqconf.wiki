@@ -47,6 +47,7 @@ Reference links:
             git clone https://github.com/DUNE-DAQ/flxlibs.git -b prep-release/dunedaq-v3.1.0
             git clone https://github.com/DUNE-DAQ/timing.git -b prep-release/dunedaq-v3.1.0
             git clone https://github.com/DUNE-DAQ/timinglibs.git -b prep-release/dunedaq-v3.1.0
+            git clone https://github.com/DUNE-DAQ/appfwk.git -b prep-release/dunedaq-v3.1.0
             cd ..
         fi
 
