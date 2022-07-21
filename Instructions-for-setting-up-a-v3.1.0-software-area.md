@@ -42,7 +42,10 @@ Reference links:
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b prep-release/dunedaq-v3.1.0
             git clone https://github.com/DUNE-DAQ/detchannelmaps.git -b prep-release/dunedaq-v3.1.0
             git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b prep-release/dunedaq-v3.1.0
+            git clone https://github.com/DUNE-DAQ/readoutlibs.git -b prep-release/dunedaq-v3.1.0
+            git clone https://github.com/DUNE-DAQ/readoutmodules.git -b prep-release/dunedaq-v3.1.0
             git clone https://github.com/DUNE-DAQ/flxlibs.git -b prep-release/dunedaq-v3.1.0
+            git clone https://github.com/DUNE-DAQ/timing.git -b prep-release/dunedaq-v3.1.0
             git clone https://github.com/DUNE-DAQ/timinglibs.git -b prep-release/dunedaq-v3.1.0
             cd ..
         fi
