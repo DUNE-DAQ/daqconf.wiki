@@ -38,16 +38,17 @@ Reference links:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
+            git clone https://github.com/DUNE-DAQ/appfwk.git -b prep-release/dunedaq-v3.1.0
             git clone https://github.com/DUNE-DAQ/daqconf.git -b prep-release/dunedaq-v3.1.0
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b prep-release/dunedaq-v3.1.0
             git clone https://github.com/DUNE-DAQ/detchannelmaps.git -b prep-release/dunedaq-v3.1.0
             git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b prep-release/dunedaq-v3.1.0
+            git clone https://github.com/DUNE-DAQ/listrev.git -b prep-release/dunedaq-v3.1.0
             git clone https://github.com/DUNE-DAQ/readoutlibs.git -b prep-release/dunedaq-v3.1.0
             git clone https://github.com/DUNE-DAQ/readoutmodules.git -b prep-release/dunedaq-v3.1.0
             git clone https://github.com/DUNE-DAQ/flxlibs.git -b prep-release/dunedaq-v3.1.0
             git clone https://github.com/DUNE-DAQ/timing.git -b prep-release/dunedaq-v3.1.0
             git clone https://github.com/DUNE-DAQ/timinglibs.git -b prep-release/dunedaq-v3.1.0
-            git clone https://github.com/DUNE-DAQ/appfwk.git -b prep-release/dunedaq-v3.1.0
             cd ..
         fi
 
