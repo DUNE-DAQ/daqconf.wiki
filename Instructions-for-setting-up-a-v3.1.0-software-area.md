@@ -57,7 +57,13 @@ Reference links:
    ```
    dbt-workarea-env
    dbt-build
-
+   ```
+1. install the prep-release version of nanorc:
+   ```
+   git clone https://github.com/DUNE-DAQ/nanorc.git -b prep-release/dunedaq-v3.1.0
+   cd nanorc
+   pip install .
+   cd ..
    ```
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/0XzhExSIMQJUsp0/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
    * e.g. `curl -o frames.bin -O https://cernbox.cern.ch/index.php/s/0XzhExSIMQJUsp0/download`
