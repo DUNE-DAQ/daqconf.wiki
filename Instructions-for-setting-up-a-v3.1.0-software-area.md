@@ -1,5 +1,5 @@
 ### Instructions for setting up a v3.1.0 software area
-21-Jul-2022 - Work in progress (the following steps have been verified to work)
+25-Jul-2022 - Work in progress (the following steps have been verified to work)
 
 Reference links:
 * current dev cycle: [v3.1.0 tag collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk), [Github Project(Beta) View of v3.1.0 Issues](https://github.com/orgs/DUNE-DAQ/projects/5/views/16)
@@ -20,7 +20,7 @@ Reference links:
       cd <directory_above_where_you_want_the_new_v3.1_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest-spack
-      dbt-create -c -b candidate rc-dunedaq-v3.1.0-1 <work_dir>
+      dbt-create -c dunedaq-v3.1.0 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -38,32 +38,19 @@ Reference links:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/appfwk.git -b prep-release/dunedaq-v3.1.0
             git clone https://github.com/DUNE-DAQ/daqconf.git -b prep-release/dunedaq-v3.1.0
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b prep-release/dunedaq-v3.1.0
-            git clone https://github.com/DUNE-DAQ/detchannelmaps.git -b prep-release/dunedaq-v3.1.0
-            git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b prep-release/dunedaq-v3.1.0
-            git clone https://github.com/DUNE-DAQ/listrev.git -b prep-release/dunedaq-v3.1.0
-            git clone https://github.com/DUNE-DAQ/readoutlibs.git -b prep-release/dunedaq-v3.1.0
-            git clone https://github.com/DUNE-DAQ/readoutmodules.git -b prep-release/dunedaq-v3.1.0
-            git clone https://github.com/DUNE-DAQ/flxlibs.git -b prep-release/dunedaq-v3.1.0
-            git clone https://github.com/DUNE-DAQ/timing.git -b prep-release/dunedaq-v3.1.0
-            git clone https://github.com/DUNE-DAQ/timinglibs.git -b prep-release/dunedaq-v3.1.0
             cd ..
         fi
 
         ```
-1. setup the work area and build the software
+1. setup the work area, install the correct version of `nanorc`, and build the software
    ```
    dbt-workarea-env
-   dbt-build
-   ```
-1. install the prep-release version of nanorc:
-   ```
    git clone https://github.com/DUNE-DAQ/nanorc.git -b prep-release/dunedaq-v3.1.0
-   cd nanorc
-   pip install .
-   cd ..
+   cd nanorc; pip install -U .; cd ..
+   dbt-build
+
    ```
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/0XzhExSIMQJUsp0/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
    * e.g. `curl -o frames.bin -O https://cernbox.cern.ch/index.php/s/0XzhExSIMQJUsp0/download`
