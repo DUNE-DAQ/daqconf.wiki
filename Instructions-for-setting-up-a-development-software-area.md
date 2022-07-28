@@ -19,7 +19,7 @@ Reference links:
       ```
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-      setup_dbt latest-spack
+      setup_dbt dunedaq-v3.1.0
       dbt-create -c -n N22-07-28 <work_dir>  # works for both C7 and CS8
       cd <work_dir>
       ```
@@ -39,6 +39,8 @@ Reference links:
         else
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/daqconf.git -b develop
+            git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop
+            git clone https://github.com/DUNE-DAQ/timinglibs.git -b develop
             cd ..
         fi
 
