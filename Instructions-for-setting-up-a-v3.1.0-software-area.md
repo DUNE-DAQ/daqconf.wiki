@@ -1,5 +1,5 @@
 ### Instructions for setting up a v3.1.0 software area
-26-Jul-2022 - Work in progress (the following steps have been verified to work)
+28-Jul-2022 - Work in progress (the following steps have been verified to work)
 
 Reference links:
 * current dev cycle: [v3.1.0 tag collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk), [Github Project(Beta) View of v3.1.0 Issues](https://github.com/orgs/DUNE-DAQ/projects/5/views/16)
@@ -19,7 +19,7 @@ Reference links:
       ```
       cd <directory_above_where_you_want_the_new_v3.1_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-      setup_dbt latest-spack
+      setup_dbt dunedaq-v3.1.0
       dbt-create -c dunedaq-v3.1.0 <work_dir>
       cd <work_dir>
       ```
@@ -38,8 +38,7 @@ Reference links:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/daqconf.git -b v5.4.1
-            git clone https://github.com/DUNE-DAQ/dfmodules.git -b v2.8.2
+            git clone https://github.com/DUNE-DAQ/daqconf.git -b dunedaq-v3.1.0
             cd ..
         fi
 
