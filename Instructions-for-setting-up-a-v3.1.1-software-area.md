@@ -1,5 +1,5 @@
 ### Instructions for setting up a v3.1.1 software area
-01-Aug-2022 - Work in progress (the following steps have been verified to work)
+20-Aug-2022 - Work in progress (the following steps have been verified to work)
 
 Reference links:
 * current dev cycle: [v3.1.0 tag collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk), [Github Project(Beta) View of v3.1.0 Issues](https://github.com/orgs/DUNE-DAQ/projects/5/views/16)
@@ -8,7 +8,7 @@ Reference links:
 * other: [Working Group task lists](https://docs.google.com/spreadsheets/d/1q-aWGE42HWq0U6Cns2xQfGpxpBKQsgCIF8KxFdRsa5s), [List of DUNE-DAQ GitHub teams and repos](https://github.com/DUNE-DAQ/daq-release/blob/develop/docs/team_repos.md)
 * Main [grafana dashboard](http://np04-srv-009:3000/d/ZQf3HyLnz3/daq-overview?orgId=1&refresh=5s)
 
-1. create a new software area based on the most recent dunedaq-v3.1.0 candidate release (see step 1.iv for the exact `dbt-create` command to use)
+1. create a new software area based on the most recent dunedaq-v3.1.1 candidate release (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools/README_spack/)
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
    1. If you are using one of the _np04daq_ computers, enable the web proxy:
@@ -19,8 +19,8 @@ Reference links:
       ```
       cd <directory_above_where_you_want_the_new_v3.1_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-      setup_dbt dunedaq-v3.1.0
-      dbt-create -c dunedaq-v3.1.0 <work_dir>
+      setup_dbt dunedaq-v3.1.1
+      dbt-create -c dunedaq-v3.1.1 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -38,9 +38,8 @@ Reference links:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/daqconf.git -b patch/v3.1.x
-            git clone https://github.com/DUNE-DAQ/flxlibs.git -b patch/v3.1.x
-            git clone https://github.com/DUNE-DAQ/wibmod.git -b patch/v3.1.x
+            git clone https://github.com/DUNE-DAQ/daqconf.git -b dunedaq-v3.1.1
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b dunedaq-v3.1.1
             cd ..
         fi
 
@@ -48,8 +47,6 @@ Reference links:
 1. setup the work area, install the correct version of `nanorc`, and build the software
    ```
    dbt-workarea-env
-   git clone https://github.com/DUNE-DAQ/nanorc.git -b patch/v3.1.x
-   cd nanorc ; pip install -U . ; cd ..
    dbt-build
 
    ```
