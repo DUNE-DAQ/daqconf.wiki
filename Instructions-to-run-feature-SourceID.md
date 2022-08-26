@@ -92,6 +92,7 @@ trigger_rate_hz = 0.1
 100 0 4 6 3 localhost 0 0 0
 101 1 4 6 3 localhost 0 0 1
 ```
+The hw map for the NP04 coldbox can be found [[here][https://github.com/DUNE-DAQ/detchannelmaps/blob/feature/SourceID/config/pd2hd/PD2HDHardwareMap_v1.txt]].
 
 1. Generate a configuration, e.g.:
 ```
