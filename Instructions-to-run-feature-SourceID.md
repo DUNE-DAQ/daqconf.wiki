@@ -2,9 +2,8 @@
 26-Aug-2022 - Work in progress (the following steps have been verified to work)
 
 Reference links:
-* current dev cycle: [v3.1.0 tag collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk), [Github Project(Beta) View of v3.1.0 Issues](https://github.com/orgs/DUNE-DAQ/projects/5/views/16)
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
-* testing: [v3.0.0 Test Spreadsheet](https://docs.google.com/spreadsheets/d/1M0izRNNuv1pHVBbMfo4BPeCB3z_-MBFdNUgIS_vSPho/edit?usp=sharing), [v3.1.0 Test Spreadsheet](https://docs.google.com/spreadsheets/d/1pwCJKMOY3kYqr3UfVD5UetC4f1lgQWDA9_XWkz_0Zoc/edit?usp=sharing), [NP04 computer inventory](https://twiki.cern.ch/twiki/bin/view/CENF/ComputerAssignments)
+* testing: [NP04 computer inventory](https://twiki.cern.ch/twiki/bin/view/CENF/ComputerAssignments)
 * other: [Working Group task lists](https://docs.google.com/spreadsheets/d/1q-aWGE42HWq0U6Cns2xQfGpxpBKQsgCIF8KxFdRsa5s), [List of DUNE-DAQ GitHub teams and repos](https://github.com/DUNE-DAQ/daq-release/blob/develop/docs/team_repos.md)
 * Main [grafana dashboard](http://np04-srv-009:3000/d/ZQf3HyLnz3/daq-overview?orgId=1&refresh=5s)
 
