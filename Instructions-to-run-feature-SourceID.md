@@ -1,5 +1,5 @@
 ### Instructions for setting up a development software area using feature/SourceID
-26-Aug-2022 - Work in progress (the following steps have been verified to work)
+28-Aug-2022 - Work in progress (the following steps have been verified to work)
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -22,7 +22,7 @@ Reference links:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest-spack
-      dbt-create -c -n NT22-08-25 <work_dir>  # works for both C7 and CS8
+      dbt-create -c -n NT22-08-28 <work_dir>  # works for both C7 and CS8
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -48,8 +48,6 @@ Reference links:
 1. setup the work area and build the software
    ```
    dbt-workarea-env
-   git clone https://github.com/DUNE-DAQ/nanorc.git -b develop
-   cd nanorc ; pip install -U . ; cd ..
    dbt-build -j 20
 
    ```
