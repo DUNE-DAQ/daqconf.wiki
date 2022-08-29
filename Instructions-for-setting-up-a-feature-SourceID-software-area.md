@@ -1,7 +1,7 @@
 ### Instructions for setting up a feature/SourceID software area
 28-Aug-2022 - Work in progress (the following steps have been verified to work)
 
-The _feature/SourceID_ branches are still a work in progress, so we don't yet expect the generation of configurations and the running of _nanorc_ to work.
+&#x1F53A;These instructions have been replaced by newer ones [here](https://github.com/DUNE-DAQ/daqconf/wiki/Instructions-to-run-feature-SourceID).  Please use those instead.&#x1F53A;
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
