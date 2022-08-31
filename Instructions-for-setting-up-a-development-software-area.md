@@ -55,48 +55,47 @@ Reference links:
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/0XzhExSIMQJUsp0/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
    * e.g. `curl -o frames.bin -O https://cernbox.cern.ch/index.php/s/0XzhExSIMQJUsp0/download`
 1. prepare a daqconf.ini file, e.g.:
-```
-# These sections must be present for defaults to be populated in config map.
-# Override parameters as needed
+   ```
+   # These sections must be present for defaults to be populated in config map.
+   # Override parameters as needed
 
-[daqconf]
-ers_impl=cern
-opmon_impl=cern
+   [daqconf]
+   #ers_impl=cern
+   #opmon_impl=cern
 
-[timing]
+   [timing]
 
-[readout]
-enable_software_tpg = true
-data_rate_slowdown_factor = 10
-#clock_speed_hz = 62500000
-#data_file = ./wib2-frames.bin
-readout_sends_tp_fragments = false
+   [readout]
+   #enable_software_tpg = true
+   data_rate_slowdown_factor = 10
+   #clock_speed_hz = 62500000
+   #data_file = ./wib2-frames.bin
+   readout_sends_tp_fragments = false
 
-[trigger]
-trigger_activity_config = dict(prescale=1000)
-trigger_window_before_ticks = 10000
-trigger_window_after_ticks = 10000
-trigger_rate_hz = 0.1
+   [trigger]
+   trigger_activity_config = dict(prescale=1000)
+   trigger_window_before_ticks = 10000
+   trigger_window_after_ticks = 10000
+   trigger_rate_hz = 0.1
 
-[dataflow]
+   [dataflow]
 
-[dataflow.dataflow0]
+   [dataflow.dataflow0]
 
-[dqm]
+   [dqm]
 
-```
-1. prepare a hardware map file, listing the detector links (true or fake) that you want to run with, e.g.:
-```
-# DRO_SourceID DetLink DetSlot DetCrate DetID DRO_Host DRO_Card DRO_SLR DRO_Link 
-100 0 4 6 3 localhost 0 0 0
-101 1 4 6 3 localhost 0 0 1
-```
-The hw map for the NP04 coldbox can be found [[here][https://github.com/DUNE-DAQ/detchannelmaps/blob/feature/SourceID/config/pd2hd/PD2HDHardwareMap_v1.txt]].
-
+   ```
+1. prepare a hardware map file (e.g. my_hw_map.txt), listing the detector links (true or fake) that you want to run with, e.g.:
+   ```
+   # DRO_SourceID DetLink DetSlot DetCrate DetID DRO_Host DRO_Card DRO_SLR DRO_Link 
+   100 0 4 6 3 localhost 0 0 0
+   101 1 4 6 3 localhost 0 0 1
+   ```
+   The hw map for the NP04 coldbox can be found [here](https://github.com/DUNE-DAQ/detchannelmaps/blob/feature/SourceID/config/pd2hd/PD2HDHardwareMap_v1.txt).
 1. Generate a configuration, e.g.:
-```
-daqconf_multiru_gen -c ./daqconf.ini --hardware-map-file ./my_hw_map.txt my_test_config
-```
+   ```
+   daqconf_multiru_gen -c ./daqconf.ini --hardware-map-file ./my_hw_map.txt my_test_config
+   ```
 1. `nanorc <config name> <partition name> boot conf start_run <run number> wait 60 stop_run scrap terminate`
    * e.g. `nanorc my_test_config ${USER}-test boot conf start_run 111 wait 60 stop_run scrap terminate`
    * or, you can simply invoke `nanorc my_test_config ${USER}-test` by itself and input the commands individually
