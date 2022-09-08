@@ -70,6 +70,31 @@ Reference links:
      }
    }
    ```
+
+   <details>
+     <summary>Another option</summary>
+
+      ```JSON
+      {
+        "dataflow.dataflow0": {},
+        "dataflow.dataflow1": {},
+        "readout": {
+          "enable_software_tpg": true,
+          "data_rate_slowdown_factor": 10,
+          "readout_sends_tp_fragments": false
+        },
+        "trigger": {
+          "enable_tpset_writing": true,
+          "trigger_activity_config": {"prescale":1000},
+          "trigger_window_before_ticks": 1000,
+          "trigger_window_after_ticks": 1000,
+          "trigger_rate_hz": 1.0
+        }
+      }
+      ```
+
+   </details>
+
 1. prepare a hardware map file (e.g. my_hw_map.txt), listing the detector links (true or fake) that you want to run with, e.g.:
    ```
    # DRO_SourceID DetLink DetSlot DetCrate DetID DRO_Host DRO_Card DRO_SLR DRO_Link 
