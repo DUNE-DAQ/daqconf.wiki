@@ -56,20 +56,20 @@ Reference links:
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/0XzhExSIMQJUsp0/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
    * e.g. `curl -o frames.bin -O https://cernbox.cern.ch/index.php/s/0XzhExSIMQJUsp0/download`
 1. prepare a daqconf.json file, e.g.:
-```JSON
-{
-  "readout": {
-    "data_rate_slowdown_factor": 10,
-    "readout_sends_tp_fragments": false
-  },
-  "trigger": {
-    "trigger_activity_config": {"prescale":1000},
-    "trigger_window_before_ticks": 10000,
-    "trigger_window_after_ticks": 10000,
-    "trigger_rate_hz": 0.1
-  }
-}
-```
+   ```JSON
+   {
+     "readout": {
+       "data_rate_slowdown_factor": 10,
+       "readout_sends_tp_fragments": false
+     },
+     "trigger": {
+       "trigger_activity_config": {"prescale":1000},
+       "trigger_window_before_ticks": 10000,
+       "trigger_window_after_ticks": 10000,
+       "trigger_rate_hz": 0.1
+     }
+   }
+   ```
 1. prepare a hardware map file (e.g. my_hw_map.txt), listing the detector links (true or fake) that you want to run with, e.g.:
    ```
    # DRO_SourceID DetLink DetSlot DetCrate DetID DRO_Host DRO_Card DRO_SLR DRO_Link 
