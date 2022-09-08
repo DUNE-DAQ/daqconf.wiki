@@ -75,7 +75,7 @@ Reference links:
    readout_sends_tp_fragments = false
 
    [trigger]
-   trigger_activity_config = dict(prescale=1000)
+   trigger_activity_config = {"prescale":1000}
    trigger_window_before_ticks = 10000
    trigger_window_after_ticks = 10000
    trigger_rate_hz = 0.1
