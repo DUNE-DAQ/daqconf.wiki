@@ -50,6 +50,8 @@ Reference links:
 1. setup the work area and build the software
    ```
    dbt-workarea-env
+   git clone https://github.com/DUNE-DAQ/integrationtest.git -b develop
+   cd integrationtest ; pip install -U . ; cd ..
    dbt-build -j 20
 
    ```
