@@ -76,8 +76,12 @@ Reference links:
 
       ```JSON
       {
-        "dataflow.dataflow0": {},
-        "dataflow.dataflow1": {},
+        "dataflow": {
+            "apps": [
+                { "app_name": "dataflow0" },
+                { "app_name": "dataflow1" }
+            ]
+        },
         "readout": {
           "enable_software_tpg": true,
           "data_rate_slowdown_factor": 10,
