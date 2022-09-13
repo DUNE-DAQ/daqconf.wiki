@@ -108,7 +108,7 @@ Reference links:
    The hw map for the NP04 coldbox can be found [here](https://github.com/DUNE-DAQ/detchannelmaps/blob/feature/SourceID/config/pd2hd/PD2HDHardwareMap_v1.txt).
 1. Generate a configuration, e.g.:
    ```
-   daqconf_multiru_gen -c ./daqconf.ini --hardware-map-file ./my_hw_map.txt my_test_config
+   daqconf_multiru_gen -c ./daqconf.json --hardware-map-file ./my_hw_map.txt my_test_config
    ```
 1. `nanorc <config name> <partition name> boot conf start_run <run number> wait 60 stop_run scrap terminate`
    * e.g. `nanorc my_test_config ${USER}-test boot conf start_run 111 wait 60 stop_run scrap terminate`
