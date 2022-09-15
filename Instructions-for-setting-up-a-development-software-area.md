@@ -27,7 +27,8 @@ Reference links:
       ```
       <details>
         <summary>Alternate instructions for GCC 12</summary>
-        ```
+
+        ```sh
         cd <directory_above_where_you_want_the_new_software_area>
         source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
         setup_dbt latest-gcc12
