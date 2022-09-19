@@ -1,5 +1,5 @@
 ### Instructions for setting up a development software area
-15-Sep-2022 - Work in progress (the following steps have been verified to work)
+19-Sep-2022 - Work in progress (the following steps have been verified to work)
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -55,10 +55,9 @@ Reference links:
         else
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/daqconf.git -b develop
-            git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
-            git clone https://github.com/DUNE-DAQ/hdf5libs.git -b develop
+            git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop
+            git clone https://github.com/DUNE-DAQ/ers.git -b develop
             git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b develop
-            git clone https://github.com/DUNE-DAQ/detchannelmaps.git -b develop
             cd ..
         fi
 
