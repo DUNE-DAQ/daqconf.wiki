@@ -1,5 +1,5 @@
 ### Instructions for setting up a development software area
-19-Sep-2022 - Work in progress (the following steps have been verified to work)
+20-Sep-2022 - Work in progress (the following steps have been verified to work)
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -24,7 +24,7 @@ Reference links:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt dunedaq-v3.1.0
-      dbt-create -c -n N22-09-14 <work_dir>  # works for both C7 and CS8
+      dbt-create -c -n N22-09-20 <work_dir>  # works for both C7 and CS8
       cd <work_dir>
       ```
       <details>
@@ -55,8 +55,8 @@ Reference links:
         else
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/daqconf.git -b develop
-            git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop
-            git clone https://github.com/DUNE-DAQ/ers.git -b develop
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
+            git clone https://github.com/DUNE-DAQ/hdf5libs.git -b develop
             git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b develop
             cd ..
         fi
