@@ -56,20 +56,67 @@ Reference links:
    ```
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/0XzhExSIMQJUsp0/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
    * e.g. `curl -o frames.bin -O https://cernbox.cern.ch/index.php/s/0XzhExSIMQJUsp0/download`
-1. `daqconf_multiru_gen --host-ru localhost <other_options> <subdir name to use for generated config files>`
-   * e.g. `daqconf_multiru_gen --host-ru localhost --latency-buffer-size 200000 -d ./frames.bin -o . -s 10 mdapp_5proc`
-1. `nanorc <config name> ${USER}-test boot conf start_run <run number> wait 60 stop_run scrap terminate`
-   * e.g. `nanorc mdapp_5proc ${USER}-test boot conf start_run 111 wait 60 stop_run scrap terminate`
-   * or, you can simply invoke `nanorc mdapp_5proc` by itself and input the commands individually
+1. prepare a daqconf.json file, e.g.:
+   ```JSON
+   {
+     "readout": {
+       "data_rate_slowdown_factor": 10,
+       "readout_sends_tp_fragments": false
+     },
+     "trigger": {
+       "trigger_activity_config": {"prescale":1000},
+       "trigger_window_before_ticks": 10000,
+       "trigger_window_after_ticks": 10000,
+       "trigger_rate_hz": 0.1
+     }
+   }
+   ```
+
+   <details>
+     <summary>Another option</summary>
+
+      ```JSON
+      {
+        "dataflow": {
+            "apps": [
+                { "app_name": "dataflow0" },
+                { "app_name": "dataflow1" }
+            ]
+        },
+        "readout": {
+          "enable_software_tpg": true,
+          "data_rate_slowdown_factor": 10,
+          "readout_sends_tp_fragments": false
+        },
+        "trigger": {
+          "enable_tpset_writing": true,
+          "trigger_activity_config": {"prescale":1000},
+          "trigger_window_before_ticks": 1000,
+          "trigger_window_after_ticks": 1000,
+          "trigger_rate_hz": 1.0
+        }
+      }
+      ```
+
+   </details>
+
+1. prepare a hardware map file (e.g. my_hw_map.txt), listing the detector links (true or fake) that you want to run with, e.g.:
+   ```
+   # DRO_SourceID DetLink DetSlot DetCrate DetID DRO_Host DRO_Card DRO_SLR DRO_Link 
+   100 0 4 6 3 localhost 0 0 0
+   101 1 4 6 3 localhost 0 0 1
+   ```
+   The hw map for the NP04 coldbox can be found [here](https://github.com/DUNE-DAQ/detchannelmaps/blob/feature/SourceID/config/pd2hd/PD2HDHardwareMap_v1.txt).
+1. Generate a configuration, e.g.:
+   ```
+   daqconf_multiru_gen -c ./daqconf.json --hardware-map-file ./my_hw_map.txt my_test_config
+   ```
+1. `nanorc <config name> <partition name> boot conf start_run <run number> wait 60 stop_run scrap terminate`
+   * e.g. `nanorc my_test_config ${USER}-test boot conf start_run 111 wait 60 stop_run scrap terminate`
+   * or, you can simply invoke `nanorc my_test_config ${USER}-test` by itself and input the commands individually
    * &#x1F53A;Please Note:&#x1F53A; On the np04 DAQ cluster, the HTTP proxy must be disabled in order to get _nanorc_ to run correctly.  This can be done with `source ~np04daq/bin/web_proxy.sh -u` (which runs `unset HTTPS_PROXY; unset HTTP_PROXY; unset https_proxy; unset http_proxy`).
-   * &#x1F53A;Also Please Note:&#x1F53A; On lxplus, you may need to use the "`--kerberos`" option to `nanorc` in order to get the DAQ applications to boot (e.g. `nanorc --kerberos <other options and arguments>`).
-1. You can generate a configuration with multiple processes where supported by adding command-line options:
-   1. multiple readout processes: --host-ru
-      * `daqconf_multiru_gen --host-ru localhost --host-ru localhost [...] <other_options> mdapp_Nproc`
-      * `nanorc mdapp_Nproc ...`
-   1. multiple dataflow processes: --host-df
-      * `daqconf_multiru_gen --host-df localhost --host-df localhost [...] <other_options> mdapp_Nproc`
-      * `nanorc mdapp_Nproc ...`
+   * &#x1F53A;Also Please Note:&#x1F53A; On lxplus, you may need to use the "`--kerberos`" option to nanorc in order to get the DAQ applications to boot (e.g. `nanorc --kerberos <other options and arguments>`).
+
 1. When you return to working with the software area after logging out, the steps that you'll need to redo are the following:
    * `cd <work_dir>`
    * `source ./dbt-env.sh`
