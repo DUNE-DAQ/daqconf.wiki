@@ -56,8 +56,9 @@ Reference links:
    dbt-build -j 20
 
    ```
-1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/0XzhExSIMQJUsp0/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
-   * e.g. `curl -o frames.bin -O https://cernbox.cern.ch/index.php/s/0XzhExSIMQJUsp0/download`
+1. download a raw data file and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
+   * e.g. `curl https://cernbox.cern.ch/index.php/s/ocrHxSU8PucxphE/download -o wib2-frames.bin` (DUNEWIB)
+   * e.g. `curl -o frames.bin -O https://cernbox.cern.ch/index.php/s/0XzhExSIMQJUsp0/download` (ProtoWIB)
 1. prepare a daqconf.json file, e.g.:
    ```JSON
    {
