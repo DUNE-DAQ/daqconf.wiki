@@ -44,6 +44,7 @@ Reference links:
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/daqconf.git -b prep-release/dunedaq-v3.2.0
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b prep-release/dunedaq-v3.2.0
+            git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b prep-release/dunedaq-v3.2.0
             cd ..
         fi
 
