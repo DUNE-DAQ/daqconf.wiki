@@ -1,5 +1,5 @@
 ### Instructions for setting up a v3.2.0 software area
-26-Sep-2022 - Work in progress (the following steps have been verified to work)
+29-Sep-2022 - Work in progress (the following steps have been verified to work)
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -42,13 +42,13 @@ Reference links:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/daqconf.git -b v5.5.1
-            git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b v1.0.0
+            git clone https://github.com/DUNE-DAQ/daqconf.git -b prep-release/dunedaq-v3.2.0
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b prep-release/dunedaq-v3.2.0
             cd ..
         fi
 
         ```
-1. setup the work area, install the correct version of `nanorc`, and build the software
+1. setup the work area, and build the software
    ```
    dbt-workarea-env
    dbt-build
@@ -116,7 +116,7 @@ Reference links:
 1. `nanorc <config name> <partition name> boot conf start_run <run number> wait 60 stop_run scrap terminate`
    * e.g. `nanorc my_test_config ${USER}-test boot conf start_run 111 wait 60 stop_run scrap terminate`
    * or, you can simply invoke `nanorc my_test_config ${USER}-test` by itself and input the commands individually
-   * &#x1F53A;Please Note:&#x1F53A; On the np04 DAQ cluster, the HTTP proxy must be disabled in order to get _nanorc_ to run correctly.  This can be done with `source ~np04daq/bin/web_proxy.sh -u` (which runs `unset HTTPS_PROXY; unset HTTP_PROXY; unset https_proxy; unset http_proxy`).
+   * &#x1F53A;Please Note:&#x1F53A; On the np04 DAQ cluster, the HTTP proxy must be disabled in order to get _nanorc_ to run correctly.  This can be done with `source ~np04daq/bin/web_proxy.sh -u` (which runs `unset HTTPS_PROXY; unset HTTP_PROXY; unset https_proxy; unset http_proxy`), or with the addition to your .gitconfig file described above.
    * &#x1F53A;Also Please Note:&#x1F53A; On lxplus, you may need to use the "`--kerberos`" option to nanorc in order to get the DAQ applications to boot (e.g. `nanorc --kerberos <other options and arguments>`).
 
 1. When you return to working with the software area after logging out, the steps that you'll need to redo are the following:
