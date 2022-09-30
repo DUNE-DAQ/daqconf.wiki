@@ -46,8 +46,10 @@ Reference links:
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b prep-release/dunedaq-v3.2.0
             git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b prep-release/dunedaq-v3.2.0
             git clone https://github.com/DUNE-DAQ/timing.git -b prep-release/dunedaq-v3.2.0
+            git clone https://github.com/DUNE-DAQ/timinglibs.git -b prep-release/dunedaq-v3.2.0
             git clone https://github.com/DUNE-DAQ/dqm.git -b prep-release/dunedaq-v3.2.0
             git clone https://github.com/DUNE-DAQ/flxlibs.git -b prep-release/dunedaq-v3.2.0
+            git clone https://github.com/DUNE-DAQ/hsilibs.git -b prep-release/dunedaq-v3.2.0
             cd ..
         fi
 
