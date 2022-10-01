@@ -1,5 +1,5 @@
 ### Instructions for setting up a v3.2.0 software area
-30-Sep-2022 - Work in progress (the following steps have been verified to work)
+01-Oct-2022 - Work in progress (the following steps have been verified to work)
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -24,7 +24,7 @@ Reference links:
       cd <directory_above_where_you_want_the_new_v3.2_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest-gcc12
-      dbt-create -c -b candidate rc-v3.2.0-1 <work_dir>
+      dbt-create -c -b candidate rc-v3.2.0-2 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -42,14 +42,9 @@ Reference links:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/daqconf.git -b prep-release/dunedaq-v3.2.0
-            git clone https://github.com/DUNE-DAQ/dfmodules.git -b prep-release/dunedaq-v3.2.0
-            git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b prep-release/dunedaq-v3.2.0
-            git clone https://github.com/DUNE-DAQ/timing.git -b prep-release/dunedaq-v3.2.0
-            git clone https://github.com/DUNE-DAQ/timinglibs.git -b prep-release/dunedaq-v3.2.0
-            git clone https://github.com/DUNE-DAQ/dqm.git -b prep-release/dunedaq-v3.2.0
-            git clone https://github.com/DUNE-DAQ/flxlibs.git -b prep-release/dunedaq-v3.2.0
-            git clone https://github.com/DUNE-DAQ/hsilibs.git -b prep-release/dunedaq-v3.2.0
+            git clone https://github.com/DUNE-DAQ/daqconf.git -b v5.5.2
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b v2.9.1
+            git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b v1.0.1
             cd ..
         fi
 
