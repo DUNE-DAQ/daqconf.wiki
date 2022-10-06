@@ -24,7 +24,7 @@ Reference links:
       cd <directory_above_where_you_want_the_new_v3.2_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest-gcc12
-      dbt-create -c -b candidate rc-v3.2.0-2 <work_dir>
+      dbt-create -c -b candidate rc-v3.2.0-3 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -42,15 +42,6 @@ Reference links:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/daqconf.git -b prep-release/dunedaq-v3.2.0
-            git clone https://github.com/DUNE-DAQ/dfmodules.git -b prep-release/dunedaq-v3.2.0
-            git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b prep-release/dunedaq-v3.2.0
-            git clone https://github.com/DUNE-DAQ/dqm.git -b prep-release/dunedaq-v3.2.0
-            git clone https://github.com/DUNE-DAQ/hdf5libs.git -b prep-release/dunedaq-v3.2.0
-            git clone https://github.com/DUNE-DAQ/rawdatautils.git -b prep-release/dunedaq-v3.2.0
-            git clone https://github.com/DUNE-DAQ/daqdataformats.git -b prep-release/dunedaq-v3.2.0
-            git clone https://github.com/DUNE-DAQ/trigger.git -b prep-release/dunedaq-v3.2.0
-            git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b prep-release/dunedaq-v3.2.0
             cd ..
         fi
 
@@ -58,8 +49,9 @@ Reference links:
 1. setup the work area, and build the software
    ```
    dbt-workarea-env
-   git clone https://github.com/DUNE-DAQ/nanorc.git -b prep-release/dunedaq-v3.2.0
-   cd nanorc ; pip install -U . ; cd ..
+   # Example of checking out and installing Python package:
+   # git clone https://github.com/DUNE-DAQ/nanorc.git -b prep-release/dunedaq-v3.2.0
+   # cd nanorc ; pip install -U . ; cd ..
    dbt-build
 
    ```
