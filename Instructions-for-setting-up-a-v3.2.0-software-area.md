@@ -1,5 +1,5 @@
 ### Instructions for setting up a v3.2.0 software area
-05-Oct-2022 - Work in progress (the following steps have been verified to work)
+06-Oct-2022 - Work in progress (the following steps have been verified to work)
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -43,9 +43,14 @@ Reference links:
         else
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/daqconf.git -b prep-release/dunedaq-v3.2.0
-            git clone https://github.com/DUNE-DAQ/dfmodules.git -b v2.9.1
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b prep-release/dunedaq-v3.2.0
             git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b prep-release/dunedaq-v3.2.0
             git clone https://github.com/DUNE-DAQ/dqm.git -b prep-release/dunedaq-v3.2.0
+            git clone https://github.com/DUNE-DAQ/hdf5libs.git -b prep-release/dunedaq-v3.2.0
+            git clone https://github.com/DUNE-DAQ/rawdatautils.git -b prep-release/dunedaq-v3.2.0
+            git clone https://github.com/DUNE-DAQ/daqdataformats.git -b prep-release/dunedaq-v3.2.0
+            git clone https://github.com/DUNE-DAQ/trigger.git -b prep-release/dunedaq-v3.2.0
+            git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b prep-release/dunedaq-v3.2.0
             cd ..
         fi
 
