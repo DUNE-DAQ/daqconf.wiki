@@ -1,5 +1,5 @@
 ### Instructions for setting up a v3.2.0 software area
-06-Oct-2022 - Work in progress (the following steps have been verified to work)
+11-Oct-2022 - Work in progress (the following steps have been verified to work)
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -42,6 +42,9 @@ Reference links:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
+            git clone https://github.com/DUNE-DAQ/daqconf.git -b dunedaq-v3.2.0
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b dunedaq-v3.2.0
+            git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b dunedaq-v3.2.0
             cd ..
         fi
 
@@ -49,9 +52,6 @@ Reference links:
 1. setup the work area, and build the software
    ```
    dbt-workarea-env
-   # Example of checking out and installing Python package:
-   # git clone https://github.com/DUNE-DAQ/nanorc.git -b prep-release/dunedaq-v3.2.0
-   # cd nanorc ; pip install -U . ; cd ..
    dbt-build
 
    ```
