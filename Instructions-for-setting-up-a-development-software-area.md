@@ -1,5 +1,5 @@
 ### Instructions for setting up a development software area
-11-Oct-2022 - Work in progress (the following steps have been verified to work)
+17-Oct-2022 - Work in progress (the following steps have been verified to work)
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
