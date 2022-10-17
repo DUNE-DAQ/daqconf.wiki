@@ -23,7 +23,7 @@ Reference links:
       ```
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-      setup_dbt latest-gcc12  # use 'setup_dbt latest' for gcc8
+      setup_dbt dunedaq-v3.2.0
       dbt-create -c -n N22-10-17 <work_dir>  # works for both C7 and CS8
       cd <work_dir>
       ```
