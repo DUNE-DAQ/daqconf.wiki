@@ -49,7 +49,7 @@ Reference links:
         fi
 
         ```
-1. setup the work area, and build the software
+1. setup the work area, switch the patch version of _nanorc_, and build the software
    ```
    dbt-workarea-env
    git clone https://github.com/DUNE-DAQ/nanorc.git -b patch/v3.2.x
@@ -66,10 +66,11 @@ Reference links:
    {
      "readout": {
        "data_rate_slowdown_factor": 10,
+       "clock_speed_hz": 62500000,
+       "data_file": "./wib2-frames.bin",
        "readout_sends_tp_fragments": false
      },
      "trigger": {
-       "trigger_activity_config": {"prescale":1000},
        "trigger_window_before_ticks": 10000,
        "trigger_window_after_ticks": 10000,
        "trigger_rate_hz": 0.1
@@ -91,13 +92,15 @@ Reference links:
         "readout": {
           "enable_software_tpg": true,
           "data_rate_slowdown_factor": 10,
+          "clock_speed_hz": 62500000,
+          "data_file": "./wib2-frames.bin",
           "readout_sends_tp_fragments": false
         },
         "trigger": {
           "enable_tpset_writing": true,
           "trigger_activity_config": {"prescale":1000},
-          "trigger_window_before_ticks": 1000,
-          "trigger_window_after_ticks": 1000,
+          "trigger_window_before_ticks": 1250,
+          "trigger_window_after_ticks": 1250,
           "trigger_rate_hz": 1.0
         }
       }
