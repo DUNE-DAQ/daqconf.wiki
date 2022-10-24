@@ -46,7 +46,7 @@ Reference links:
             git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop
-            git clone https://github.com/DUNE-DAQ/hdflibs.git -b develop
+            git clone https://github.com/DUNE-DAQ/hdf5libs.git -b develop
             git clone https://github.com/DUNE-DAQ/readoutlibs.git -b develop
             git clone https://github.com/DUNE-DAQ/readoutmodules.git -b develop
             cd ..
