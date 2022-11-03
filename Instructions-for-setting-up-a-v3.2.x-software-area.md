@@ -1,5 +1,7 @@
 ### Instructions for setting up a v3.2.x software area
-20-Oct-2022 - Work in progress (the following steps have been verified to work)
+03-Nov-2022 - Work in progress <!--(the following steps have been verified to work)-->
+
+** This recipe does not result in a set of repos and branches that successfully builds.  This is being worked on...  **
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -40,8 +42,14 @@ Reference links:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
+            git clone https://github.com/DUNE-DAQ/appfwk.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/daqconf.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b patch/v3.2.x
+            git clone https://github.com/DUNE-DAQ/dpdklibs.git -b patch/v3.2.x
+            git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b patch/v3.2.x
+            git clone https://github.com/DUNE-DAQ/flxlibs.git -b patch/v3.2.x
+            git clone https://github.com/DUNE-DAQ/readoutlibs.git -b patch/v3.2.x
+            git clone https://github.com/DUNE-DAQ/readoutmodules.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/trigger.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/rawdatautils.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b dunedaq-v3.2.0
