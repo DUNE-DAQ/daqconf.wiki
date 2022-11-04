@@ -1,7 +1,5 @@
 ### Instructions for setting up a v3.2.x software area
-03-Nov-2022 - Work in progress <!--(the following steps have been verified to work)-->
-
-** This recipe does not result in a set of repos and branches that successfully builds.  This is being worked on...  **
+03-Nov-2022 - Work in progress (the following steps have been verified to work)
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -48,10 +46,11 @@ Reference links:
             git clone https://github.com/DUNE-DAQ/dpdklibs.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/flxlibs.git -b patch/v3.2.x
+            git clone https://github.com/DUNE-DAQ/rawdatautils.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/readoutlibs.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/readoutmodules.git -b patch/v3.2.x
+            git clone https://github.com/DUNE-DAQ/sspmodules.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/trigger.git -b patch/v3.2.x
-            git clone https://github.com/DUNE-DAQ/rawdatautils.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b dunedaq-v3.2.0
             cd ..
         fi
