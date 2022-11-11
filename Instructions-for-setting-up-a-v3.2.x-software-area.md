@@ -1,5 +1,5 @@
 ### Instructions for setting up a v3.2.x software area
-03-Nov-2022 - Work in progress (the following steps have been verified to work)
+11-Nov-2022 - Work in progress (the following steps have been verified to work)
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -21,7 +21,7 @@ Reference links:
       ```
       cd <directory_above_where_you_want_the_new_v3.2_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-      setup_dbt dunedaq-v3.2.0
+      setup_dbt latest
       dbt-create -c dunedaq-v3.2.0 <work_dir>
       cd <work_dir>
       ```
@@ -42,6 +42,7 @@ Reference links:
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/appfwk.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/daqconf.git -b patch/v3.2.x
+            git clone https://github.com/DUNE-DAQ/detdataformats.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/dpdklibs.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b patch/v3.2.x
@@ -51,6 +52,7 @@ Reference links:
             git clone https://github.com/DUNE-DAQ/readoutmodules.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/sspmodules.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/trigger.git -b patch/v3.2.x
+            git clone https://github.com/DUNE-DAQ/wibmod.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b dunedaq-v3.2.0
             cd ..
         fi
