@@ -1,5 +1,5 @@
 ### Instructions for setting up a development software area
-07-Nov-2022 - Work in progress (the following steps have been verified to work)
+11-Nov-2022 - Work in progress (the following steps have been verified to work)
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -24,7 +24,7 @@ Reference links:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt dunedaq-v3.2.0
-      dbt-create -c -n N22-11-07 <work_dir>  # works for both C7 and CS8
+      dbt-create -c -n N22-11-11 <work_dir>  # works for both C7 and CS8
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -134,6 +134,20 @@ This utility can be used to print out information from the HDF5 raw data files. 
 ### Getting an overview of the HDF5 file structure
 ```bash
 h5dump-shared -H <filename>
+```
+
+### Dumping the binary content of a certain block from HDF5 file
+
+This is another use of the `h5dump-shared` utility. This case uses the following command-line arguments:
+
+* the HDF5 path of the block we want to dump (-d <path>)
+* the output binary file name (-o <output_file>)
+* the HDF5 file to be dumped
+
+An example is:
+
+```
+h5dump-shared -d /TriggerRecord00001.0000/RawData/Detector_Readout_0x00000000_WIB -bLE -o dataset1.bin swtest_run002252_0000_dataflow0_datawriter_0_20221102T192809.hdf5
 ```
 
 ### Sample integration tests
