@@ -150,6 +150,12 @@ An example is:
 h5dump-shared -d /TriggerRecord00001.0000/RawData/Detector_Readout_0x00000000_WIB -bLE -o dataset1.bin swtest_run002252_0000_dataflow0_datawriter_0_20221102T192809.hdf5
 ```
 
+Once you have the binary file, you can examine it with tools like Linux `od` (octal dump), for example
+
+```
+od -x dataset1.bin
+```
+
 ### Sample integration tests
 
 There are a few integration tests available in the _integtest_ directory of the _dfmodules_ package.  To run them, we suggest adding the _dfmodules_ package to your software area, rebuilding your area, `cd sourcecode/dfmodules/integtest`, and cat the README file to view the suggestions listed within it.  (Those suggestions are along the lines of downloading an appropriate input data file and running a test with a command like `pytest -s minimal_system_quick_test.py --frame-file $PWD/frames.bin`.)
