@@ -69,8 +69,8 @@ Reference links:
 
    ```
 1. fetch copies of sample data files and put them into ./ (if you put the data anywhere else you'll need to specify that location when you create the `confgen` snippets below).
-   * e.g. `cp /cvmfs/dunedaq-development.opensciencegrid.org/sandbox/assets/files/0/f/9/frames.bin .` (ProtoWIB)
-   * e.g. `cp /cvmfs/dunedaq-development.opensciencegrid.org/sandbox/assets/files/d/c/7/np04_hd_run017745_sample_wib2.bin .` (DUNE-WIB)
+   * e.g. `cp /cvmfs/dunedaq.opensciencegrid.org/assets/files/9/f/1/frames.bin .` (ProtoWIB)
+   * e.g. `cp /cvmfs/dunedaq.opensciencegrid.org/assets/files/d/c/7/np04_hd_run017745_sample_wib2.bin .` (DUNE-WIB)
       * Please note that this DUNE-WIB file is fairly new to our testing. Previous DUNE-WIB files went by the names of `wib2-frames.bin` or `frames_wib2.bin`, and they often had the unfortunate feature of not having an integer number of super-chunks in them.  This new file was generated from data taken with real WIB2 electronics at NP04, as the filename implies.  It has an integer number of super-chunks in it, so we shouldn't see warning messages in the Readout App logs about problems with that.
 
 1. prepare a daqconf.json file, e.g.:
