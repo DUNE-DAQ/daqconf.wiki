@@ -64,14 +64,23 @@ Reference links:
    ```
    dbt-workarea-env
    git clone https://github.com/DUNE-DAQ/nanorc.git -b patch/v3.2.x
-   cd nanorc ; pip install -U . ; cd ..
+   pip install -U ./nanorc
+   clone https://github.com/DUNE-DAQ/daq-assettools.git -b v1.0.0 #followed by pip install ./daq-assettools
+   pip install -U ./daq-assettools
    dbt-build
 
    ```
 1. fetch copies of sample data files and put them into ./ (if you put the data anywhere else you'll need to specify that location when you create the `confgen` snippets below).
-   * e.g. `cp /cvmfs/dunedaq.opensciencegrid.org/assets/files/9/f/1/frames.bin .` (ProtoWIB)
-   * e.g. `cp /cvmfs/dunedaq.opensciencegrid.org/assets/files/d/c/7/np04_hd_run017745_sample_wib2.bin .` (DUNE-WIB)
-      * Please note that this DUNE-WIB file is fairly new to our testing. Previous DUNE-WIB files went by the names of `wib2-frames.bin` or `frames_wib2.bin`, and they often had the unfortunate feature of not having an integer number of super-chunks in them.  This new file was generated from data taken with real WIB2 electronics at NP04, as the filename implies.  It has an integer number of super-chunks in it, so we shouldn't see warning messages in the Readout App logs about problems with that.
+   * ProtoWIB (frames.bin):
+      ```
+      PROTOWIB_FRAMES_BIN_FILE=`assets-list --subsystem readout | grep frames.bin | grep ProtoWIB | awk '{print $4}'`
+      cp ${PROTOWIB_FRAMES_BIN_FILE} .
+      ```
+   * DUNE-WIB (wib2-frames.bin):
+      ```
+      DUNEWIB_FRAMES_BIN_FILE=`assets-list --subsystem readout | grep wib2frames.bin | grep DuneWIB | awk '{print $4}'`
+      cp ${DUNEWIB_FRAMES_BIN_FILE} .
+      ```
 
 1. prepare a daqconf.json file, e.g.:
    ```JSON
