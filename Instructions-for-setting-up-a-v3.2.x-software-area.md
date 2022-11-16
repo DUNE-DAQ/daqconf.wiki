@@ -1,5 +1,5 @@
 ### Instructions for setting up a v3.2.x software area
-11-Nov-2022 - Work in progress (the following steps have been verified to work)
+16-Nov-2022 - Work in progress (the following steps have been verified to work)
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -45,6 +45,7 @@ Reference links:
             git clone https://github.com/DUNE-DAQ/detdataformats.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/dpdklibs.git -b patch/v3.2.x
+            git clone https://github.com/DUNE-DAQ/dtpctrllibs.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/flxlibs.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/rawdatautils.git -b patch/v3.2.x
@@ -52,6 +53,7 @@ Reference links:
             git clone https://github.com/DUNE-DAQ/readoutmodules.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/sspmodules.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/trigger.git -b patch/v3.2.x
+            git clone https://github.com/DUNE-DAQ/triggeralgs.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/wibmod.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b dunedaq-v3.2.0
             cd ..
@@ -66,9 +68,10 @@ Reference links:
    dbt-build
 
    ```
-1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/0XzhExSIMQJUsp0/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
-   * e.g. `curl -o wib2-frames.bin https://cernbox.cern.ch/index.php/s/ocrHxSU8PucxphE/download` (DUNEWIB)
-   * e.g. `curl -o frames.bin https://cernbox.cern.ch/index.php/s/0XzhExSIMQJUsp0/download` (ProtoWIB)
+1. fetch copies of standard data files and put them into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
+   * e.g. `cp /cvmfs/dunedaq-development.opensciencegrid.org/sandbox/assets/files/0/f/9/frames.bin .` (ProtoWIB)
+   * e.g. `cp /cvmfs/dunedaq-development.opensciencegrid.org/sandbox/assets/files/d/c/7/np04_hd_run017745_sample_wib2.bin .` (DUNEWIB)
+      * Please note that this DUNE-WIB file is fairly new to our testing. Previous DUNE-WIB files went by the names of `wib2-frames.bin` or `frames_wib2.bin`, and they often had the unfortunate feature of not having an integer number of super-chunks in them.  This new file was generated from data taken with real WIB2 electronics at NP04, as the filename implies.  It has an integer number of super-chunks in it, so we shouldn't see warning messages in the Readout App logs about problems with that.
 
 1. prepare a daqconf.json file, e.g.:
    ```JSON
