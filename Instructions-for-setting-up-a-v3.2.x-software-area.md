@@ -88,7 +88,7 @@ Reference links:
      "readout": {
        "data_rate_slowdown_factor": 10,
        "clock_speed_hz": 62500000,
-       "data_file": "./np04_hd_run017745_sample_wib2.bin",
+       "data_file": "./wib2-frames.bin",
        "readout_sends_tp_fragments": false
      },
      "trigger": {
@@ -114,7 +114,7 @@ Reference links:
           "enable_software_tpg": true,
           "data_rate_slowdown_factor": 10,
           "clock_speed_hz": 62500000,
-          "data_file": "./np04_hd_run017745_sample_wib2.bin",
+          "data_file": "./wib2-frames.bin",
           "readout_sends_tp_fragments": false
         },
         "trigger": {
