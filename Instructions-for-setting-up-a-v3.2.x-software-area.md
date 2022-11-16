@@ -65,7 +65,7 @@ Reference links:
    dbt-workarea-env
    git clone https://github.com/DUNE-DAQ/nanorc.git -b patch/v3.2.x
    pip install -U ./nanorc
-   clone https://github.com/DUNE-DAQ/daq-assettools.git -b v1.0.0 #followed by pip install ./daq-assettools
+   git clone https://github.com/DUNE-DAQ/daq-assettools.git -b v1.0.0
    pip install -U ./daq-assettools
    dbt-build
 
