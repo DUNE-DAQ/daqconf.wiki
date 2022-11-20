@@ -1,5 +1,5 @@
 ### Instructions for setting up a v3.2.1 software area
-11-Nov-2022 - Work in progress (the following steps have been verified to work)
+19-Nov-2022 - Work in progress (the following steps have been verified to work)
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -53,10 +53,15 @@ Reference links:
    dbt-build
 
    ```
-1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/0XzhExSIMQJUsp0/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
-   * e.g. `curl -o wib2-frames.bin https://cernbox.cern.ch/index.php/s/ocrHxSU8PucxphE/download` (DUNEWIB)
-   * e.g. `curl -o frames.bin https://cernbox.cern.ch/index.php/s/0XzhExSIMQJUsp0/download` (ProtoWIB)
-
+1. fetch copies of sample data files and put them into ./ (if you put the data anywhere else you'll need to specify that location when you create the `confgen` snippets below).
+   * ProtoWIB (frames.bin):
+      ```
+      cp -v `assets-list -c 9f14e12a0ebdaf207e9e740044b2433c | awk '{print $NF}'` .
+      ```
+   * DUNE-WIB (wib2-frames.bin):
+      ```
+      cp -v `assets-list -c 0c9ed91bbda14d9baa170e4138d56fcd | awk '{print $NF}'` .
+      ```
 1. prepare a daqconf.json file, e.g.:
    ```JSON
    {
