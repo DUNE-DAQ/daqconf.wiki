@@ -1,5 +1,5 @@
 ### Instructions for setting up a development software area
-19-Nov-2022 - Work in progress (the following steps have been verified to work)
+26-Nov-2022 - Work in progress (the following steps have been verified to work)
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -23,8 +23,8 @@ Reference links:
       ```
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-      setup_dbt dunedaq-v3.2.0
-      dbt-create -c -n N22-11-19 <work_dir>  # works for both C7 and CS8
+      setup_dbt latest
+      dbt-create -n N22-11-26 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -55,6 +55,7 @@ Reference links:
    git clone https://github.com/DUNE-DAQ/nanorc.git -b develop
    cd nanorc ; pip install -U . ; cd ..
    dbt-build -j 20
+   dbt-workarea-env
 
    ```
 1. fetch copies of sample data files and put them into ./ (if you put the data anywhere else you'll need to specify that location when you create the `confgen` snippets below).
@@ -129,9 +130,9 @@ Reference links:
 
 1. When you return to working with the software area after logging out, the steps that you'll need to redo are the following:
    * `cd <work_dir>`
-   * `source ./dbt-env.sh`
-   * `dbt-workarea-env`
+   * `source ./env.sh`
    * `dbt-build`  # if needed
+   * `dbt-workarea-env`  # if needed
 
 ### Instructions for using the `HDF5LIBS_TestDumpRecord` utility
 This utility can be used to print out information from the HDF5 raw data files.  To invoke it use
