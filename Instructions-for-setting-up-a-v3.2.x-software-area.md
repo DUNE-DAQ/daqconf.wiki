@@ -1,5 +1,5 @@
 ### Instructions for setting up a v3.2.x software area
-22-Nov-2022 - Work in progress (the following steps have been verified to work)
+27-Nov-2022 - Work in progress (the following steps have been verified to work)
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -21,7 +21,7 @@ Reference links:
       ```
       cd <directory_above_where_you_want_the_new_v3.2_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-      setup_dbt latest
+      setup_dbt v6.0.3
       dbt-create -c dunedaq-v3.2.0 <work_dir>
       cd <work_dir>
       ```
