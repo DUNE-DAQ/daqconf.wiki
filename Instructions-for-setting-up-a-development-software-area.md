@@ -1,5 +1,5 @@
 ### Instructions for setting up a development software area
-26-Nov-2022 - Work in progress (the following steps have been verified to work)
+01-Dec-2022 - Work in progress (the following steps have been verified to work)
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -24,7 +24,7 @@ Reference links:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest
-      dbt-create -n N22-11-26 <work_dir>
+      dbt-create -n N22-12-01 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -114,8 +114,8 @@ Reference links:
 1. prepare a hardware map file (e.g. my_hw_map.txt), listing the detector links (true or fake) that you want to run with, e.g.:
    ```
    # DRO_SourceID DetLink DetSlot DetCrate DetID DRO_Host DRO_Card DRO_SLR DRO_Link 
-   100 0 4 6 3 localhost 0 0 0
-   101 1 4 6 3 localhost 0 0 1
+   100 0 0 1 3 localhost 0 0 0
+   101 1 0 1 3 localhost 0 0 1
    ```
    The hw map for the NP04 coldbox can be found [here](https://github.com/DUNE-DAQ/detchannelmaps/blob/feature/SourceID/config/pd2hd/PD2HDHardwareMap_v1.txt).
 1. Generate a configuration, e.g.:
