@@ -1,5 +1,5 @@
 ### Instructions for setting up a v3.2.x software area
-27-Nov-2022 - Work in progress (the following steps have been verified to work)
+01-Dec-2022 - Work in progress (the following steps have been verified to work)
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -131,8 +131,8 @@ Reference links:
 1. prepare a hardware map file (e.g. my_hw_map.txt), listing the detector links (true or fake) that you want to run with, e.g.:
    ```
    # DRO_SourceID DetLink DetSlot DetCrate DetID DRO_Host DRO_Card DRO_SLR DRO_Link 
-   100 0 4 6 3 localhost 0 0 0
-   101 1 4 6 3 localhost 0 0 1
+   100 0 0 1 3 localhost 0 0 0
+   101 1 0 1 3 localhost 0 0 1
    ```
    The hw map for the NP04 coldbox can be found [here](https://github.com/DUNE-DAQ/detchannelmaps/blob/feature/SourceID/config/pd2hd/PD2HDHardwareMap_v1.txt).
 1. Generate a configuration, e.g.:
