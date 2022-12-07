@@ -1,11 +1,12 @@
 ### Instructions for setting up a v3.2.x software area
-01-Dec-2022 - Work in progress (the following steps have been verified to work)
+07-Dec-2022 - Work in progress (the following steps have been verified to work)
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
 * testing: [Main grafana dashboard](http://np04-srv-009:3000/d/ZQf3HyLnz3/daq-overview?orgId=1&refresh=5s), [NP04 computer inventory](https://twiki.cern.ch/twiki/bin/view/CENF/ComputerAssignments)
 * other: [Tracking Project page](https://github.com/orgs/DUNE-DAQ/projects/5/views/31), [List of DUNE-DAQ GitHub teams and repos](https://github.com/DUNE-DAQ/daq-release/blob/develop/docs/team_repos.md)
-<!--* [Tag Collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk)-->
+* [Tag Collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk)
+
 
 1. create a new software area based on the dunedaq-v3.2.0 release (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [instructions of daq-buildtools for the `dunedaq-v3.2.0` release](https://dune-daq-sw.readthedocs.io/en/v3.2.0/packages/daq-buildtools/)
@@ -46,6 +47,7 @@ Reference links:
             git clone https://github.com/DUNE-DAQ/detdataformats.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/dpdklibs.git -b patch/v3.2.x
+            git clone https://github.com/DUNE-DAQ/dtpcontrols.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/dtpctrllibs.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/flxlibs.git -b patch/v3.2.x
