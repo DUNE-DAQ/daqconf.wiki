@@ -47,9 +47,11 @@ Reference links:
         fi
 
         ```
-1. setup the work area, switch the patch version of _nanorc_, and build the software
+1. setup the work area, install the _daq-assettools_ package, and build the software
    ```
    dbt-workarea-env
+   git clone https://github.com/DUNE-DAQ/daq-assettools.git -b v1.0.0
+   pip install -U ./daq-assettools
    dbt-build
 
    ```
