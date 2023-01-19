@@ -42,10 +42,12 @@ Reference links:
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/daqconf.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/detchannelmaps.git -b patch/v3.2.x
+            git clone https://github.com/DUNE-DAQ/detdataformats.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/dtpcontrols.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/dtpctrllibs.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/flxlibs.git -b patch/v3.2.x
+            git clone https://github.com/DUNE-DAQ/hsilibs.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/rawdatautils.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/readoutlibs.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/readoutmodules.git -b patch/v3.2.x
