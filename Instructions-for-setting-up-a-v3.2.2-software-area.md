@@ -40,8 +40,17 @@ Reference links:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/daqconf.git -b dunedaq-v3.2.1
-            git clone https://github.com/DUNE-DAQ/dfmodules.git -b dunedaq-v3.2.1
+            git clone https://github.com/DUNE-DAQ/daqconf.git -b patch/v3.2.x
+            git clone https://github.com/DUNE-DAQ/detchannelmaps.git -b patch/v3.2.x
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b patch/v3.2.x
+            git clone https://github.com/DUNE-DAQ/dtpcontrols.git -b patch/v3.2.x
+            git clone https://github.com/DUNE-DAQ/dtpctrllibs.git -b patch/v3.2.x
+            git clone https://github.com/DUNE-DAQ/flxlibs.git -b patch/v3.2.x
+            git clone https://github.com/DUNE-DAQ/rawdatautils.git -b patch/v3.2.x
+            git clone https://github.com/DUNE-DAQ/readoutlibs.git -b patch/v3.2.x
+            git clone https://github.com/DUNE-DAQ/readoutmodules.git -b patch/v3.2.x
+            git clone https://github.com/DUNE-DAQ/trigger.git -b patch/v3.2.x
+            git clone https://github.com/DUNE-DAQ/triggeralgs.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b dunedaq-v3.2.1
             cd ..
         fi
