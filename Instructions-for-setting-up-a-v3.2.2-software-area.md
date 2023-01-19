@@ -46,6 +46,7 @@ Reference links:
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/dtpcontrols.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/dtpctrllibs.git -b patch/v3.2.x
+            git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/flxlibs.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/hsilibs.git -b patch/v3.2.x
             git clone https://github.com/DUNE-DAQ/rawdatautils.git -b patch/v3.2.x
