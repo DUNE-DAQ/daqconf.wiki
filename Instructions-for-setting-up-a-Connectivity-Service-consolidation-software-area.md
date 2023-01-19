@@ -1,5 +1,5 @@
 ### Instructions for setting up a software area for Connectivity Service consolidation work
-18-Jan-2023 - Work in progress (the following steps have been verified to work)
+19-Jan-2023 - Work in progress (the following steps have been verified to work)
 
 1. create a new software area based on the latest nightly build (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
@@ -16,7 +16,7 @@
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest
-      dbt-create -n N23-01-18 <work_dir>
+      dbt-create -n N23-01-19 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -35,7 +35,6 @@
         else
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/daqconf.git -b develop
-            cd daqconf ; git checkout 72c89479ac; cd ..
             git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             cd ..
@@ -48,7 +47,7 @@
    git clone https://github.com/DUNE-DAQ/nanorc.git -b develop
    cd nanorc ; pip install -U . ; cd ..
    git clone https://github.com/dune-daq/microservices.git -b gcrone/ConnectivityService
-   pip install -r microservices/connection-service/requirements.txt
+   pip install -U microservices/connection-service
    dbt-build -j 20
    dbt-workarea-env
 
@@ -66,7 +65,7 @@
    ```JSON
    {
      "boot": {
-       "use_connectivity_service": false
+       "use_connectivity_service": true
      }, 
      "readout": {
        "data_rate_slowdown_factor": 10,
@@ -74,9 +73,9 @@
      },
      "trigger": {
        "trigger_activity_config": {"prescale":1000},
-       "trigger_window_before_ticks": 10000,
-       "trigger_window_after_ticks": 10000,
-       "trigger_rate_hz": 0.1
+       "trigger_window_before_ticks": 1000,
+       "trigger_window_after_ticks": 1000,
+       "trigger_rate_hz": 1.0
      }
    }
    ```
@@ -87,7 +86,7 @@
       ```JSON
       {
         "boot": {
-          "use_connectivity_service": false
+          "use_connectivity_service": true
         }, 
         "dataflow": {
             "apps": [
@@ -121,11 +120,18 @@
    The hw map for the NP04 coldbox can be found [here](https://github.com/DUNE-DAQ/detchannelmaps/blob/feature/SourceID/config/pd2hd/PD2HDHardwareMap_v1.txt).
 1. Generate a configuration, e.g.:
    ```
-   daqconf_multiru_gen -c ./daqconf.json --hardware-map-file ./my_hw_map.txt my_test_config
+   daqconf_multiru_gen -c ./daqconf.json --hardware-map-file ./my_hw_map.txt my_connsvc_config
+   ```
+1. Start the Connectivity Service in a dedicated window
+   ```
+   cd <work_dir>`
+   source ./env.sh
+   export CONNECTION_FLASK_DEBUG=2
+   gunicorn -b 0.0.0.0:5000 --workers=1 --worker-class=gthread --threads=2 --timeout 5000000000 connection-service.connection-flask:app
    ```
 1. `nanorc <config name> <partition name> boot conf start_run <run number> wait 60 stop_run scrap terminate`
-   * e.g. `nanorc my_test_config ${USER}-test boot conf start_run 111 wait 60 stop_run scrap terminate`
-   * or, you can simply invoke `nanorc my_test_config ${USER}-test` by itself and input the commands individually
+   * e.g. `nanorc my_connsvc_config ${USER}-test boot conf start_run 111 wait 60 stop_run scrap terminate`
+   * or, you can simply invoke `nanorc my_connsvc_config ${USER}-test` by itself and input the commands individually
    * &#x1F53A;Please Note:&#x1F53A; On the np04 DAQ cluster, the HTTP proxy must be disabled in order to get _nanorc_ to run correctly.  This can be done with `source ~np04daq/bin/web_proxy.sh -u` (which runs `unset HTTPS_PROXY; unset HTTP_PROXY; unset https_proxy; unset http_proxy`).
    * &#x1F53A;Also Please Note:&#x1F53A; On lxplus, you may need to use the "`--kerberos`" option to nanorc in order to get the DAQ applications to boot (e.g. `nanorc --kerberos <other options and arguments>`).
 
