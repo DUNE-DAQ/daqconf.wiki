@@ -1,5 +1,5 @@
 ### Instructions for setting up a v3.2.2 software area
-19-Jan-2023 - Work in progress (the following steps have been verified to work)
+12-Feb-2023 - Work in progress (the following steps have been verified to work)
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -21,8 +21,8 @@ Reference links:
       ```
       cd <directory_above_where_you_want_the_new_v3.2_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-      setup_dbt dunedaq-v3.2.1
-      dbt-create -c dunedaq-v3.2.1 <work_dir>
+      setup_dbt dunedaq-v3.2.2
+      dbt-create dunedaq-v3.2.2 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which a DUNE-DAQ software system has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -40,21 +40,9 @@ Reference links:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/daqconf.git -b patch/v3.2.x
-            git clone https://github.com/DUNE-DAQ/detchannelmaps.git -b patch/v3.2.x
-            git clone https://github.com/DUNE-DAQ/detdataformats.git -b patch/v3.2.x
-            git clone https://github.com/DUNE-DAQ/dfmodules.git -b patch/v3.2.x
-            git clone https://github.com/DUNE-DAQ/dtpcontrols.git -b patch/v3.2.x
-            git clone https://github.com/DUNE-DAQ/dtpctrllibs.git -b patch/v3.2.x
-            git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b patch/v3.2.x
-            git clone https://github.com/DUNE-DAQ/flxlibs.git -b patch/v3.2.x
-            git clone https://github.com/DUNE-DAQ/hsilibs.git -b patch/v3.2.x
-            git clone https://github.com/DUNE-DAQ/rawdatautils.git -b patch/v3.2.x
-            git clone https://github.com/DUNE-DAQ/readoutlibs.git -b patch/v3.2.x
-            git clone https://github.com/DUNE-DAQ/readoutmodules.git -b patch/v3.2.x
-            git clone https://github.com/DUNE-DAQ/trigger.git -b patch/v3.2.x
-            git clone https://github.com/DUNE-DAQ/triggeralgs.git -b patch/v3.2.x
-            git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b dunedaq-v3.2.1
+            git clone https://github.com/DUNE-DAQ/daqconf.git -b dunedaq-v3.2.2
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b dunedaq-v3.2.2
+            git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b dunedaq-v3.2.2
             cd ..
         fi
 
