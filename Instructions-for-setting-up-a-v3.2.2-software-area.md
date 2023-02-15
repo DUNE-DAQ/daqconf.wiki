@@ -1,5 +1,5 @@
 ### Instructions for setting up a v3.2.2 software area
-12-Feb-2023 - Work in progress (the following steps have been verified to work)
+15-Feb-2023 - Work in progress (the following steps have been verified to work)
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -58,11 +58,11 @@ Reference links:
 1. fetch copies of sample data files and put them into ./ (if you put the data anywhere else you'll need to specify that location when you create the `confgen` snippets below).
    * ProtoWIB (frames.bin):
       ```
-      cp -v `assets-list -c 9f14e12a0ebdaf207e9e740044b2433c | awk '{print $NF}'` .
+      cp -v `assets-list -c 9f14e12a0ebdaf207e9e740044b2433c | tail -1 | awk '{print $NF}'` .
       ```
    * DUNE-WIB (wib2-frames.bin):
       ```
-      cp -v `assets-list -c 0c9ed91bbda14d9baa170e4138d56fcd | awk '{print $NF}'` .
+      cp -v `assets-list -c 0c9ed91bbda14d9baa170e4138d56fcd | tail -1 | awk '{print $NF}'` .
       ```
 1. prepare a daqconf.json file, e.g.:
    ```JSON
