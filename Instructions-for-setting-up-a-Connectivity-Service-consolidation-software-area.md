@@ -55,11 +55,11 @@
 1. fetch copies of sample data files and put them into ./ (if you put the data anywhere else you'll need to specify that location when you create the `confgen` snippets below).
    * ProtoWIB (frames.bin):
       ```
-      cp -v `assets-list -c 9f14e12a0ebdaf207e9e740044b2433c | awk '{print $NF}'` .
+      cp -v `assets-list -c 9f14e12a0ebdaf207e9e740044b2433c | tail -1 | awk '{print $NF}'` .
       ```
    * DUNE-WIB (wib2-frames.bin):
       ```
-      cp -v `assets-list -c 0c9ed91bbda14d9baa170e4138d56fcd | awk '{print $NF}'` .
+      cp -v `assets-list -c 0c9ed91bbda14d9baa170e4138d56fcd | tail -1 | awk '{print $NF}'` .
       ```
 1. prepare a daqconf.json file, e.g.:
    ```JSON
