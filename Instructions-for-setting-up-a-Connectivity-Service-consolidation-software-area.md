@@ -65,7 +65,8 @@
    ```JSON
    {
      "boot": {
-       "use_connectivity_service": true
+       "use_connectivity_service": true,
+       "start_connectivity_service": true
      }, 
      "readout": {
        "data_rate_slowdown_factor": 10,
@@ -86,7 +87,8 @@
       ```JSON
       {
         "boot": {
-          "use_connectivity_service": true
+          "use_connectivity_service": true,
+          "start_connectivity_service": true
         }, 
         "dataflow": {
             "apps": [
@@ -121,13 +123,6 @@
 1. Generate a configuration, e.g.:
    ```
    daqconf_multiru_gen -c ./daqconf.json --hardware-map-file ./my_hw_map.txt my_connsvc_config
-   ```
-1. Start the Connectivity Service in a dedicated window
-   ```
-   # cd <work_dir>
-   source ./env.sh
-   export CONNECTION_FLASK_DEBUG=2
-   gunicorn -b 0.0.0.0:5000 --workers=1 --worker-class=gthread --threads=2 --timeout 5000000000 connection-service.connection-flask:app
    ```
 1. `nanorc <config name> <partition name> boot conf start_run <run number> wait 60 stop_run scrap terminate`
    * e.g. `nanorc my_connsvc_config ${USER}-test boot conf start_run 111 wait 60 stop_run scrap terminate`
