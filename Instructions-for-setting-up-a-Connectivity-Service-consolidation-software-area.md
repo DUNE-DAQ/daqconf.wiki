@@ -59,7 +59,7 @@
       ```
    * DUNE-WIB (wib2-frames.bin):
       ```
-      cp -v `assets-list -c 0c9ed91bbda14d9baa170e4138d56fcd | tail -1 | awk '{print $NF}'` .
+      cp -v `assets-list -c e2f7a4d6ae354c2d6529c190ec8335f3 | tail -1 | awk '{print $NF}'` .
       ```
 1. prepare a daqconf.json file, e.g.:
    ```JSON
