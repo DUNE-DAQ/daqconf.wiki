@@ -46,7 +46,7 @@
    dbt-workarea-env
    git clone https://github.com/DUNE-DAQ/nanorc.git -b develop
    cd nanorc ; pip install -U . ; cd ..
-   git clone https://github.com/dune-daq/microservices.git -b gcrone/ConnectivityService
+   git clone https://github.com/dune-daq/microservices.git -b develop
    pip install -U microservices/connection-service
    dbt-build -j 20
    dbt-workarea-env
