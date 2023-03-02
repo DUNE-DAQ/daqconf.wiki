@@ -1,5 +1,5 @@
 ## Instructions for setting up a development software area
-28-Feb-2023 - Work in progress (the following steps have been verified to work)
+01-Mar-2023 - Work in progress (the following steps have been verified to work)
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -24,7 +24,7 @@ Reference links:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest
-      dbt-create -n N23-02-28 <work_dir>
+      dbt-create -n N23-03-01 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -42,11 +42,22 @@ Reference links:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
+            git clone https://github.com/DUNE-DAQ/ctbmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/daqconf.git -b develop
-            git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b develop
+            git clone https://github.com/DUNE-DAQ/detchannelmaps.git -b develop
+            git clone https://github.com/DUNE-DAQ/detdataformats.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
+            git clone https://github.com/DUNE-DAQ/dtpcontrols.git -b develop
+            git clone https://github.com/DUNE-DAQ/dtpctrllibs.git -b develop
+            git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b develop
+            git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop
+            git clone https://github.com/DUNE-DAQ/hsilibs.git -b develop
             git clone https://github.com/DUNE-DAQ/readoutlibs.git -b develop
             git clone https://github.com/DUNE-DAQ/readoutmodules.git -b develop
+            git clone https://github.com/DUNE-DAQ/trigger.git -b develop
+            git clone https://github.com/DUNE-DAQ/triggeralgs.git -b develop
+            git clone https://github.com/DUNE-DAQ/wibmod.git -b develop
+            git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b develop
             cd ..
         fi
 
@@ -187,7 +198,6 @@ Here are suggested steps for enabling and viewing debug messages in the TRACE me
 * set up your software area, if needed (e.g. `cd <work_dir>; source ./dbt-env.sh ; dbt-workarea-env`)
 * `export TRACE_FILE=$DBT_AREA_ROOT/log/${USER}_dunedaq.trace`
    * this tells TRACE which file on disk to use for its memory buffer, and in this way, enables TRACE in your shell environment and in subsequent runs of the system with `nanorc`.
-   * NOTE: when multiple nodes are configured and nanorc is used, one can `export TRACE_FILE=$DBT_AREA_ROOT/log/trace_${USER}_\$HOSTNAME` where `$HOSTNAME` is escaped. `HOSTNAME` will then be resolved by the remote shell when nanorc ssh's to the configured nodes. A trace file per host will be created. They can be viewed individually or together by specifying the file names to the `tshow` command. For example: `tshow log/trace_${USER}_*`
 * run the application using the `nanorc` commands described above
    * this populates the list of already-enabled TRACE levels so that you can view them in the next step
 * run `tlvls`
