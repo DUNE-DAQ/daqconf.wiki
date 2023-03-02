@@ -187,6 +187,7 @@ Here are suggested steps for enabling and viewing debug messages in the TRACE me
 * set up your software area, if needed (e.g. `cd <work_dir>; source ./dbt-env.sh ; dbt-workarea-env`)
 * `export TRACE_FILE=$DBT_AREA_ROOT/log/${USER}_dunedaq.trace`
    * this tells TRACE which file on disk to use for its memory buffer, and in this way, enables TRACE in your shell environment and in subsequent runs of the system with `nanorc`.
+   * NOTE: when multiple nodes are configured and nanorc is used, one can `export TRACE_FILE=$DBT_AREA_ROOT/log/${USER}_dunedaq_\$HOSTNAME.trace` where `$HOSTNAME` is escaped. `HOSTNAME` will then be resolved by the remote shell when nanorc ssh's to the configured nodes. A trace file per host will be created. They can be viewed individually or together by specifying the file names to the `tshow` command. For example: `tshow log/${USER}_dunedaq_*`
 * run the application using the `nanorc` commands described above
    * this populates the list of already-enabled TRACE levels so that you can view them in the next step
 * run `tlvls`
