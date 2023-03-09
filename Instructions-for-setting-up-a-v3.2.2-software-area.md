@@ -1,5 +1,5 @@
 ### Instructions for setting up a v3.2.2 software area
-18-Feb-2023 - Work in progress (the following steps have been verified to work)
+09-Mar-2023 - Work in progress (the following steps have been verified to work)
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -130,7 +130,7 @@ Reference links:
 
 1. When you return to working with the software area after logging out, the steps that you'll need to redo are the following:
    * `cd <work_dir>`
-   * `source ./dbt-env.sh`
+   * `source ./env.sh`
    * `dbt-workarea-env`
    * `dbt-build`  # if needed
 
@@ -166,7 +166,7 @@ It is also possible to monitor the system using a [graphic interface](https://gi
 ### Steps to enable and view TRACE debug messages 
 
 Here are suggested steps for enabling and viewing debug messages in the TRACE memory buffer:
-* set up your software area, if needed (e.g. `cd <work_dir>; source ./dbt-env.sh ; dbt-workarea-env`)
+* set up your software area, if needed (e.g. `cd <work_dir>; source ./env.sh ; dbt-workarea-env`)
 * `export TRACE_FILE=$DBT_AREA_ROOT/log/${USER}_dunedaq.trace`
    * this tells TRACE which file on disk to use for its memory buffer, and in this way, enables TRACE in your shell environment and in subsequent runs of the system with `nanorc`.
 * run the application using the `nanorc` commands described above
