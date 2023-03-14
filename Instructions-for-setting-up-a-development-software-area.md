@@ -1,5 +1,5 @@
 ## Instructions for setting up a development software area
-12-Mar-2023 - Work in progress (the following steps have been verified to work)
+14-Mar-2023 - Work in progress (the following steps have been verified to work)
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -24,7 +24,7 @@ Reference links:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest
-      dbt-create -n N23-03-12 <work_dir>
+      dbt-create -n N23-03-14 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -45,6 +45,8 @@ Reference links:
             git clone https://github.com/DUNE-DAQ/daqconf.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b develop
+            git clone https://github.com/DUNE-DAQ/detchannelmaps.git -b develop
+            git clone https://github.com/DUNE-DAQ/hdf5libs.git -b develop
             cd ..
         fi
 
@@ -52,10 +54,6 @@ Reference links:
 1. setup the work area, install the latest _nanorc_ version, and build the software
    ```
    dbt-workarea-env
-   git clone https://github.com/DUNE-DAQ/nanorc.git -b develop
-   cd nanorc ; pip install -U . ; cd ..
-   git clone https://github.com/DUNE-DAQ/integrationtest.git -b develop
-   cd integrationtest ; pip install -U . ; cd ..
    dbt-build -j 20
    dbt-workarea-env
 
@@ -80,21 +78,44 @@ Reference links:
        "readout_sends_tp_fragments": false
      },
      "trigger": {
-       "trigger_activity_config": {"prescale":1000},
-       "trigger_window_before_ticks": 10000,
-       "trigger_window_after_ticks": 10000,
-       "trigger_rate_hz": 0.1
+       "trigger_window_before_ticks": 1000,
+       "trigger_window_after_ticks": 1000,
+       "trigger_rate_hz": 1.0
      }
    }
    ```
 
    <details>
-     <summary>Another option</summary>
+     <summary>Another option (the same config, but with the ConnSvc enabled)</summary>
 
       ```JSON
       {
         "boot": {
-          "use_connectivity_service": false
+          "use_connectivity_service": true,
+          "start_connectivity_service": true
+        }, 
+        "readout": {
+          "data_rate_slowdown_factor": 10,
+          "readout_sends_tp_fragments": false
+        },
+        "trigger": {
+          "trigger_window_before_ticks": 1000,
+          "trigger_window_after_ticks": 1000,
+          "trigger_rate_hz": 1.0
+        }
+      }
+      ```
+
+   </details>
+
+   <details>
+     <summary>A third option, with ConnSvc, multiple DF Apps, and SWTPG</summary>
+
+      ```JSON
+      {
+        "boot": {
+          "use_connectivity_service": true,
+          "start_connectivity_service": true
         }, 
         "dataflow": {
             "apps": [
