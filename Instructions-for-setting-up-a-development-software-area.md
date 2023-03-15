@@ -66,10 +66,10 @@ Reference links:
        "use_connectivity_service": false
      }, 
      "readout": {
+       "clock_speed_hz": 62500000,
        "data_rate_slowdown_factor": 10,
-       "readout_sends_tp_fragments": false,
        "data_files": [
-         {"detector_id": 3, "data_file": "/cvmfs/dunedaq.opensciencegrid.org/assets/files/9/f/1/frames.bin"}
+         {"detector_id": 3, "data_file": "asset://?label=DuneWIB&subsystem=readout"}
        ]
      },
      "trigger": {
@@ -90,10 +90,10 @@ Reference links:
           "start_connectivity_service": true
         }, 
         "readout": {
+          "clock_speed_hz": 62500000,
           "data_rate_slowdown_factor": 10,
-          "readout_sends_tp_fragments": false,
           "data_files": [
-            {"detector_id": 3, "data_file": "/cvmfs/dunedaq.opensciencegrid.org/assets/files/9/f/1/frames.bin"}
+            {"detector_id": 3, "data_file": "asset://?label=DuneWIB&subsystem=readout"}
           ]
         },
         "trigger": {
@@ -123,10 +123,10 @@ Reference links:
         },
         "readout": {
           "enable_software_tpg": true,
+          "clock_speed_hz": 62500000,
           "data_rate_slowdown_factor": 10,
-          "readout_sends_tp_fragments": false,
           "data_files": [
-            {"detector_id": 3, "data_file": "asset://?checksum=9f14e12a0ebdaf207e9e740044b2433c"}
+            {"detector_id": 3, "data_file": "asset://?label=DuneWIB&subsystem=readout"}
           ]
         },
         "trigger": {
