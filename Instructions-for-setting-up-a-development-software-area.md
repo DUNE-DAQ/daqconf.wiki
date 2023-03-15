@@ -1,5 +1,5 @@
 ## Instructions for setting up a development software area
-14-Mar-2023 - Work in progress (the following steps have been verified to work)
+15-Mar-2023 - Work in progress (the following steps have been verified to work)
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -24,7 +24,7 @@ Reference links:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest
-      dbt-create -n N23-03-14 <work_dir>
+      dbt-create -n N23-03-15 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -45,8 +45,7 @@ Reference links:
             git clone https://github.com/DUNE-DAQ/daqconf.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b develop
-            git clone https://github.com/DUNE-DAQ/detchannelmaps.git -b develop
-            git clone https://github.com/DUNE-DAQ/hdf5libs.git -b develop
+            git clone https://github.com/DUNE-DAQ/appfwk.git -b develop
             cd ..
         fi
 
@@ -54,19 +53,12 @@ Reference links:
 1. setup the work area, install the latest _nanorc_ version, and build the software
    ```
    dbt-workarea-env
+   git clone https://github.com/DUNE-DAQ/nanorc.git -b develop
+   cd nanorc ; pip install -U . ; cd ..
    dbt-build -j 20
    dbt-workarea-env
 
    ```
-1. fetch copies of sample data files and put them into ./ (if you put the data anywhere else you'll need to specify that location when you create the `confgen` snippets below).
-   * ProtoWIB (frames.bin):
-      ```
-      cp -v `assets-list -c 9f14e12a0ebdaf207e9e740044b2433c | tail -1 | awk '{print $NF}'` .
-      ```
-   * DUNE-WIB (wib2-frames.bin):
-      ```
-      cp -v `assets-list -c 0c9ed91bbda14d9baa170e4138d56fcd | tail -1 | awk '{print $NF}'` .
-      ```
 1. prepare a daqconf.json file, e.g.:
    ```JSON
    {
@@ -75,7 +67,10 @@ Reference links:
      }, 
      "readout": {
        "data_rate_slowdown_factor": 10,
-       "readout_sends_tp_fragments": false
+       "readout_sends_tp_fragments": false,
+       "data_files": [
+         {"detector_id": 3, "data_file": "/cvmfs/dunedaq.opensciencegrid.org/assets/files/9/f/1/frames.bin"}
+       ]
      },
      "trigger": {
        "trigger_window_before_ticks": 1000,
@@ -96,7 +91,10 @@ Reference links:
         }, 
         "readout": {
           "data_rate_slowdown_factor": 10,
-          "readout_sends_tp_fragments": false
+          "readout_sends_tp_fragments": false,
+          "data_files": [
+            {"detector_id": 3, "data_file": "/cvmfs/dunedaq.opensciencegrid.org/assets/files/9/f/1/frames.bin"}
+          ]
         },
         "trigger": {
           "trigger_window_before_ticks": 1000,
@@ -126,7 +124,10 @@ Reference links:
         "readout": {
           "enable_software_tpg": true,
           "data_rate_slowdown_factor": 10,
-          "readout_sends_tp_fragments": false
+          "readout_sends_tp_fragments": false,
+          "data_files": [
+            {"detector_id": 3, "data_file": "asset://?checksum=9f14e12a0ebdaf207e9e740044b2433c"}
+          ]
         },
         "trigger": {
           "enable_tpset_writing": true,
