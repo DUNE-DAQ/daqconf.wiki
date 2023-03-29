@@ -46,10 +46,15 @@ Reference links:
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b develop
             git clone https://github.com/DUNE-DAQ/ipm.git -b develop
+            git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b develop
             git clone https://github.com/DUNE-DAQ/readoutlibs.git -b develop
             git clone https://github.com/DUNE-DAQ/readoutmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/timing.git -b develop
             git clone https://github.com/DUNE-DAQ/timinglibs.git -b develop
+            git clone https://github.com/DUNE-DAQ/detdataformats.git -b develop
+            git clone https://github.com/DUNE-DAQ/dpdklibs.git -b develop
+            git clone https://github.com/DUNE-DAQ/rawdatautils.git -b develop
+            git clone https://github.com/DUNE-DAQ/hdf5libs.git -b develop
             cd ..
         fi
 
