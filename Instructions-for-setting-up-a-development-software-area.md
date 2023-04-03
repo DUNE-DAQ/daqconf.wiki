@@ -62,7 +62,8 @@ Reference links:
    ```JSON
    {
      "boot": {
-       "use_connectivity_service": false
+       "use_connectivity_service": false,
+       "start_connectivity_service": false
      }, 
      "readout": {
        "clock_speed_hz": 62500000,
