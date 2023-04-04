@@ -52,8 +52,6 @@ Reference links:
 1. setup the work area, install the latest _nanorc_ version, and build the software
    ```
    dbt-workarea-env
-   git clone https://github.com/DUNE-DAQ/nanorc.git -b develop
-   cd nanorc ; pip install -U . ; cd ..
    dbt-build -j 20
    dbt-workarea-env
 
