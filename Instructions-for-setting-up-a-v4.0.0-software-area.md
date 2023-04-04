@@ -142,7 +142,7 @@ Reference links:
    100 0 0 1 3 localhost 0 0 0
    101 1 0 1 3 localhost 0 0 1
    ```
-   The hw map for the NP04 coldbox can be found [here](https://github.com/DUNE-DAQ/detchannelmaps/blob/feature/SourceID/config/pd2hd/PD2HDHardwareMap_v1.txt).
+   An example hardware map file from the Vertical Drift Coldbox can be found [here](https://github.com/DUNE-DAQ/detchannelmaps/tree/develop/config/vdcoldbox).
 1. Generate a configuration, e.g.:
    ```
    daqconf_multiru_gen -c ./daqconf.json --hardware-map-file ./my_hw_map.txt my_test_config
