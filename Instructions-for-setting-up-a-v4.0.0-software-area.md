@@ -20,7 +20,7 @@ Reference links:
       ```
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-      setup_dbt latest
+      setup_dbt dunedaq-v4.0.0
       dbt-create -b candidate rc-v4.0.0-1 <work_dir>
       cd <work_dir>
       ```
