@@ -1,5 +1,5 @@
 ## Instructions for setting up a v4.0.0 software area
-04-Apr-2023 - Work in progress (the following steps have been verified to work)
+09-Apr-2023 - Work in progress (the following steps have been verified to work)
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -39,9 +39,11 @@ Reference links:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/daqconf.git -b v5.6.0
-            git clone https://github.com/DUNE-DAQ/dfmodules.git -b v2.10.0
+            git clone https://github.com/DUNE-DAQ/daqconf.git -b prep-release/dunedaq-v4.0.0
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b prep-release/dunedaq-v4.0.0
             git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b v1.1.0
+            git clone https://github.com/DUNE-DAQ/timing.git -b prep-release/dunedaq-v4.0.0
+            git clone https://github.com/DUNE-DAQ/timinglibs.git -b v2.2.0
             cd ..
         fi
 
@@ -49,6 +51,8 @@ Reference links:
 1. setup the work area, install the latest _nanorc_ version, and build the software
    ```
    dbt-workarea-env
+   git clone https://github.com/DUNE-DAQ/nanorc.git -b prep-release/dunedaq-v4.0.0
+   cd nanorc ; pip install -U . ; cd ..
    dbt-build -j 20
    dbt-workarea-env
 
