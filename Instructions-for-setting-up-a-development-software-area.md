@@ -1,5 +1,5 @@
 ## Instructions for setting up a development software area
-10-Apr-2023 - Work in progress (the following steps have been verified to work)
+11-Apr-2023 - Work in progress (the following steps have been verified to work)
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -24,7 +24,7 @@ Reference links:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest
-      dbt-create -n N23-04-10 <work_dir>
+      dbt-create -n N23-04-11 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -58,12 +58,15 @@ Reference links:
    dbt-workarea-env
 
    ```
-1. prepare a daqconf.json file, e.g.:
+1. prepare a daqconf.json file, such as the one shown here.  (Please note the comments on this sample file that are included below!)
+
    ```JSON
    {
      "boot": {
        "use_connectivity_service": true,
-       "start_connectivity_service": true
+       "start_connectivity_service": true,
+       "connectivity_service_host": "localhost",
+       "connectivity_service_port": 15432
      }, 
      "readout": {
        "clock_speed_hz": 62500000,
@@ -80,6 +83,12 @@ Reference links:
    }
    ```
 
+   A few notes on the sample file shown above:  
+   * The "use/start_connectivity_service" parameters aren't strictly needed, since their default value is "true".  Ditto, the "connectivity_service_host/port".  However, all of these are included so that people can use them for reference.  
+   * A port offset is applied to the "connectivity_service_port" by _nanorc_, so we don't all need to use different numbers, as long as we use different partition numbers when running _nanorc_, e.g. `'nanorc --partition-number 2 ...'`)
+   * If you want to use an existing, externally-started Connectivity Service instance, such as the one on the np04 cluster, you would set "use_connectivity_service" to true, and "start_connectivity_service" to false.
+   ```
+   ```
    <details>
      <summary>Another option (the initial config, but with the ConnSvc disabled)</summary>
 
@@ -113,7 +122,9 @@ Reference links:
       {
         "boot": {
           "use_connectivity_service": true,
-          "start_connectivity_service": true
+          "start_connectivity_service": true,
+          "connectivity_service_host": "localhost",
+          "connectivity_service_port": 15432
         }, 
         "dataflow": {
           "apps": [
@@ -149,7 +160,9 @@ Reference links:
       {
         "boot": {
           "use_connectivity_service": true,
-          "start_connectivity_service": true
+          "start_connectivity_service": true,
+          "connectivity_service_host": "localhost",
+          "connectivity_service_port": 15432
         }, 
         "readout": {
           "clock_speed_hz": 62500000,
