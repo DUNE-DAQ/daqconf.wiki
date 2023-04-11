@@ -153,7 +153,7 @@ Reference links:
         "readout": {
           "clock_speed_hz": 62500000,
           "data_rate_slowdown_factor": 1,
-          "eth_mode" = True,
+          "eth_mode": true,
           "data_files": [
             {"detector_id": 3, "data_file": "asset://?label=WIBEth&subsystem=readout"}
           ]
