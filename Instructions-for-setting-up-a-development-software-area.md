@@ -81,7 +81,7 @@ Reference links:
    ```
 
    <details>
-     <summary>Another option (the same config, but with the ConnSvc disabled)</summary>
+     <summary>Another option (the initial config, but with the ConnSvc disabled)</summary>
 
       ```JSON
       {
@@ -142,7 +142,7 @@ Reference links:
    </details>
 
    <details>
-     <summary>A fourth option (the non-SWTPG config but with WIBEth instead of DuneWIB)</summary>
+     <summary>A fourth option (the initial config but with WIBEth instead of DuneWIB)</summary>
 
       ```JSON
       {
