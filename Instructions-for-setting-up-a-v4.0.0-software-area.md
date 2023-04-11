@@ -39,8 +39,8 @@ Reference links:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/daqconf.git -b prep-release/dunedaq-v4.0.0
-            git clone https://github.com/DUNE-DAQ/dfmodules.git -b prep-release/dunedaq-v4.0.0
+            git clone https://github.com/DUNE-DAQ/daqconf.git -b plasorak/port-connection-svc # prep-release/dunedaq-v4.0.0
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b feature/draft_integtest_updates # prep-release/dunedaq-v4.0.0
             git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b prep-release/dunedaq-v4.0.0
             git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b prep-release/dunedaq-v4.0.0
             git clone https://github.com/DUNE-DAQ/readoutmodules.git -b v1.3.5
@@ -51,7 +51,7 @@ Reference links:
 1. setup the work area, install the latest _nanorc_ version, and build the software
    ```
    dbt-workarea-env
-   git clone https://github.com/DUNE-DAQ/nanorc.git -b prep-release/dunedaq-v4.0.0
+   git clone https://github.com/DUNE-DAQ/nanorc.git -b plasorak/connectivity-server-fixes # prep-release/dunedaq-v4.0.0
    cd nanorc ; pip install -U . ; cd ..
    dbt-build -j 20
    dbt-workarea-env
