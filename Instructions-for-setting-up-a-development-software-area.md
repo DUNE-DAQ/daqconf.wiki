@@ -81,7 +81,7 @@ Reference links:
    ```
 
    <details>
-     <summary>Another option (the same config, but with the ConnSvc enabled)</summary>
+     <summary>Another option (the same config, but with the ConnSvc disabled)</summary>
 
       ```JSON
       {
@@ -132,6 +132,33 @@ Reference links:
         "trigger": {
           "enable_tpset_writing": true,
           "trigger_activity_config": {"prescale":1000},
+          "trigger_window_before_ticks": 1000,
+          "trigger_window_after_ticks": 1000,
+          "trigger_rate_hz": 1.0
+        }
+      }
+      ```
+
+   </details>
+
+   <details>
+     <summary>A fourth option (the non-SWTPG config but with WIBEth instead of DuneWIB)</summary>
+
+      ```JSON
+      {
+        "boot": {
+          "use_connectivity_service": true,
+          "start_connectivity_service": true
+        }, 
+        "readout": {
+          "clock_speed_hz": 62500000,
+          "data_rate_slowdown_factor": 1,
+          "eth_mode" = True,
+          "data_files": [
+            {"detector_id": 3, "data_file": "asset://?label=WIBEth&subsystem=readout"}
+          ]
+        },
+        "trigger": {
           "trigger_window_before_ticks": 1000,
           "trigger_window_after_ticks": 1000,
           "trigger_rate_hz": 1.0
