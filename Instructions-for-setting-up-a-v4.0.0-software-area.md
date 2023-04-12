@@ -167,9 +167,7 @@ Reference links:
           "clock_speed_hz": 62500000,
           "data_rate_slowdown_factor": 1,
           "eth_mode": true,
-          "data_files": [
-            {"detector_id": 3, "data_file": "asset://?label=WIBEth&subsystem=readout"}
-          ]
+          "default_data_file": "asset://?label=WIBEth&subsystem=readout"
         },
         "trigger": {
           "trigger_window_before_ticks": 1000,
@@ -201,6 +199,35 @@ Reference links:
    * `source ./env.sh`
    * `dbt-build`  # if needed
    * `dbt-workarea-env`  # if needed
+
+1. daqconf.json and hw_map.txt files for VD TDE (vertical drift, top detector electronics)
+   ```
+   {
+     "boot": {
+       "use_connectivity_service": true,
+       "start_connectivity_service": true,
+       "connectivity_service_host": "localhost",
+       "connectivity_service_port": 15432
+     },
+     "readout": {
+       "clock_speed_hz": 62500000,
+       "data_rate_slowdown_factor": 1,
+       "eth_mode": true,
+       "default_data_file": "asset://?label=TDE16&subsystem=readout"
+     },
+     "trigger": {
+       "trigger_window_before_ticks": 1000,
+       "trigger_window_after_ticks": 1000,
+       "trigger_rate_hz": 1.0
+     }
+   }
+   ```
+
+   ```
+   # DRO_SourceID DetLink DetSlot DetCrate DetID DRO_Host DRO_Card DRO_SLR DRO_Link 
+   100 0 0 1 11 localhost 0 0 0
+   101 1 0 1 11 localhost 0 0 1
+   ```
 
 ### Instructions for using the `HDF5LIBS_TestDumpRecord` utility
 This utility can be used to print out information from the HDF5 raw data files.  To invoke it use
