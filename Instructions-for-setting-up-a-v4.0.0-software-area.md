@@ -40,7 +40,7 @@ Reference links:
         else
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/daqconf.git -b prep-release/dunedaq-v4.0.0
-            git clone https://github.com/DUNE-DAQ/dfmodules.git -b feature/draft_integtest_updates # prep-release/dunedaq-v4.0.0
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b prep-release/dunedaq-v4.0.0
             git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b prep-release/dunedaq-v4.0.0
             git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b prep-release/dunedaq-v4.0.0
             git clone https://github.com/DUNE-DAQ/readoutmodules.git -b v1.3.5
