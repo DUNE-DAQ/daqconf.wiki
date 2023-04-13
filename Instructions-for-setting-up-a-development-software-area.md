@@ -136,7 +136,7 @@ Reference links:
           "enable_software_tpg": true,
           "clock_speed_hz": 62500000,
           "data_rate_slowdown_factor": 10,
-          "software_tpg_threshold": 200,
+          "software_tpg_threshold": 500,
           "data_files": [
             {"detector_id": 3, "data_file": "asset://?label=DuneWIB&subsystem=readout"}
           ]
