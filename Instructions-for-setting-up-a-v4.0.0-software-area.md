@@ -45,6 +45,9 @@ Reference links:
             git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b prep-release/dunedaq-v4.0.0
             git clone https://github.com/DUNE-DAQ/readoutmodules.git -b v1.3.5
             git clone https://github.com/DUNE-DAQ/detchannelmaps.git -b prep-release/dunedaq-v4.0.0
+            git clone https://github.com/DUNE-DAQ/detdataformats.git -b prep-release/dunedaq-v4.0.0
+            git clone https://github.com/DUNE-DAQ/timing.git -b prep-release/dunedaq-v4.0.0
+            git clone https://github.com/DUNE-DAQ/timinglibs.git -b prep-release/dunedaq-v4.0.0
             cd ..
         fi
 
