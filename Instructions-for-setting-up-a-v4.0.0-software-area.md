@@ -1,5 +1,5 @@
 ## Instructions for setting up a v4.0.0 software area
-13-Apr-2023 - Work in progress (the following steps have been verified to work)
+14-Apr-2023 - Work in progress (the following steps have been verified to work)
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -21,7 +21,7 @@ Reference links:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt dunedaq-v4.0.0
-      dbt-create -b candidate rc-v4.0.0-1 <work_dir>
+      dbt-create -b candidate rc-v4.0.0-3 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -39,15 +39,9 @@ Reference links:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/daqconf.git -b prep-release/dunedaq-v4.0.0
-            git clone https://github.com/DUNE-DAQ/dfmodules.git -b prep-release/dunedaq-v4.0.0
-            git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b prep-release/dunedaq-v4.0.0
-            git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b prep-release/dunedaq-v4.0.0
-            git clone https://github.com/DUNE-DAQ/readoutmodules.git -b v1.3.5
-            git clone https://github.com/DUNE-DAQ/detchannelmaps.git -b prep-release/dunedaq-v4.0.0
-            git clone https://github.com/DUNE-DAQ/detdataformats.git -b prep-release/dunedaq-v4.0.0
-            git clone https://github.com/DUNE-DAQ/timing.git -b prep-release/dunedaq-v4.0.0
-            git clone https://github.com/DUNE-DAQ/timinglibs.git -b prep-release/dunedaq-v4.0.0
+            git clone https://github.com/DUNE-DAQ/daqconf.git -b v5.6.1  # prep-release/dunedaq-v4.0.0
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b v2.10.1  # prep-release/dunedaq-v4.0.0
+            git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b v1.1.1  # prep-release/dunedaq-v4.0.0
             cd ..
         fi
 
@@ -55,8 +49,6 @@ Reference links:
 1. setup the work area, install the latest _nanorc_ version, and build the software
    ```
    dbt-workarea-env
-   git clone https://github.com/DUNE-DAQ/nanorc.git -b prep-release/dunedaq-v4.0.0
-   cd nanorc ; pip install -U . ; cd ..
    dbt-build -j 20
    dbt-workarea-env
 
@@ -307,3 +299,15 @@ A couple of additional notes:
    * `toffM -n <TRACE NAME> <level>` disables the specified level for the specified TRACE name
    * `toffMg <level>` disables the specified level for *all* TRACE names
    * `tlvlM -n <TRACE name> <mask>` explicitly sets (and un-sets) the levels specified in the bitmask
+
+
+<!--
+            git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b prep-release/dunedaq-v4.0.0
+            git clone https://github.com/DUNE-DAQ/readoutmodules.git -b v1.3.5
+            git clone https://github.com/DUNE-DAQ/detchannelmaps.git -b prep-release/dunedaq-v4.0.0
+            git clone https://github.com/DUNE-DAQ/detdataformats.git -b prep-release/dunedaq-v4.0.0
+            git clone https://github.com/DUNE-DAQ/timing.git -b prep-release/dunedaq-v4.0.0
+            git clone https://github.com/DUNE-DAQ/timinglibs.git -b prep-release/dunedaq-v4.0.0
+   git clone https://github.com/DUNE-DAQ/nanorc.git -b prep-release/dunedaq-v4.0.0
+   cd nanorc ; pip install -U . ; cd ..
+-->
