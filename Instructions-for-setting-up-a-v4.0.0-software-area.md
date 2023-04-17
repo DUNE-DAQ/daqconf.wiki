@@ -1,5 +1,5 @@
 ## Instructions for setting up a v4.0.0 software area
-14-Apr-2023 - Work in progress (the following steps have been verified to work)
+17-Apr-2023 - Work in progress (the following steps have been verified to work)
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -21,8 +21,10 @@ Reference links:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt dunedaq-v4.0.0
-      dbt-create -b candidate rc-v4.0.0-3 <work_dir>
+      dbt-create dunedaq-v4.0.0 <work_dir>
       cd <work_dir>
+
+      # recall that you can use 'dbt-setup-release dunedaq-v4.0.0' if you just want to setup and use this release without creating a software area
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
 1. add any desired repositories to the /sourcecode area. An example is provided here.
@@ -39,9 +41,9 @@ Reference links:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/daqconf.git -b v5.6.1  # prep-release/dunedaq-v4.0.0
-            git clone https://github.com/DUNE-DAQ/dfmodules.git -b v2.10.1  # prep-release/dunedaq-v4.0.0
-            git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b v1.1.1  # prep-release/dunedaq-v4.0.0
+            git clone https://github.com/DUNE-DAQ/daqconf.git -b dunedaq-v4.0.0
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b dunedaq-v4.0.0
+            git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b dunedaq-v4.0.0
             cd ..
         fi
 
@@ -197,33 +199,42 @@ Reference links:
    * `dbt-workarea-env`  # if needed
 
 1. daqconf.json and hw_map.txt files for VD TDE (vertical drift, top detector electronics)
-   ```
-   {
-     "boot": {
-       "use_connectivity_service": true,
-       "start_connectivity_service": true,
-       "connectivity_service_host": "localhost",
-       "connectivity_service_port": 15432
-     },
-     "readout": {
-       "clock_speed_hz": 62500000,
-       "data_rate_slowdown_factor": 1,
-       "eth_mode": true,
-       "default_data_file": "asset://?label=TDE16&subsystem=readout"
-     },
-     "trigger": {
-       "trigger_window_before_ticks": 1000,
-       "trigger_window_after_ticks": 1000,
-       "trigger_rate_hz": 1.0
-     }
-   }
-   ```
 
-   ```
-   # DRO_SourceID DetLink DetSlot DetCrate DetID DRO_Host DRO_Card DRO_SLR DRO_Link 
-   100 0 0 1 11 localhost 0 0 0
-   101 1 0 1 11 localhost 0 0 1
-   ```
+   <details>
+     <summary>Sample daqconf.json for VD TDE</summary>
+
+      ```JSON
+      {
+        "boot": {
+          "use_connectivity_service": true,
+          "start_connectivity_service": true,
+          "connectivity_service_host": "localhost",
+          "connectivity_service_port": 15432
+        },
+        "readout": {
+          "clock_speed_hz": 62500000,
+          "data_rate_slowdown_factor": 1,
+          "eth_mode": true,
+          "default_data_file": "asset://?label=TDE16&subsystem=readout"
+        },
+        "trigger": {
+          "trigger_window_before_ticks": 1000,
+          "trigger_window_after_ticks": 1000,
+          "trigger_rate_hz": 1.0
+        }
+      }
+      ```
+   </details>
+
+   <details>
+     <summary>Sample hw_map.txt for VD TDE</summary>
+
+     ```
+     # DRO_SourceID DetLink DetSlot DetCrate DetID DRO_Host DRO_Card DRO_SLR DRO_Link 
+     100 0 0 1 11 localhost 0 0 0
+     101 1 0 1 11 localhost 0 0 1
+     ```
+  </details>
 
 ### Instructions for using the `HDF5LIBS_TestDumpRecord` utility
 This utility can be used to print out information from the HDF5 raw data files.  To invoke it use
