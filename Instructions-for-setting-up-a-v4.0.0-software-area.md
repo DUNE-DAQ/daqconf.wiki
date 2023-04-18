@@ -1,5 +1,5 @@
 ## Instructions for setting up a v4.0.0 software area
-17-Apr-2023 - Work in progress (the following steps have been verified to work)
+18-Apr-2023 - Work in progress (the following steps have been verified to work)
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -55,7 +55,7 @@ Reference links:
    dbt-workarea-env
 
    ```
-1. prepare a daqconf.json file, such as the one shown here.  (Please note the comments on this sample file that are included below!)
+1. prepare a `daqconf.json` file, such as the one shown here.  (Please note the comments on this sample file that are included below!)
 
    ```JSON
    {
@@ -198,10 +198,10 @@ Reference links:
    * `dbt-build`  # if needed
    * `dbt-workarea-env`  # if needed
 
-1. daqconf.json and hw_map.txt files for VD TDE (vertical drift, top detector electronics)
+1. For reference, here are `daqconf.json` and `hw_map.txt` files for VD TDE (vertical drift, top detector electronics)
 
    <details>
-     <summary>Sample daqconf.json for VD TDE</summary>
+     <summary>Sample `daqconf.json` for VD TDE</summary>
 
       ```JSON
       {
@@ -227,7 +227,7 @@ Reference links:
    </details>
 
    <details>
-     <summary>Sample hw_map.txt for VD TDE</summary>
+     <summary>Sample `hw_map.txt` for VD TDE</summary>
 
      ```
      # DRO_SourceID DetLink DetSlot DetCrate DetID DRO_Host DRO_Card DRO_SLR DRO_Link 
@@ -235,6 +235,12 @@ Reference links:
      101 1 0 1 11 localhost 0 0 1
      ```
   </details>
+
+### Notes about the use of _localhost_ in `daqconf.json` and `hw_map.txt` files
+
+Starting with dunedaq-v4.0.0, when we specify a hostname of "localhost" in a daqconf.json or hw_map.txt file, that hostname gets translated to the name of the host on which the corresponding system configuration is generated.  This is handled by the code in the `daqconf` package, and it is done to prevent problems in situations in which some of the hosts are fully specified and some are simply listed as localhost.  Such a mixed system can be problematic since the meaning of "localhost" will be different depending on when, and on which host, it is resolved.  To prevent such problems, localhost is now fully resolved at configuration time.
+
+This has ramifications that should be noted, however.  Previously, when localhost-only system configurations were run with `nanorc`, the DAQ processes would be started on the host on which `nanorc` was run.  With the new functionality, however, the DAQ processes that had a hostname of "localhost" will always be run on the computer on which the configruation was generated, independent of where `nanorc` is run.
 
 ### Instructions for using the `HDF5LIBS_TestDumpRecord` utility
 This utility can be used to print out information from the HDF5 raw data files.  To invoke it use
