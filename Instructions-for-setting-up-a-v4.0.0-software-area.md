@@ -201,7 +201,7 @@ Reference links:
 1. For reference, here are `daqconf.json` and `hw_map.txt` files for VD TDE (vertical drift, top detector electronics)
 
    <details>
-     <summary>Sample `daqconf.json` for VD TDE</summary>
+     <summary>Sample daqconf.json for VD TDE</summary>
 
       ```JSON
       {
@@ -227,7 +227,7 @@ Reference links:
    </details>
 
    <details>
-     <summary>Sample `hw_map.txt` for VD TDE</summary>
+     <summary>Sample hw_map.txt for VD TDE</summary>
 
      ```
      # DRO_SourceID DetLink DetSlot DetCrate DetID DRO_Host DRO_Card DRO_SLR DRO_Link 
