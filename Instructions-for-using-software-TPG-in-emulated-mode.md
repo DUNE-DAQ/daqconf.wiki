@@ -1,4 +1,4 @@
-28-Apr-2023 - Work in progress (AAA)
+02-May-2023 - Work in progress (Adam Abed Abud)
 
 The following instructions are for creating a software area with software tpg (SWTPG) enabled and running in emulated mode. 
 
@@ -87,7 +87,7 @@ cd <work_dir>
 
 Notes:
 * In the above file `dataflow`, `dfo`, `fakehsi` and `trigger` are hosted on `np04-srv-019`
-* Make sure you have the correct CPU pinning file and add the path to the file in the readout section `thread_pinning_file`   
+* Make sure you have the correct CPU pinning file and add the path to the file in the readout section `thread_pinning_file`. A sample of pinning files are available in the `readoutlibs` package under `config/cpupins`     
 
 
 ### Generate a configuration from the above files. This has to be executed from the machine from which you want to run the SWTPG (e.g. `np04-srv-028`): 
