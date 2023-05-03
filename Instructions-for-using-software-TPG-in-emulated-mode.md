@@ -11,6 +11,8 @@ source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
 setup_dbt dunedaq-v4.0.0
 dbt-create dunedaq-v4.0.0 <work_dir>
 cd <work_dir>
+cd sourcecode
+git clone -b aabedabu/perf_evaluation_testing https://github.com/DUNE-DAQ/fdreadoutlibs
 ```
 ### Create a hardware map file (e.g. `hw_map.txt`): 
 ```
