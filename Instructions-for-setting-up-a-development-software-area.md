@@ -189,6 +189,51 @@ Reference links:
    101 1 0 1 3 localhost 0 0 1
    ```
    The hw map for the NP04 coldbox can be found [here](https://github.com/DUNE-DAQ/detchannelmaps/blob/feature/SourceID/config/pd2hd/PD2HDHardwareMap_v1.txt).
+
+1. For reference, here are `daqconf.json` and `hw_map.txt` files for VD TDE (vertical drift, top detector electronics)
+
+   <details>
+     <summary>Sample daqconf.json for VD TDE</summary>
+
+      ```JSON
+      {
+        "boot": {
+          "use_connectivity_service": true,
+          "start_connectivity_service": true,
+          "connectivity_service_host": "localhost",
+          "connectivity_service_port": 15432
+        },
+        "readout": {
+          "clock_speed_hz": 62500000,
+          "data_rate_slowdown_factor": 1,
+          "eth_mode": true,
+          "default_data_file": "asset://?label=TDE16&subsystem=readout"
+        },
+        "trigger": {
+          "trigger_window_before_ticks": 1000,
+          "trigger_window_after_ticks": 1000,
+          "trigger_rate_hz": 1.0
+        }
+      }
+      ```
+   </details>
+
+   <details>
+     <summary>Sample hw_map.txt for VD TDE</summary>
+
+     ```
+     # DRO_SourceID DetLink DetSlot DetCrate DetID DRO_Host DRO_Card DRO_SLR DRO_Link 
+     100 0 0 1 11 localhost 0 0 0
+     101 1 0 1 11 localhost 0 0 1
+     ```
+  </details>
+
+### Notes about the use of _localhost_ in `daqconf.json` and `hw_map.txt` files
+
+Starting with dunedaq-v4.0.0, when we specify a hostname of "localhost" in a daqconf.json or hw_map.txt file, that hostname is resolved at configuration time, using the name of the host on which the configuration is generated.  This is handled by the code in the `daqconf` package, and it is done to prevent problems in situations in which some of the hosts are fully specified and some are simply listed as localhost.  Such a mixed system can be problematic since the meaning of "localhost" will be different depending on when, and on which host, it is resolved.  To prevent such problems, localhost is now fully resolved at configuration time.
+
+This has ramifications that should be noted, however.  Previously, when localhost-only system configurations were run with `nanorc`, the DAQ processes would be started on the host on which `nanorc` was run.  With the new functionality, however, the DAQ processes that had a hostname of "localhost" will always be run on the computer on which the configruation was generated, independent of where `nanorc` is run.
+
 1. Generate a configuration, e.g.:
    ```
    daqconf_multiru_gen -c ./daqconf.json --hardware-map-file ./my_hw_map.txt my_test_config
@@ -234,7 +279,7 @@ od -x dataset1.bin
 
 ### Sample integration tests
 
-There are a few integration tests available in the _integtest_ directory of the _dfmodules_ package.  To run them, we suggest adding the _dfmodules_ package to your software area, rebuilding your area, `cd sourcecode/dfmodules/integtest`, and cat the README file to view the suggestions listed within it.  (Those suggestions are along the lines of downloading an appropriate input data file and running a test with a command like `pytest -s minimal_system_quick_test.py`.)
+There are a few integration tests available in the _integtest_ directory of the _dfmodules_ package.  To run them, we suggest adding the _dfmodules_ package to your software area, rebuilding your area, `cd sourcecode/dfmodules/integtest`, and cat the README file to view the suggestions listed within it.  (Those suggestions are along the lines of downloading an appropriate input data file and running a test with a command like `pytest -s minimal_system_quick_test.py --nanorc-option partition-number <your_fav_num_1-9>`.)
 
 ### Monitoring the system
 
