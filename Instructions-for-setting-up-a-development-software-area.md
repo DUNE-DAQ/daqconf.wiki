@@ -59,7 +59,7 @@ Reference links:
    dbt-workarea-env
 
    ```
-1. prepare a daqconf.json file, such as the one shown here.  (Please note the comments on this sample file that are included below!)
+1. prepare a `daqconf.json` file, such as the one shown here.  (Please note the comments on this sample file that are included below!)
 
    ```JSON
    {
@@ -169,9 +169,7 @@ Reference links:
           "clock_speed_hz": 62500000,
           "data_rate_slowdown_factor": 1,
           "eth_mode": true,
-          "data_files": [
-            {"detector_id": 3, "data_file": "asset://?label=WIBEth&subsystem=readout"}
-          ]
+          "default_data_file": "asset://?label=WIBEth&subsystem=readout"
         },
         "trigger": {
           "trigger_window_before_ticks": 1000,
@@ -189,7 +187,7 @@ Reference links:
    100 0 0 1 3 localhost 0 0 0
    101 1 0 1 3 localhost 0 0 1
    ```
-   The hw map for the NP04 coldbox can be found [here](https://github.com/DUNE-DAQ/detchannelmaps/blob/feature/SourceID/config/pd2hd/PD2HDHardwareMap_v1.txt).
+   An example hardware map file from the Vertical Drift Coldbox can be found [here](https://github.com/DUNE-DAQ/detchannelmaps/tree/develop/config/vdcoldbox).
 
 1. For reference, here are `daqconf.json` and `hw_map.txt` files for VD TDE (vertical drift, top detector electronics)
 
