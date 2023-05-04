@@ -187,6 +187,19 @@ Reference links:
    101 1 0 1 3 localhost 0 0 1
    ```
    An example hardware map file from the Vertical Drift Coldbox can be found [here](https://github.com/DUNE-DAQ/detchannelmaps/tree/develop/config/vdcoldbox).
+1. Generate a configuration, e.g.:
+   ```
+   daqconf_multiru_gen -c ./daqconf.json --hardware-map-file ./my_hw_map.txt my_test_config
+   ```
+1. `nanorc <config name> <partition name> boot conf start_run <run number> wait 60 stop_run scrap terminate`
+   * e.g. `nanorc my_test_config ${USER}-test boot conf start_run 111 wait 60 stop_run scrap terminate`
+   * or, you can simply invoke `nanorc my_test_config ${USER}-test` by itself and input the commands individually
+
+1. When you return to working with the software area after logging out, the steps that you'll need to redo are the following:
+   * `cd <work_dir>`
+   * `source ./env.sh`
+   * `dbt-build`  # if needed
+   * `dbt-workarea-env`  # if needed
 
 1. For reference, here are `daqconf.json` and `hw_map.txt` files for VD TDE (vertical drift, top detector electronics)
 
@@ -225,20 +238,6 @@ Reference links:
      101 1 0 1 11 localhost 0 0 1
      ```
   </details>
-
-7. Generate a configuration, e.g.:
-   ```
-   daqconf_multiru_gen -c ./daqconf.json --hardware-map-file ./my_hw_map.txt my_test_config
-   ```
-1. `nanorc <config name> <partition name> boot conf start_run <run number> wait 60 stop_run scrap terminate`
-   * e.g. `nanorc my_test_config ${USER}-test boot conf start_run 111 wait 60 stop_run scrap terminate`
-   * or, you can simply invoke `nanorc my_test_config ${USER}-test` by itself and input the commands individually
-
-1. When you return to working with the software area after logging out, the steps that you'll need to redo are the following:
-   * `cd <work_dir>`
-   * `source ./env.sh`
-   * `dbt-build`  # if needed
-   * `dbt-workarea-env`  # if needed
 
 ### Notes about the use of _localhost_ in `daqconf.json` and `hw_map.txt` files
 
