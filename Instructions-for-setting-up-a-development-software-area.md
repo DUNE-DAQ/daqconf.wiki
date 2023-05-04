@@ -228,13 +228,7 @@ Reference links:
      ```
   </details>
 
-### Notes about the use of _localhost_ in `daqconf.json` and `hw_map.txt` files
-
-Starting with dunedaq-v4.0.0, when we specify a hostname of "localhost" in a daqconf.json or hw_map.txt file, that hostname is resolved at configuration time, using the name of the host on which the configuration is generated.  This is handled by the code in the `daqconf` package, and it is done to prevent problems in situations in which some of the hosts are fully specified and some are simply listed as localhost.  Such a mixed system can be problematic since the meaning of "localhost" will be different depending on when, and on which host, it is resolved.  To prevent such problems, localhost is now fully resolved at configuration time.
-
-This has ramifications that should be noted, however.  Previously, when localhost-only system configurations were run with `nanorc`, the DAQ processes would be started on the host on which `nanorc` was run.  With the new functionality, however, the DAQ processes that had a hostname of "localhost" will always be run on the computer on which the configruation was generated, independent of where `nanorc` is run.
-
-1. Generate a configuration, e.g.:
+7. Generate a configuration, e.g.:
    ```
    daqconf_multiru_gen -c ./daqconf.json --hardware-map-file ./my_hw_map.txt my_test_config
    ```
@@ -247,6 +241,12 @@ This has ramifications that should be noted, however.  Previously, when localhos
    * `source ./env.sh`
    * `dbt-build`  # if needed
    * `dbt-workarea-env`  # if needed
+
+### Notes about the use of _localhost_ in `daqconf.json` and `hw_map.txt` files
+
+Starting with dunedaq-v4.0.0, when we specify a hostname of "localhost" in a daqconf.json or hw_map.txt file, that hostname is resolved at configuration time, using the name of the host on which the configuration is generated.  This is handled by the code in the `daqconf` package, and it is done to prevent problems in situations in which some of the hosts are fully specified and some are simply listed as localhost.  Such a mixed system can be problematic since the meaning of "localhost" will be different depending on when, and on which host, it is resolved.  To prevent such problems, localhost is now fully resolved at configuration time.
+
+This has ramifications that should be noted, however.  Previously, when localhost-only system configurations were run with `nanorc`, the DAQ processes would be started on the host on which `nanorc` was run.  With the new functionality, however, the DAQ processes that had a hostname of "localhost" will always be run on the computer on which the configruation was generated, independent of where `nanorc` is run.
 
 ### Instructions for using the `HDF5LIBS_TestDumpRecord` utility
 This utility can be used to print out information from the HDF5 raw data files.  To invoke it use
