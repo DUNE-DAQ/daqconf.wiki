@@ -90,6 +90,7 @@ git clone -b aabedabu/perf_evaluation_testing https://github.com/DUNE-DAQ/fdread
 Notes:
 * In the above file `dataflow`, `dfo`, `fakehsi` and `trigger` are hosted on `np04-srv-019`
 * Make sure you have the correct CPU pinning file and add the path to the file in the readout section `thread_pinning_file`. A sample of pinning files are available in the `readoutlibs` package under `config/cpupins`     
+* Adapt the dataflow output paths to your preferred paths 
 
 
 ### Generate a configuration from the above files. This has to be executed from the machine from which you want to run the SWTPG (e.g. `np04-srv-028`): 
