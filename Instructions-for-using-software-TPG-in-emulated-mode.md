@@ -102,3 +102,7 @@ Notes:
 ```
 nanorc 10_link_swtpg/ swtpg-testing boot conf wait 60 start_run <run number> wait 180 stop_run scrap terminate
 ```
+
+### Grafana 
+* Use the Intel PCM dashboard to extract the CSV information for the relevant quantities (download series joined by time)
+* Use [`opmon-export.py`](https://github.com/DUNE-DAQ/performancetest/blob/dvargas/CERN_tests/scripts/opmon-export.py) for the plotting 
