@@ -1,4 +1,4 @@
-02-May-2023 - Work in progress (Adam Abed Abud)
+10-May-2023 - Work in progress (Adam Abed Abud)
 
 The following instructions are for creating a software area with software tpg (SWTPG) enabled and running in emulated mode. 
 
@@ -106,3 +106,6 @@ nanorc 10_link_swtpg/ swtpg-testing boot conf wait 60 start_run <run number> wai
 ### Grafana 
 * Use the Intel PCM dashboard to extract the CSV information for the relevant quantities (download series joined by time)
 * Use [`opmon-export.py`](https://github.com/DUNE-DAQ/performancetest/blob/dvargas/CERN_tests/scripts/opmon-export.py) for the plotting 
+
+**Example** of comparison between two servers
+![image](https://github.com/DUNE-DAQ/daqconf/assets/29180717/b2ded857-15b9-4ddb-ab81-634f56e50f4c)
