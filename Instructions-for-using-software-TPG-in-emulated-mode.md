@@ -47,7 +47,7 @@ git clone -b aabedabu/perf_evaluation_testing https://github.com/DUNE-DAQ/fdread
     "enable_software_tpg": true,
     "software_tpg_threshold": 1000,
     "software_tpg_algorithm": "SWTPG",  
-    "thread_pinning_file": "PATH/cpupin_files/cpupin-np04_swtpg_enabled_srv_028_local.json",
+    "thread_pinning_file": "PATH/cpupin_files/cpupin-np04-srv-028_local.json",
     "default_data_file": "asset://?label=DuneWIB&subsystem=readout",    
     "numa_config": {
             "default_id": 1,
