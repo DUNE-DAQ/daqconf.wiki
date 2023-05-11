@@ -89,7 +89,7 @@ git clone -b aabedabu/perf_evaluation_testing https://github.com/DUNE-DAQ/fdread
 
 Notes:
 * In the above file `dataflow`, `dfo`, `fakehsi` and `trigger` are hosted on `np04-srv-019`
-* Make sure you have the correct CPU pinning file and add the path to the file in the readout section `thread_pinning_file`. A sample of pinning files are available in the `readoutlibs` package under `config/cpupins`     
+* Make sure you have the correct CPU pinning file and add the path to the file in the readout section `thread_pinning_file`. A sample of pinning files are available in the `readoutlibs` package under `config/cpupins`. Use the pinning files ending with "_local.json" when running in emulated mode    
 * Adapt the dataflow output paths to your preferred paths 
 
 
