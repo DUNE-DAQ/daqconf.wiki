@@ -42,7 +42,7 @@ Reference links:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/daqconf.git -b develop
+            git clone https://github.com/DUNE-DAQ/daqconf.git -b thea/dro_map_fix
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b develop
             git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop
