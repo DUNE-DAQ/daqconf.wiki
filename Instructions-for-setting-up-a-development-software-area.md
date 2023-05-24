@@ -45,6 +45,8 @@ Reference links:
             git clone https://github.com/DUNE-DAQ/daqconf.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b develop
+            git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop
+            git clone https://github.com/DUNE-DAQ/hdf5libs.git -b develop
             cd ..
         fi
 
@@ -182,16 +184,51 @@ Reference links:
 
    </details>
 
-1. prepare a hardware map file (e.g. my_hw_map.txt), listing the detector links (true or fake) that you want to run with, e.g.:
+1. prepare a data-readout map file (e.g. my_dro_map.txt), listing the detector streams (true or fake) that you want to run with, e.g.:
    ```
-   # DRO_SourceID DetLink DetSlot DetCrate DetID DRO_Host DRO_Card DRO_SLR DRO_Link 
-   100 0 0 1 3 localhost 0 0 0
-   101 1 0 1 3 localhost 0 0 1
+   [
+       {
+           "src_id": 100,
+           "geo_id": {
+               "det_id": 3,
+               "crate_id": 1,
+               "slot_id": 0,
+               "stream_id": 0
+           },
+           "kind": "flx",
+           "parameters": {
+               "protocol": "full",
+               "mode": "fix_rate",
+               "host": "localhost",
+               "card": 0,
+               "slr": 0,
+               "link": 0
+           }
+       },
+       {
+           "src_id": 101,
+           "geo_id": {
+               "det_id": 3,
+               "crate_id": 1,
+               "slot_id": 0,
+               "stream_id": 1
+           },
+           "kind": "flx",
+           "parameters": {
+               "protocol": "full",
+               "mode": "fix_rate",
+               "host": "localhost",
+               "card": 0,
+               "slr": 0,
+               "link": 1
+           }
+       }
+   ]
    ```
    An example hardware map file from the Vertical Drift Coldbox can be found [here](https://github.com/DUNE-DAQ/detchannelmaps/tree/develop/config/vdcoldbox).
 1. Generate a configuration, e.g.:
    ```
-   daqconf_multiru_gen -c ./daqconf.json --hardware-map-file ./my_hw_map.txt my_test_config
+   daqconf_multiru_gen -c ./daqconf.json --detector-readout-map-file ./my_dro_map.json my_test_config
    ```
 1. `nanorc <config name> <partition name> boot conf start_run <run number> wait 60 stop_run scrap terminate`
    * e.g. `nanorc my_test_config ${USER}-test boot conf start_run 111 wait 60 stop_run scrap terminate`
