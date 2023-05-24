@@ -1,6 +1,14 @@
 ## Instructions for setting up a development software area
 24-May-2023 - Work in progress (the following steps have been verified to work)
 
+&#x1F53A;Please Note&#x1F53A; that these instructions have been updated to use Data Readout Map files instead of Hardware Map files, as of 24-May-2023.  If you are starting fresh, then you won't need to worry about the difference.  if you are familiar with using Hardware Map files and want to convert them to Data Readout Map files, you can do that using the following steps:
+```
+dromap_editor
+load-hw-map <HardwareMap filename>
+save <DataReadoutMap filename>
+exit
+```
+
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
 * testing: [NP04 computer inventory](https://twiki.cern.ch/twiki/bin/view/CENF/ComputerAssignments)
@@ -75,6 +83,7 @@ Reference links:
      "readout": {
        "clock_speed_hz": 62500000,
        "data_rate_slowdown_factor": 10,
+       "use_fake_cards": true,
        "data_files": [
          {"detector_id": 3, "data_file": "asset://?label=DuneWIB&subsystem=readout"}
        ]
@@ -105,6 +114,7 @@ Reference links:
         "readout": {
           "clock_speed_hz": 62500000,
           "data_rate_slowdown_factor": 10,
+          "use_fake_cards": true,
           "data_files": [
             {"detector_id": 3, "data_file": "asset://?label=DuneWIB&subsystem=readout"}
           ]
@@ -141,6 +151,7 @@ Reference links:
           "clock_speed_hz": 62500000,
           "data_rate_slowdown_factor": 10,
           "software_tpg_threshold": 500,
+          "use_fake_cards": true,
           "data_files": [
             {"detector_id": 3, "data_file": "asset://?label=DuneWIB&subsystem=readout"}
           ]
@@ -172,6 +183,7 @@ Reference links:
           "clock_speed_hz": 62500000,
           "data_rate_slowdown_factor": 1,
           "eth_mode": true,
+          "use_fake_cards": true,
           "default_data_file": "asset://?label=WIBEth&subsystem=readout"
         },
         "trigger": {
@@ -257,6 +269,7 @@ Reference links:
           "clock_speed_hz": 62500000,
           "data_rate_slowdown_factor": 1,
           "eth_mode": true,
+          "use_fake_cards": true,
           "default_data_file": "asset://?label=TDE16&subsystem=readout"
         },
         "trigger": {
