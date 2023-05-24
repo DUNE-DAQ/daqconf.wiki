@@ -1,7 +1,7 @@
 ## Instructions for setting up a development software area
 24-May-2023 - Work in progress (the following steps have been verified to work)
 
-&#x1F53A;Please Note&#x1F53A; that these instructions have been updated to use Data Readout Map files instead of Hardware Map files, as of 24-May-2023.  If you are starting fresh, then you won't need to worry about the difference.  if you are familiar with using Hardware Map files and want to convert them to Data Readout Map files, you can do that using the following steps:
+&#x1F53A;Please Note&#x1F53A; that these instructions have been updated to use Data Readout Map files instead of Hardware Map files, as of 24-May-2023.  If you are starting fresh, then you won't need to worry about the difference.  if you are familiar with using Hardware Map files and want to convert existing ones to Data Readout Map files, you can do that using the following steps:
 ```
 dromap_editor
 load-hw-map <HardwareMap filename>
