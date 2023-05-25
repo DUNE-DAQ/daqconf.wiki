@@ -1,7 +1,8 @@
 ## Instructions for setting up a v4.0.0 software area
-04-May-2023 - Work in progress (the following steps have been verified to work)
+24-May-2023 - Work in progress (the following steps have been verified to work)
 
 Reference links:
+* official documentation for the v4.0.0 release: [readthedocs](https://dune-daq-sw.readthedocs.io/en/v4.0.0/)
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
 * testing: [EHN1 Grafana dashboard](http://np04-srv-009:3000/d/ZQf3HyLnz3/daq-overview?orgId=1&refresh=5s), [NP04 computer inventory](https://twiki.cern.ch/twiki/bin/view/CENF/ComputerAssignments)
 * other: [Latest test-tracking spreadsheet](https://docs.google.com/spreadsheets/d/1qjafe7H4rw_4vAV7QYtglDMO7lY6rQUV8H7tzlxsbxk/edit?usp=sharing), [Tag Collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk), [List of DUNE-DAQ GitHub teams and repos](https://github.com/DUNE-DAQ/daq-release/blob/develop/docs/team_repos.md)
