@@ -155,7 +155,7 @@ Reference links:
    </details>
 
    <details>
-     <summary>A fourth option, with DuneWIB and Trigger Primitive generation enabled</summary>
+     <summary>A fourth option, with DuneWIB, Trigger Primitive generation enabled, and multiple Dataflow apps</summary>
 
       ```JSON
       {
