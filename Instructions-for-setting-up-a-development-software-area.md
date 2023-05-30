@@ -81,7 +81,6 @@ Reference links:
      "readout": {
        "clock_speed_hz": 62500000,
        "data_rate_slowdown_factor": 1,
-       "eth_mode": true,
        "use_fake_cards": true,
        "default_data_file": "asset://?label=WIBEth&subsystem=readout"
      },
@@ -111,7 +110,6 @@ Reference links:
         "readout": {
           "clock_speed_hz": 62500000,
           "data_rate_slowdown_factor": 1,
-          "eth_mode": true,
           "use_fake_cards": true,
           "default_data_file": "asset://?label=WIBEth&subsystem=readout"
         },
@@ -125,8 +123,71 @@ Reference links:
 
    </details>
 
+1. prepare a data-readout map file (e.g. my_dro_map.json), listing the detector streams (true or fake) that you want to run with, e.g.:
+   ```
+   [
+       {
+           "src_id": 100,
+           "geo_id": {
+               "det_id": 3,
+               "crate_id": 1,
+               "slot_id": 0,
+               "stream_id": 0
+           },
+           "kind": "eth",
+           "parameters": {
+               "protocol": "udp",
+               "mode": "fix_rate",
+               "rx_iface": 0,
+               "rx_host": "localhost",
+               "rx_mac": "00:00:00:00:00:00",
+               "rx_ip": "0.0.0.0",
+               "tx_host": "localhost",
+               "tx_mac": "00:00:00:00:00:00",
+               "tx_ip": "0.0.0.0"
+           }
+       },
+       {
+           "src_id": 101,
+           "geo_id": {
+               "det_id": 3,
+               "crate_id": 1,
+               "slot_id": 0,
+               "stream_id": 1
+           },
+           "kind": "eth",
+           "parameters": {
+               "protocol": "udp",
+               "mode": "fix_rate",
+               "rx_iface": 0,
+               "rx_host": "localhost",
+               "rx_mac": "00:00:00:00:00:00",
+               "rx_ip": "0.0.0.0",
+               "tx_host": "localhost",
+               "tx_mac": "00:00:00:00:00:00",
+               "tx_ip": "0.0.0.0"
+           }
+       }
+   ]
+   ```
+1. Generate a configuration, e.g.:
+   ```
+   daqconf_multiru_gen -c ./daqconf.json --detector-readout-map-file ./my_dro_map.json my_test_config
+   ```
+1. `nanorc <config name> <partition name> boot conf start_run <run number> wait 60 stop_run scrap terminate`
+   * e.g. `nanorc my_test_config ${USER}-test boot conf start_run 111 wait 60 stop_run scrap terminate`
+   * or, you can simply invoke `nanorc my_test_config ${USER}-test` by itself and input the commands individually
+
+1. When you return to working with the software area after logging out, the steps that you'll need to redo are the following:
+   * `cd <work_dir>`
+   * `source ./env.sh`
+   * `dbt-build`  # if needed
+   * `dbt-workarea-env`  # if needed
+
+1. For reference, here are `daqconf.json` and `dro_map.json` files for emulated DuneWIB electronics
+
    <details>
-     <summary>A third option (the initial config but with DuneWIB instead of WIBEth)</summary>
+     <summary>Sample daqconf.json for DuneWIB</summary>
 
       ```JSON
       {
@@ -155,7 +216,7 @@ Reference links:
    </details>
 
    <details>
-     <summary>A fourth option, with DuneWIB, Trigger Primitive generation enabled, and multiple Dataflow apps</summary>
+     <summary>Another option, with DuneWIB, Trigger Primitive generation enabled, and multiple Dataflow apps</summary>
 
       ```JSON
       {
@@ -193,61 +254,51 @@ Reference links:
 
    </details>
 
-1. prepare a data-readout map file (e.g. my_dro_map.json), listing the detector streams (true or fake) that you want to run with, e.g.:
-   ```
-   [
-       {
-           "src_id": 100,
-           "geo_id": {
-               "det_id": 3,
-               "crate_id": 1,
-               "slot_id": 0,
-               "stream_id": 0
-           },
-           "kind": "flx",
-           "parameters": {
-               "protocol": "full",
-               "mode": "fix_rate",
-               "host": "localhost",
-               "card": 0,
-               "slr": 0,
-               "link": 0
-           }
-       },
-       {
-           "src_id": 101,
-           "geo_id": {
-               "det_id": 3,
-               "crate_id": 1,
-               "slot_id": 0,
-               "stream_id": 1
-           },
-           "kind": "flx",
-           "parameters": {
-               "protocol": "full",
-               "mode": "fix_rate",
-               "host": "localhost",
-               "card": 0,
-               "slr": 0,
-               "link": 1
-           }
-       }
-   ]
-   ```
-   An example hardware map file from the Vertical Drift Coldbox can be found [here](https://github.com/DUNE-DAQ/detchannelmaps/tree/develop/config/vdcoldbox).
-1. Generate a configuration, e.g.:
-   ```
-   daqconf_multiru_gen -c ./daqconf.json --detector-readout-map-file ./my_dro_map.json my_test_config
-   ```
-1. `nanorc <config name> <partition name> boot conf start_run <run number> wait 60 stop_run scrap terminate`
-   * e.g. `nanorc my_test_config ${USER}-test boot conf start_run 111 wait 60 stop_run scrap terminate`
-   * or, you can simply invoke `nanorc my_test_config ${USER}-test` by itself and input the commands individually
+   <details>
+     <summary>Sample dro_map.json for DuneWIB</summary>
 
-1. When you return to working with the software area after logging out, the steps that you'll need to redo are the following:
-   * `cd <work_dir>`
-   * `source ./env.sh`
-   * `dbt-build`  # if needed
-   * `dbt-workarea-env`  # if needed
+     ```
+     [
+         {
+             "src_id": 100,
+             "geo_id": {
+                 "det_id": 3,
+                 "crate_id": 1,
+                 "slot_id": 0,
+                 "stream_id": 0
+             },
+             "kind": "flx",
+             "parameters": {
+                 "protocol": "full",
+                 "mode": "fix_rate",
+                 "host": "localhost",
+                 "card": 0,
+                 "slr": 0,
+                 "link": 0
+             }
+         },
+         {
+             "src_id": 101,
+             "geo_id": {
+                 "det_id": 3,
+                 "crate_id": 1,
+                 "slot_id": 0,
+                 "stream_id": 1
+             },
+             "kind": "flx",
+             "parameters": {
+                 "protocol": "full",
+                 "mode": "fix_rate",
+                 "host": "localhost",
+                 "card": 0,
+                 "slr": 0,
+                 "link": 1
+             }
+         }
+     ]
+     ```
+     An example hardware map file from the Vertical Drift Coldbox can be found [here](https://github.com/DUNE-DAQ/detchannelmaps/tree/develop/config/vdcoldbox).
+   </details>
 
 1. For reference, here are `daqconf.json` and `hw_map.txt` files for VD TDE (vertical drift, top detector electronics)
 
