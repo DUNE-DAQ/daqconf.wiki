@@ -300,7 +300,7 @@ Reference links:
      An example hardware map file from the Vertical Drift Coldbox can be found [here](https://github.com/DUNE-DAQ/detchannelmaps/tree/develop/config/vdcoldbox).
    </details>
 
-1. For reference, here are `daqconf.json` and `hw_map.txt` files for VD TDE (vertical drift, top detector electronics)
+1. For reference, here are `daqconf.json` and `dro_map.json` files for VD TDE (vertical drift, top detector electronics)
 
    <details>
      <summary>Sample daqconf.json for VD TDE</summary>
@@ -316,7 +316,6 @@ Reference links:
         "readout": {
           "clock_speed_hz": 62500000,
           "data_rate_slowdown_factor": 1,
-          "eth_mode": true,
           "use_fake_cards": true,
           "default_data_file": "asset://?label=TDE16&subsystem=readout"
         },
@@ -330,12 +329,47 @@ Reference links:
    </details>
 
    <details>
-     <summary>Sample hw_map.txt for VD TDE</summary>
+     <summary>Sample dro_map.json for VD TDE</summary>
 
      ```
-     # DRO_SourceID DetLink DetSlot DetCrate DetID DRO_Host DRO_Card DRO_SLR DRO_Link 
-     100 0 0 1 11 localhost 0 0 0
-     101 1 0 1 11 localhost 0 0 1
+     [
+         {
+             "src_id": 100,
+             "geo_id": {
+                 "det_id": 11,
+                 "crate_id": 1,
+                 "slot_id": 0,
+                 "stream_id": 0
+             },
+             "kind": "flx",
+             "parameters": {
+                 "protocol": "full",
+                 "mode": "fix_rate",
+                 "host": "localhost",
+                 "card": 0,
+                 "slr": 0,
+                 "link": 0
+             }
+         },
+         {
+             "src_id": 101,
+             "geo_id": {
+                 "det_id": 11,
+                 "crate_id": 1,
+                 "slot_id": 0,
+                 "stream_id": 1
+             },
+             "kind": "flx",
+             "parameters": {
+                 "protocol": "full",
+                 "mode": "fix_rate",
+                 "host": "localhost",
+                 "card": 0,
+                 "slr": 0,
+                 "link": 1
+             }
+         }
+     ]
      ```
   </details>
 
