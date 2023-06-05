@@ -19,9 +19,15 @@ dbt-workarea-env
 dbt-build
 
 ```
-In order to test eth data without real data, you need:
+In order to test eth readout without real data, you need:
    * a binary raw data file,
    * a readout map,
    * a daqconf file to generate your configuration.
 
-In 
+In order to test eth readout with real input form the WIBs you need:
+   * a readout map,
+   * a daqconf file to generate your configuration.
+   * a configuration for controlling the WIBs data transmission.
+   * a top configuration json file combining the DAQ and WIBs configuration.
+
+These ingredients can be found in the np04 cluster at /nfs/home/glehmann/eth_configurations . 
