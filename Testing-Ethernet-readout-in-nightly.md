@@ -1,5 +1,5 @@
 
-These instructions have been tested on the NP04 cluster at CERN. They are provisory, but should allow a user to reproduce the tests carried out so far.
+These instructions have been tested on the NP04 cluster at CERN. They are provisory, but should allow a user to reproduce the tests carried out so far. The configuration with fake data uses TP generation, while the one with real ethernet readout has TPG disabled, for now.
 
 # Setup development environment
 
