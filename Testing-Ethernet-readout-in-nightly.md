@@ -1,5 +1,5 @@
 
-These instructions have been tested on the NP04 cluster at CERN. While the emulation mode should work anywhere, testing real ethernet reception needs information about the receiving node that are not generally valid.
+These instructions have been tested on the NP04 cluster at CERN. They are provisory, but should allow a user to reproduce the tests carried out so far.
 
 # Setup development environment
 
@@ -20,14 +20,15 @@ dbt-build
 
 ```
 In order to test eth readout without real data, you need:
-   * a binary raw data file,
-   * a readout map,
-   * a daqconf file to generate your configuration.
+   * a binary raw data file (wibeth_output_ALL_ZEROS.bin),
+   * a readout map (np04_APA4_DetReadoutMap.json),
+   * a daqconf file to generate your configuration (np04_daq_fake.json),
+   * a top configuration json file (top_eth_APA4_fake.json)
 
 In order to test eth readout with real input form the WIBs you need:
-   * a readout map,
-   * a daqconf file to generate your configuration.
-   * a configuration for controlling the WIBs data transmission.
-   * a top configuration json file combining the DAQ and WIBs configuration.
+   * a readout map (np04_APA4_DetReadoutMap.json),
+   * a daqconf file to generate your configuration (np04_daq.json),
+   * a configuration for controlling the WIBs data transmission (hermes_APA4).
+   * a top configuration json file combining the DAQ and WIBs configuration (top_eth_APA4.json).
 
-These ingredients can be found in the np04 cluster at /nfs/home/glehmann/eth_configurations . 
+These ingredients can be found in the np04 cluster at /nfs/home/glehmann/eth_configurations.  
