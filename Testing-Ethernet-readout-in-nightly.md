@@ -1,5 +1,5 @@
 
-These instructions have been tested on the NP04 cluster at CERN. They are provisory, but should allow a user to reproduce the tests carried out so far. The configuration with fake data uses TP generation, while the one with real ethernet readout has TPG disabled, for now.
+These instructions have been tested (6 Jun 2023) on the NP04 cluster at CERN. They are provisory, but should allow a user to reproduce the tests carried out so far. The configuration with fake data uses TP generation, while the one with real ethernet readout has TPG disabled, for now.
 
 # Setup development environment
 
@@ -14,6 +14,7 @@ git clone https://github.com/DUNE-DAQ/fdreadoutlibs -b aabedabu/wibeth_tpg_integ
 git clone https://github.com/DUNE-DAQ/readoutmodules -b develop
 git clone https://github.com/DUNE-DAQ/readoutlibs -b develop
 git clone https://github.com/DUNE-DAQ/dpdklibs -b develop
+git clone https://github.com/DUNE-DAQ/hermermodules -b develop
 cd ..
 dbt-workarea-env
 dbt-build
