@@ -53,6 +53,7 @@ Reference links:
             git clone https://github.com/DUNE-DAQ/daqconf.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b develop
+            git clone https://github.com/DUNE-DAQ/hsilibs.git -b develop
             cd ..
         fi
 
