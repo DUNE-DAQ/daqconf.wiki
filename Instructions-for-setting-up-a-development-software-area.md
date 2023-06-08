@@ -1,5 +1,5 @@
 ## Instructions for setting up a development software area
-06-Jun-2023 - Work in progress (the following steps have been verified to work)
+08-Jun-2023 - Work in progress (the following steps have been verified to work)
 
 &#x1F53A;Please Note&#x1F53A; that these instructions have been updated to use Data Readout Map files instead of Hardware Map files, as of 24-May-2023.  If you are starting fresh, then you won't need to worry about the difference.  if you are familiar with using Hardware Map files and want to convert existing ones to Data Readout Map files, you can do that using the following steps:
 ```
@@ -32,7 +32,7 @@ Reference links:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest
-      dbt-create -n N23-06-06 <work_dir>
+      dbt-create -n N23-06-08 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -53,7 +53,12 @@ Reference links:
             git clone https://github.com/DUNE-DAQ/daqconf.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b develop
-            git clone https://github.com/DUNE-DAQ/hsilibs.git -b develop
+            git clone https://github.com/DUNE-DAQ/iomanager.git -b develop
+            git clone https://github.com/DUNE-DAQ/ipm.git -b develop
+            git clone https://github.com/DUNE-DAQ/utilities.git -b develop
+            git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b develop
+            git clone https://github.com/DUNE-DAQ/readoutlibs.git -b develop
+            git clone https://github.com/DUNE-DAQ/readoutmodules.git -b develop
             cd ..
         fi
 
