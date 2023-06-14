@@ -6,8 +6,8 @@ These instructions have been tested (**8 Jun 2023**) on the NP04 cluster at CERN
 ```
 source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
 setup_dbt latest
-dat-create -n N23-06-04 N23-06-04
-cd N23-06-04
+dbt-create -n N23-06-08 N23-06-08
+cd N23-06-08
 cd sourcecode
 git clone https://github.com/DUNE-DAQ/detchannelmaps -b develop
 git clone https://github.com/DUNE-DAQ/fdreadoutlibs -b develop
