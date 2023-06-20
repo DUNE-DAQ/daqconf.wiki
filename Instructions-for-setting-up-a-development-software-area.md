@@ -320,7 +320,7 @@ Reference links:
           "clock_speed_hz": 62500000,
           "data_rate_slowdown_factor": 1,
           "use_fake_cards": true,
-          "default_data_file": "asset://?label=TDE16&subsystem=readout"
+          "default_data_file": "asset://?checksum=759e5351436bead208cf4963932d6327"
         },
         "trigger": {
           "trigger_window_before_ticks": 1000,
