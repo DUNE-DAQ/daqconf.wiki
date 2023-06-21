@@ -334,7 +334,7 @@ Reference links:
    <details>
      <summary>Sample dro_map.json for VD TDE</summary>
 
-     ```
+     ```JSON
      [
          {
              "src_id": 100,
@@ -344,14 +344,17 @@ Reference links:
                  "slot_id": 0,
                  "stream_id": 0
              },
-             "kind": "flx",
+             "kind": "eth",
              "parameters": {
-                 "protocol": "full",
+                 "protocol": "udp",
                  "mode": "fix_rate",
-                 "host": "localhost",
-                 "card": 0,
-                 "slr": 0,
-                 "link": 0
+                 "rx_iface": 0,
+                 "rx_host": "localhost",
+                 "rx_mac": "00:00:00:00:00:00",
+                 "rx_ip": "0.0.0.0",
+                 "tx_host": "localhost",
+                 "tx_mac": "00:00:00:00:00:00",
+                 "tx_ip": "0.0.0.0"
              }
          },
          {
@@ -362,14 +365,17 @@ Reference links:
                  "slot_id": 1,
                  "stream_id": 1
              },
-             "kind": "flx",
+             "kind": "eth",
              "parameters": {
-                 "protocol": "full",
+                 "protocol": "udp",
                  "mode": "fix_rate",
-                 "host": "localhost",
-                 "card": 0,
-                 "slr": 0,
-                 "link": 1
+                 "rx_iface": 0,
+                 "rx_host": "localhost",
+                 "rx_mac": "00:00:00:00:00:00",
+                 "rx_ip": "0.0.0.0",
+                 "tx_host": "localhost",
+                 "tx_mac": "00:00:00:00:00:00",
+                 "tx_ip": "0.0.0.0"
              }
          }
      ]
