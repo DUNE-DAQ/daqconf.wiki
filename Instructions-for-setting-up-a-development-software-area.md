@@ -1,5 +1,5 @@
 ## Instructions for setting up a development software area
-20-Jun-2023 - Work in progress (the following steps have been verified to work)
+21-Jun-2023 - Work in progress (the following steps have been verified to work)
 
 &#x1F53A;Please Note&#x1F53A; that these instructions have been updated to use the FarDetector-specific nightly build as of 20-Jun-2023. Over time, we will create separate instructions for FD and ND software areas, but for now, we are focusing on FD for expediency.
 
@@ -52,7 +52,7 @@ Reference links:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/daqconf.git -b kbiery/preliminary_fdbuild_fixes_for_running
+            git clone https://github.com/DUNE-DAQ/daqconf.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b develop
             git clone https://github.com/DUNE-DAQ/fdreadoutmodules.git -b develop
