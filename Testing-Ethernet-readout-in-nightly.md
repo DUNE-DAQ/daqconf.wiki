@@ -1,5 +1,5 @@
 
-These instructions have been tested (**8 Jun 2023**) on the NP04 cluster at CERN. They are provisory, but should allow a user to reproduce the tests carried out so far. The configuration with fake data and the one with real ethernet readout have TP generation enabled.
+These instructions have been tested (**28 Jun 2023**) on the NP04 cluster at CERN. They are provisory, but should allow a user to reproduce the tests carried out so far. The configuration with fake data and the one with real ethernet readout have TP generation enabled.
 
 # Setup development environment
 
@@ -13,7 +13,7 @@ git clone https://github.com/DUNE-DAQ/detchannelmaps -b develop
 git clone https://github.com/DUNE-DAQ/fdreadoutlibs -b develop
 git clone https://github.com/DUNE-DAQ/readoutmodules -b develop
 git clone https://github.com/DUNE-DAQ/readoutlibs -b develop
-git clone https://github.com/DUNE-DAQ/dpdklibs -b roland-sipos/garp-patch
+git clone https://github.com/DUNE-DAQ/dpdklibs -b develop
 git clone https://github.com/DUNE-DAQ/hermesmodules -b develop
 cd ..
 dbt-workarea-env
