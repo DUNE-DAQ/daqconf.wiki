@@ -6,15 +6,10 @@ These instructions have been tested (**28 Jun 2023**) on the NP04 cluster at CER
 ```
 source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
 setup_dbt latest
-dbt-create -n N23-06-08 N23-06-08
-cd N23-06-08
+dbt-create -c -n NFD23-06-25
+cd N23-06-25
 cd sourcecode
-git clone https://github.com/DUNE-DAQ/detchannelmaps -b develop
-git clone https://github.com/DUNE-DAQ/fdreadoutlibs -b develop
-git clone https://github.com/DUNE-DAQ/readoutmodules -b develop
-git clone https://github.com/DUNE-DAQ/readoutlibs -b develop
 git clone https://github.com/DUNE-DAQ/dpdklibs -b develop
-git clone https://github.com/DUNE-DAQ/hermesmodules -b develop
 cd ..
 dbt-workarea-env
 dbt-build
