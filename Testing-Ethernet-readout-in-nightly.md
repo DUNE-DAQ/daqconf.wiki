@@ -24,6 +24,7 @@ cd np04_APA4_Intel
 nanorc top_eth_APA4.json apa4-eth-nightly
 ```
 Then for starting the run, issue commands: `boot`, `conf`, `start_run 1`
+Monitor your run on the [OpMon Dashboard](http://np04-srv-009.cern.ch:3000/d/46s_xKL4/daq-overview?orgId=1&refresh=5s) selecting your partition name.
 
 ### Testing APA3 on the AMD (np02-srv-002) server:
 ```
