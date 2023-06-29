@@ -23,6 +23,7 @@ cd np04_APA4_Intel
 ./generate.sh
 nanorc top_eth_APA4.json apa4-eth-nightly
 ```
+Then for starting the run, issue commands: `boot`, `conf`, `start_run 1`
 
 ### Testing APA3 on the AMD (np02-srv-002) server:
 ```
