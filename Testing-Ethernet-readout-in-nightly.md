@@ -1,13 +1,13 @@
 
-These instructions have been tested (**28 Jun 2023**) on the NP04 cluster at CERN. They are provisory, but should allow a user to reproduce the tests carried out so far. The configuration with fake data and the one with real ethernet readout have TP generation enabled.
+These instructions have been tested (**29 Jun 2023**) on the NP04 cluster at CERN. They are provisory, but should allow a user to reproduce the tests carried out so far. The configuration with fake data and the one with real ethernet readout have TP generation enabled.
 
 # Setup development environment
 
 ```
 source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
 setup_dbt latest
-dbt-create -c -n NFD23-06-25
-cd N23-06-25
+dbt-create -c -n NFD23-06-29 ethro-NFD23-06-29
+cd NFD23-06-29
 cd sourcecode
 git clone https://github.com/DUNE-DAQ/dpdklibs -b develop
 cd ..
