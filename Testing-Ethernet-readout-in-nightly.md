@@ -13,8 +13,18 @@ git clone https://github.com/DUNE-DAQ/dpdklibs -b develop
 cd ..
 dbt-workarea-env
 dbt-build
-
+mkdir runarea; cd runarea
 ```
+
+Testing APA4 on the Intel (np02-srv-002) server:
+```
+cp -r /nfs/sw/eth_configurations/np04_APA4_Intel/ .
+cd np04_APA4_Intel
+./generate.sh
+nanorc top_eth_APA4.json apa4-eth-nightly
+```
+
+From Giovanna, previously configs were here:
 In order to test eth readout without real data, you need:
    * a binary raw data file (wibeth_output_ALL_ZEROS.bin),
    * a readout map (np04_APA4_DetReadoutMap.json),
