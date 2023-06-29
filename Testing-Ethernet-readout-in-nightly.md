@@ -24,6 +24,11 @@ cd np04_APA4_Intel
 nanorc top_eth_APA4.json apa4-eth-nightly
 ```
 
+### Testing APA3 on the AMD (np02-srv-002) server:
+```
+mkdir runarea-apa3; cd runarea-apa3
+```
+
 From Giovanna, previously configs were here:
 In order to test eth readout without real data, you need:
    * a binary raw data file (wibeth_output_ALL_ZEROS.bin),
