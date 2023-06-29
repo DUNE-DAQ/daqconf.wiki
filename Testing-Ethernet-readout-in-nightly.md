@@ -13,7 +13,6 @@ git clone https://github.com/DUNE-DAQ/dpdklibs -b develop
 cd ..
 dbt-workarea-env
 dbt-build
-mkdir runarea; cd runarea
 ```
 
 ### Testing APA4 on the Intel (np02-srv-002) server:
