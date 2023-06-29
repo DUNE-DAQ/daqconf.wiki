@@ -6,7 +6,7 @@ These instructions have been tested (**29 Jun 2023**) on the NP04 cluster at CER
 ```
 source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
 setup_dbt latest
-dbt-create -c -n NFD23-06-29 ethro-NFD23-06-29
+dbt-create -c -n NFD23-06-29 NFD23-06-29
 cd NFD23-06-29
 cd sourcecode
 git clone https://github.com/DUNE-DAQ/dpdklibs -b develop
