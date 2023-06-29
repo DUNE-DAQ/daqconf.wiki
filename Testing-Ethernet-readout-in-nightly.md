@@ -16,8 +16,9 @@ dbt-build
 mkdir runarea; cd runarea
 ```
 
-Testing APA4 on the Intel (np02-srv-002) server:
+### Testing APA4 on the Intel (np02-srv-002) server:
 ```
+mkdir runarea-apa4; cd runarea-apa4
 cp -r /nfs/sw/eth_configurations/np04_APA4_Intel/ .
 cd np04_APA4_Intel
 ./generate.sh
