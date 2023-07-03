@@ -102,8 +102,7 @@ Reference links:
    * The "use/start_connectivity_service" parameters aren't strictly needed, since their default value is "true".  Ditto, the "connectivity_service_host/port".  However, all of these are included so that people can use them for reference.  
    * A port offset is applied to the "connectivity_service_port" by _nanorc_, so we don't all need to use different numbers, as long as we use different partition numbers when running _nanorc_, e.g. `'nanorc --partition-number 2 ...'`)
    * If you want to use an existing, externally-started Connectivity Service instance, such as the one on the np04 cluster, you would set "use_connectivity_service" to true, and "start_connectivity_service" to false.
-   ```
-   ```
+
    <details>
      <summary>Another option (the initial config, but with the ConnSvc disabled)</summary>
 
@@ -113,16 +112,22 @@ Reference links:
           "use_connectivity_service": false,
           "start_connectivity_service": false
         }, 
+        "daq_common": {
+          "data_rate_slowdown_factor": 1
+        },
+        "detector": {
+          "clock_speed_hz": 62500000
+        },
         "readout": {
-          "clock_speed_hz": 62500000,
-          "data_rate_slowdown_factor": 1,
           "use_fake_cards": true,
           "default_data_file": "asset://?label=WIBEth&subsystem=readout"
         },
         "trigger": {
           "trigger_window_before_ticks": 1000,
-          "trigger_window_after_ticks": 1000,
-          "trigger_rate_hz": 1.0
+          "trigger_window_after_ticks": 1000
+        },
+        "hsi": {
+          "random_trigger_rate_hz": 1.0
         }
       }
       ```
@@ -203,9 +208,13 @@ Reference links:
           "connectivity_service_host": "localhost",
           "connectivity_service_port": 15432
         }, 
+        "daq_common": {
+          "data_rate_slowdown_factor": 10
+        },
+        "detector": {
+          "clock_speed_hz": 62500000
+        },
         "readout": {
-          "clock_speed_hz": 62500000,
-          "data_rate_slowdown_factor": 10,
           "use_fake_cards": true,
           "data_files": [
             {"detector_id": 3, "data_file": "asset://?label=DuneWIB&subsystem=readout"}
@@ -213,8 +222,10 @@ Reference links:
         },
         "trigger": {
           "trigger_window_before_ticks": 1000,
-          "trigger_window_after_ticks": 1000,
-          "trigger_rate_hz": 1.0
+          "trigger_window_after_ticks": 1000
+        },
+        "hsi": {
+          "random_trigger_rate_hz": 1.0
         }
       }
       ```
@@ -238,10 +249,14 @@ Reference links:
              { "app_name": "dataflow1" }
           ]
         },
+        "daq_common": {
+          "data_rate_slowdown_factor": 10
+        },
+        "detector": {
+          "clock_speed_hz": 62500000
+        },
         "readout": {
           "enable_tpg": true,
-          "clock_speed_hz": 62500000,
-          "data_rate_slowdown_factor": 10,
           "tpg_threshold": 500,
           "use_fake_cards": true,
           "data_files": [
@@ -252,8 +267,10 @@ Reference links:
           "enable_tpset_writing": true,
           "trigger_activity_config": {"prescale":1000},
           "trigger_window_before_ticks": 1000,
-          "trigger_window_after_ticks": 1000,
-          "trigger_rate_hz": 1.0
+          "trigger_window_after_ticks": 1000
+        },
+        "hsi": {
+          "random_trigger_rate_hz": 1.0
         }
       }
       ```
@@ -319,16 +336,22 @@ Reference links:
           "connectivity_service_host": "localhost",
           "connectivity_service_port": 15432
         },
+        "daq_common": {
+          "data_rate_slowdown_factor": 1
+        },
+        "detector": {
+          "clock_speed_hz": 62500000
+        },
         "readout": {
-          "clock_speed_hz": 62500000,
-          "data_rate_slowdown_factor": 1,
           "use_fake_cards": true,
           "default_data_file": "asset://?checksum=759e5351436bead208cf4963932d6327"
         },
         "trigger": {
           "trigger_window_before_ticks": 1000,
-          "trigger_window_after_ticks": 1000,
-          "trigger_rate_hz": 1.0
+          "trigger_window_after_ticks": 1000
+        },
+        "hsi": {
+          "random_trigger_rate_hz": 1.0
         }
       }
       ```
