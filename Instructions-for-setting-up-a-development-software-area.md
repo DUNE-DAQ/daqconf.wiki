@@ -78,16 +78,22 @@ Reference links:
        "connectivity_service_host": "localhost",
        "connectivity_service_port": 15432
      }, 
+     "daq_common": {
+       "data_Rate_slowdown_factor": 1
+     },
+     "detector": {
+       "clock_speed_hz": 62500000
+     },
      "readout": {
-       "clock_speed_hz": 62500000,
-       "data_rate_slowdown_factor": 1,
        "use_fake_cards": true,
        "default_data_file": "asset://?label=WIBEth&subsystem=readout"
      },
      "trigger": {
        "trigger_window_before_ticks": 1000,
-       "trigger_window_after_ticks": 1000,
-       "trigger_rate_hz": 1.0
+       "trigger_window_after_ticks": 1000
+     },
+     "hsi": {
+       "random_trigger_rate_hz": 1.0
      }
    }
    ```
