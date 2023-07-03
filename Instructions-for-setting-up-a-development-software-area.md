@@ -79,7 +79,7 @@ Reference links:
        "connectivity_service_port": 15432
      }, 
      "daq_common": {
-       "data_Rate_slowdown_factor": 1
+       "data_rate_slowdown_factor": 1
      },
      "detector": {
        "clock_speed_hz": 62500000
