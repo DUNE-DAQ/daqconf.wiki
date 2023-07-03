@@ -244,6 +244,7 @@ Reference links:
           "connectivity_service_port": 15432
         }, 
         "dataflow": {
+          "enable_tpset_writing": true,
           "apps": [
              { "app_name": "dataflow0" },
              { "app_name": "dataflow1" }
@@ -264,7 +265,6 @@ Reference links:
           ]
         },
         "trigger": {
-          "enable_tpset_writing": true,
           "trigger_activity_config": {"prescale":1000},
           "trigger_window_before_ticks": 1000,
           "trigger_window_after_ticks": 1000
