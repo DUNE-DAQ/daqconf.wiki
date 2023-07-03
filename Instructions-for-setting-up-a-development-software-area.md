@@ -135,7 +135,7 @@ Reference links:
    </details>
 
 1. prepare a data-readout map file (e.g. my_dro_map.json), listing the detector streams (true or fake) that you want to run with, e.g.:
-   ```
+   ```JSON
    [
        {
            "src_id": 100,
@@ -280,7 +280,7 @@ Reference links:
    <details>
      <summary>Sample dro_map.json for DuneWIB</summary>
 
-     ```
+     ```JSON
      [
          {
              "src_id": 100,
