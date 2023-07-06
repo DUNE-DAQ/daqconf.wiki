@@ -1,4 +1,5 @@
 Developer Notes:
 * [[Instructions for setting up a development software area]]
+* [[Instructions for setting up a v4.1.0 software area]]
 * [[Instructions for setting up a v4.0.0 software area]]
 * [[Instructions for setting up a v3.2.2 software area]]
