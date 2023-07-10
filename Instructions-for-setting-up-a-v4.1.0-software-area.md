@@ -44,7 +44,7 @@ Reference links:
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/daqconf.git -b v6.0.1
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b v2.11.0
-            git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b prep-release/dunedaq-v4.1.0
+            git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b v2.0.1
             cd ..
         fi
 
