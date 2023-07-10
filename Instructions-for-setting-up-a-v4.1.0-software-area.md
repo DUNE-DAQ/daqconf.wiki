@@ -1,5 +1,5 @@
 ## Instructions for setting up a v4.1.0 software area
-09-Jul-2023 - Work in progress (the following steps have been verified to work)
+10-Jul-2023 - Work in progress (the following steps have been verified to work)
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -42,7 +42,7 @@ Reference links:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/daqconf.git -b prep-release/dunedaq-v4.1.0
+            git clone https://github.com/DUNE-DAQ/daqconf.git -b v6.0.1
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b v2.11.0
             git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b prep-release/dunedaq-v4.1.0
             cd ..
