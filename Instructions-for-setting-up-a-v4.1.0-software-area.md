@@ -45,6 +45,7 @@ Reference links:
             git clone https://github.com/DUNE-DAQ/daqconf.git -b v6.0.2
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b v2.11.0
             git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b v2.0.3
+            git clone https://github.com/DUNE-DAQ/timing.git -b v7.3.2
             cd ..
         fi
 
