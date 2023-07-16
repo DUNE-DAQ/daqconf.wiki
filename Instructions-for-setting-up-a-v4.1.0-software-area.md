@@ -23,7 +23,7 @@ Reference links:
       ```
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-      setup_dbt fdadaq-v4.1.0
+      setup_dbt fddaq-v4.1.0
       dbt-create fddaq-v4.1.0 <work_dir>  # use optional "-c" argument to clone pyvenv in work area
       cd <work_dir>
       ```
