@@ -1,5 +1,5 @@
 ## Instructions for setting up an fd-v4.1.0 software area
-15-Jul-2023 - Work in progress (the following steps have been verified to work)
+17-Jul-2023
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
