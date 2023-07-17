@@ -1,4 +1,4 @@
-## Instructions for setting up an fd-v4.1.0 software area
+## Instructions for setting up an fddaq-v4.1.0 software area
 17-Jul-2023
 
 Reference links:
