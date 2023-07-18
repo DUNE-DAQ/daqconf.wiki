@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area based on a recent nightly build
-17-Jul-2023 - Work in progress (the following steps have been verified to work)
+18-Jul-2023 - Work in progress (the following steps have been verified to work)
 
 <!--
 &#x1F53A;Please Note&#x1F53A; that these instructions have been updated to use Data Readout Map files instead of Hardware Map files, as of 24-May-2023.  If you are starting fresh, then you won't need to worry about the difference.  if you are familiar with using Hardware Map files and want to convert existing ones to Data Readout Map files, you can do that using the following steps:
@@ -34,11 +34,21 @@ Reference links:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest
-      dbt-create -c -n NFD23-07-17 <work_dir>
+      dbt-create -c -n NFD23-07-18 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
 1. add any desired repositories to the /sourcecode area. An example is provided here.
+   1. decide if you want the very latest code, or a more stable set of packages that has been verified to work.
+
+        Run this command
+        ```
+        export very_latest_dunedaq_code=1
+        ```
+        or this one, depending on your choice.
+        ```
+        export recent_verified_dunedaq_code=1
+        ```
    1. clone the repositories (the following block has some extra directory checking; it can all be copy/pasted into your shell window)
         ```
         # change directory to the "sourcecode" subdir, if possible and needed
@@ -55,6 +65,11 @@ Reference links:
             git clone https://github.com/DUNE-DAQ/daqconf.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b develop
+            if [[ "$recent_verified_dunedaq_code" != "" ]]; then
+                cd daqconf ; git checkout 01be8aa0b3 ; cd ..
+                cd dfmodules ; git checkout ce0cf5a601 ; cd ..
+                cd daq-systemtest ; git checkout b338be2fbb ; cd ..
+            fi
             cd ..
         fi
 
@@ -62,6 +77,11 @@ Reference links:
 1. setup the work area, install the latest _nanorc_ version, and build the software
    ```
    dbt-workarea-env
+   git clone https://github.com/DUNE-DAQ/nanorc.git -b develop
+   if [[ "$recent_verified_dunedaq_code" != "" ]]; then
+       cd nanorc; git checkout 9247274a159; cd ..
+   fi
+   cd nanorc; pip install -U .; cd ..
    dbt-build -j 20
    dbt-workarea-env
 
