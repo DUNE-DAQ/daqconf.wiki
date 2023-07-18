@@ -43,11 +43,11 @@ Reference links:
 
         Run this command
         ```
-        export very_latest_dunedaq_code=1
+        export use_very_latest_dunedaq_code=1
         ```
         or this one, depending on your choice.
         ```
-        export recent_verified_dunedaq_code=1
+        export use_recent_verified_dunedaq_code=1
         ```
    1. clone the repositories (the following block has some extra directory checking; it can all be copy/pasted into your shell window)
         ```
@@ -65,7 +65,7 @@ Reference links:
             git clone https://github.com/DUNE-DAQ/daqconf.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b develop
-            if [[ "$recent_verified_dunedaq_code" != "" ]]; then
+            if [[ "$use_recent_verified_dunedaq_code" != "" ]]; then
                 cd daqconf ; git checkout 01be8aa0b3 ; cd ..
                 cd dfmodules ; git checkout ce0cf5a601 ; cd ..
                 cd daq-systemtest ; git checkout b338be2fbb ; cd ..
@@ -74,14 +74,13 @@ Reference links:
         fi
 
         ```
-1. setup the work area, install the latest _nanorc_ version, and build the software
+1. setup the work area, possibly install the latest _nanorc_ version, and build the software
    ```
    dbt-workarea-env
-   git clone https://github.com/DUNE-DAQ/nanorc.git -b develop
-   if [[ "$recent_verified_dunedaq_code" != "" ]]; then
-       cd nanorc; git checkout 9247274a159; cd ..
+   if [[ "$use_very_latest_dunedaq_code" != "" ]]; then
+       git clone https://github.com/DUNE-DAQ/nanorc.git -b develop
+       cd nanorc; pip install -U .; cd ..
    fi
-   cd nanorc; pip install -U .; cd ..
    dbt-build -j 20
    dbt-workarea-env
 
