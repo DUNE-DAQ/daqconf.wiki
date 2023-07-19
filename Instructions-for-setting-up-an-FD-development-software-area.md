@@ -66,9 +66,9 @@ Reference links:
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b develop
             if [[ "$use_recent_verified_dunedaq_code" != "" ]]; then
-                cd daqconf ; git checkout 01be8aa0b3 ; cd ..
+                cd daqconf ; git checkout 9d1682974; cd ..
                 cd dfmodules ; git checkout ce0cf5a601 ; cd ..
-                cd daq-systemtest ; git checkout b338be2fbb ; cd ..
+                cd daq-systemtest ; git checkout 36755deff; cd ..
             fi
             cd ..
         fi
