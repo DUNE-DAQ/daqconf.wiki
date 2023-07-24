@@ -107,7 +107,7 @@ Reference links:
 1. For reference, here are `daqconf.json` and `dro_map.json` files for MPD 
 
    <details>
-     <summary>Sample daqconf.json for DuneWIB</summary>
+     <summary>Sample daqconf.json for MPD </summary>
 
       ```JSON
       To Add
@@ -116,7 +116,7 @@ Reference links:
    </details>
 
    <details>
-     <summary>Another option, with DuneWIB, Trigger Primitive generation enabled, and multiple Dataflow apps</summary>
+     
 
       ```JSON
       To Add
