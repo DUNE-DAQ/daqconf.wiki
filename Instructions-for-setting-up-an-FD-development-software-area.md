@@ -462,7 +462,7 @@ od -x dataset1.bin
 
 ### Sample integration tests
 
-There are a few integration tests available in the _integtest_ directory of the _dfmodules_ package.  To run them, we suggest adding the _dfmodules_ package to your software area, rebuilding your area, `cd sourcecode/dfmodules/integtest`, and cat the README file to view the suggestions listed within it.  (Those suggestions are along the lines of downloading an appropriate input data file and running a test with a command like `pytest -s minimal_system_quick_test.py --nanorc-option partition-number <your_fav_num_1-9>`.)
+There are several integration tests available in the _integtest_ directory of the _daq-systemtest_ package.  To run them, we suggest adding the _daq-systemtest_ package to your software area (if not already done), `cd sourcecode/daq-systemtest/integtest`, and cat the README file to view the suggestions listed within it.  (Those suggestions are along the lines of running a test with a command like `pytest -s minimal_system_quick_test.py --nanorc-option partition-number <your_fav_num_1-9>`.)
 
 ### Monitoring the system
 
