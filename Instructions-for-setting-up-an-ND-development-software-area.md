@@ -260,3 +260,9 @@ There are a few integration tests available in the _integtest_ directory of the 
 * **PACMAN integration test**: `pytest -s test_pacman-raw.py --nanorc-option partition-number 2`
 * **MPD integration test**: `pytest -s test_mpd-raw.py `
 
+### Examples to run MPD debugging utilities
+
+The [mpd-hdf5decoder-RAW.py](https://github.com/DUNE-DAQ/lbrulibs/blob/develop/test/mpd-hdf5decoder-RAW.py) script can be used to spitout the content stored in the hdf5 file. 
+```
+python mpd-hdf5decoder-RAW.py <hdf5_mpd_file.hdf5>
+```
