@@ -161,7 +161,32 @@ Reference links:
      <summary>Sample daqconf.json for MPD </summary>
 
       ```JSON
-      To Add
+      {
+      "detector": {
+        "op_env": "integtest",
+        "clock_speed_hz": 62500000
+      },
+      "daq_common": {},
+      "boot": {
+          "connectivity_service_port": 15049
+      },
+      "hsi": {},
+      "timing": {},
+      "readout": {},
+      "trigger": {
+          "trigger_window_before_ticks": 30000,
+          "trigger_window_after_ticks": 30000,
+          "mlt_merge_overlapping_tcs": false
+      },
+      "dataflow": {
+          "apps": [
+              {
+                  "app_name": "dataflow0"
+              }
+          ]
+      },
+      "dqm": {}
+      }
       ```
 
    </details>
@@ -170,7 +195,29 @@ Reference links:
      
 
       ```JSON
-      To Add
+      [
+      {
+        "src_id": 0,
+        "geo_id": {
+            "det_id": 33,
+            "crate_id": 0,
+            "slot_id": 0,
+            "stream_id": 0
+        },
+        "kind": "eth",
+        "parameters": {
+            "protocol": "zmq",
+            "mode": "fix_rate",
+            "rx_iface": 0,
+            "rx_host": "localhost",
+            "rx_mac": "00:00:00:00:00:00",
+            "rx_ip": "0.0.0.0",
+            "tx_host": "localhost",
+            "tx_mac": "00:00:00:00:00:00",
+            "tx_ip": "0.0.0.0"
+        }
+      }
+      ]
       ```
 
    </details>
