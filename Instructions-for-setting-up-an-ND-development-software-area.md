@@ -36,7 +36,10 @@ Reference links:
       setup_dbt latest;
       dbt-create -c -n NND23-07-03 <work_dir>;
       cd <work_dir>;
-      cd sourcecode ; git clone https://github.com/DUNE-DAQ/daqconf.git -b kbiery/hacks_for_running_ND_build_take2; cd ..;
+      cd sourcecode ; 
+      git clone https://github.com/DUNE-DAQ/daqconf.git -b kbiery/hacks_for_running_ND_build_take2; 
+      git clone https://github.com/DUNE-DAQ/hsilibs.git -b develop
+      cd ..;
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
 1. add any desired repositories to the /sourcecode area. An example is provided here.
@@ -63,7 +66,6 @@ Reference links:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/hsilibs.git -b develop
             git clone https://github.com/DUNE-DAQ/lbrulibs.git -b kbiery/integtest_updates_for_latest_daqconf
             cd ..
         fi
