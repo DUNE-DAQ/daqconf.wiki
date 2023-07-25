@@ -34,7 +34,7 @@ Reference links:
       cd <directory_above_where_you_want_the_new_software_area>;
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh;
       setup_dbt latest;
-      dbt-create -c -n NND23-07-03 <work_dir>;
+      dbt-create -c -n NND23-07-25 <work_dir>;
       cd <work_dir>;
       cd sourcecode ; 
       git clone https://github.com/DUNE-DAQ/daqconf.git -b kbiery/hacks_for_running_ND_build_take2; 
