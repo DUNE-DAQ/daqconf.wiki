@@ -260,9 +260,15 @@ There are a few integration tests available in the _integtest_ directory of the 
 * **PACMAN integration test**: `pytest -s test_pacman-raw.py --nanorc-option partition-number 2`
 * **MPD integration test**: `pytest -s test_mpd-raw.py `
 
-### Examples to run MPD debugging utilities
+### Examples to use debugging utilities
 
 The [mpd-hdf5decoder-RAW.py](https://github.com/DUNE-DAQ/lbrulibs/blob/develop/test/mpd-hdf5decoder-RAW.py) script can be used to spitout the content stored in the hdf5 file. 
 ```
 python mpd-hdf5decoder-RAW.py <hdf5_mpd_file.hdf5>
 ```
+
+There are two scripts to send data via zmq link:
+* [pacman-generator-RAW.py](https://github.com/DUNE-DAQ/lbrulibs/blob/develop/test/pacman-generator-RAW.py)
+* [mpd-generator-RAW.py](https://github.com/DUNE-DAQ/lbrulibs/blob/develop/test/mpd-generator-RAW.py)
+Both come with a set of options. See the options with the `-h` option, i.e: `python mpd-generator-RAW.py -h`.
+For the MPD utility, use the `--random-size` option to send variable size packets.
