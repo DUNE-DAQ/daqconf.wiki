@@ -83,7 +83,33 @@ Reference links:
 1. prepare a `daqconf.json` file, such as the one shown here.  This sample includes parameter values that select the PACMAN data type.  (Please note the additional comments on this sample file that are included below!)
 
    ```JSON
-   To add
+   {
+    "detector": {
+        "op_env": "integtest"
+    },
+    "daq_common": {},
+    "boot": {
+        "connectivity_service_port": 15005
+    },
+    "hsi": {
+        "random_trigger_rate_hz": "1.0"
+    },
+    "timing": {},
+    "readout": {},
+    "trigger": {
+        "trigger_window_before_ticks": "2500000",
+        "trigger_window_after_ticks": "2500000",
+        "mlt_merge_overlapping_tcs": false
+    },
+    "dataflow": {
+        "apps": [
+            {
+                "app_name": "dataflow0"
+            }
+        ]
+    },
+    "dqm": {}
+   }
    ```
 
 1. prepare a data-readout map file (e.g. my_dro_map.json), listing the detector streams (true or fake) that you want to run with, e.g.:
