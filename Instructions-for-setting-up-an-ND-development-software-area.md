@@ -114,7 +114,29 @@ Reference links:
 
 1. prepare a data-readout map file (e.g. my_dro_map.json), listing the detector streams (true or fake) that you want to run with, e.g.:
    ```JSON
-   To add
+   [
+    {
+        "src_id": 0,
+        "geo_id": {
+            "det_id": 32,
+            "crate_id": 0,
+            "slot_id": 0,
+            "stream_id": 0
+        },
+        "kind": "eth",
+        "parameters": {
+            "protocol": "zmq",
+            "mode": "fix_rate",
+            "rx_iface": 0,
+            "rx_host": "localhost",
+            "rx_mac": "00:00:00:00:00:00",
+            "rx_ip": "0.0.0.0",
+            "tx_host": "localhost",
+            "tx_mac": "00:00:00:00:00:00",
+            "tx_ip": "0.0.0.0"
+        }
+    }
+   ]
    ```
 1. Generate a configuration, e.g.:
    ```
