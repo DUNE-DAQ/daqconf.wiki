@@ -39,7 +39,6 @@ Reference links:
       cd sourcecode ; 
       git clone https://github.com/DUNE-DAQ/daqconf.git -b kbiery/hacks_for_running_ND_build_take2; 
       git clone https://github.com/DUNE-DAQ/hsilibs.git -b develop
-      git clone https://github.com/DUNE-DAQ/trigger.git -b develop
       cd ..;
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
