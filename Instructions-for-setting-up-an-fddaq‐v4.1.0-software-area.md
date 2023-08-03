@@ -1,5 +1,5 @@
 ## Instructions for setting up an fddaq-v4.1.0 software area
-17-Jul-2023
+03-Aug-2023
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -42,9 +42,9 @@ Reference links:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/daqconf.git -b dunedaq-v4.1.0
-            git clone https://github.com/DUNE-DAQ/dfmodules.git -b dunedaq-v4.1.0
-            git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b dunedaq-v4.1.0
+            git clone https://github.com/DUNE-DAQ/daqconf.git -b fddaq-v4.1.0
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b fddaq-v4.1.0
+            git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b fddaq-v4.1.0
             cd ..
         fi
 
