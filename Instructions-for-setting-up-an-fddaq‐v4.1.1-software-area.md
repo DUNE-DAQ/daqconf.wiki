@@ -45,6 +45,8 @@ Reference links:
         else
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/daqconf.git -b fddaq-v4.1.0
+            git clone https://github.com/DUNE-DAQ/hdf5libs.git -b fddaq-v4.1.0
+            git clone https://github.com/DUNE-DAQ/readoutmodules.git -b fddaq-v4.1.0
             git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b v2.0.5
             git clone https://github.com/DUNE-DAQ/daqdataformats.git -b v3.5.2
             git clone https://github.com/DUNE-DAQ/readoutlibs.git -b v1.5.2
