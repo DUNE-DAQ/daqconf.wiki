@@ -1,7 +1,7 @@
 ## Instructions for setting up an fddaq-v4.1.1 software area
 04-Aug-2023
 
-&#x1F53A;Please note&#x1F53A; that these instructions will evolve over the next several days.  At the moment, they make use of various patch and feature branches, and at some point, they will instead make use of the official v4.1.1 release build.
+&#x1F53A;Please note&#x1F53A; that these instructions will evolve over the next several days.  At the moment, they make use of tags or branches in several repos, and at some point, they will instead make use of the official v4.1.1 release build.
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
