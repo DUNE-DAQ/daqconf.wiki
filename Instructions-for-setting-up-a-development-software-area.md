@@ -4,4 +4,4 @@ Now that we have FD-specific and ND-specific software builds, we are going to pr
 
 The FD-specific instructions are [here](https://github.com/DUNE-DAQ/daqconf/wiki/Instructions-for-setting-up-an-FD-development-software-area).
 
-The ND-specific instructions will be coming soon.
+The ND-specific instructions are [here](https://github.com/DUNE-DAQ/daqconf/wiki/Instructions-for-setting-up-an-ND-development-software-area).
