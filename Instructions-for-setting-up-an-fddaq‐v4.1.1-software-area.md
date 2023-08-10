@@ -1,5 +1,5 @@
 ## Instructions for setting up an fddaq-v4.1.1 software area
-04-Aug-2023
+10-Aug-2023
 
 &#x1F53A;Please note&#x1F53A; that these instructions will evolve over the next several days.  At the moment, they make use of tags or branches in several repos, and at some point, they will instead make use of the official v4.1.1 release build.
 
@@ -54,6 +54,8 @@ Reference links:
             git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b v1.7.3
             git clone https://github.com/DUNE-DAQ/fdreadoutmodules.git -b v1.0.1
             git clone https://github.com/DUNE-DAQ/hermesmodules.git -b v1.0.1
+            git clone https://github.com/DUNE-DAQ/detchannelmaps.git -b v1.5.1
+            git clone https://github.com/DUNE-DAQ/rawdatautils.git -b v1.4.2
             cd ..
         fi
 
