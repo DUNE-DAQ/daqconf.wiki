@@ -1,7 +1,5 @@
 ## Instructions for setting up an fddaq-v4.1.1 software area
-10-Aug-2023
-
-&#x1F53A;Please note&#x1F53A; that these instructions will evolve over the next several days.  At the moment, they make use of tags or branches in several repos, and at some point, they will instead make use of the official v4.1.1 release build.
+11-Aug-2023
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -11,7 +9,7 @@ Reference links:
 * [Tag Collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk)
 * [Latest test-tracking spreadsheet](https://docs.google.com/spreadsheets/d/1I-DKAgEsYF9AQ56rymz3Nulya0lRgWXYP3lBCA_z3SE)
 
-1. create a new software area based on the v4.1.0 release build (see step 1.iv for the exact `dbt-create` command to use)
+1. create a new software area based on the v4.1.1 release build (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
    1. If you are using one of the _np04daq_ computers, and need to clone packages, add the following lines to your .gitconfig file (no need to activate proxy globally, so you won't forget to disable it...):
@@ -25,8 +23,8 @@ Reference links:
       ```
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-      setup_dbt fddaq-v4.1.0
-      dbt-create fddaq-v4.1.0 <work_dir>  # use optional "-c" argument to clone pyvenv in work area
+      setup_dbt fddaq-v4.1.1
+      dbt-create fddaq-v4.1.1 <work_dir>  # use optional "-c" argument to clone pyvenv in work area
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -44,18 +42,9 @@ Reference links:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/daqconf.git -b fddaq-v4.1.0
-            git clone https://github.com/DUNE-DAQ/hdf5libs.git -b fddaq-v4.1.0
-            git clone https://github.com/DUNE-DAQ/readoutmodules.git -b fddaq-v4.1.0
-            git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b v2.0.5
-            git clone https://github.com/DUNE-DAQ/daqdataformats.git -b v3.5.2
-            git clone https://github.com/DUNE-DAQ/readoutlibs.git -b v1.5.2
-            git clone https://github.com/DUNE-DAQ/dpdklibs.git -b v1.1.3
-            git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b v1.7.3
-            git clone https://github.com/DUNE-DAQ/fdreadoutmodules.git -b v1.0.1
-            git clone https://github.com/DUNE-DAQ/hermesmodules.git -b v1.0.1
-            git clone https://github.com/DUNE-DAQ/detchannelmaps.git -b v1.5.1
-            git clone https://github.com/DUNE-DAQ/rawdatautils.git -b v1.4.2
+            git clone https://github.com/DUNE-DAQ/daqconf.git -b fddaq-v4.1.1
+            git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b fddaq-v4.1.1
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b fddaq-v4.1.1
             cd ..
         fi
 
