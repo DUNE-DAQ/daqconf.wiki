@@ -4,7 +4,7 @@
 Reference information:
 * the `fddaq-v4.1.1` Far Detector software release is based on the `dunedaq-v4.1.1` release of the common DAQ software packages.
 
-<details><summary>More information (click on the triangle to view the details)</summary>
+<details><summary>More reference information (click on the triangle to view the details)</summary>
 
 * the list of the FD software package versions that are included in the release is available [here](https://github.com/DUNE-DAQ/daq-release/blob/develop/configs/fddaq/fddaq-v4.1.1/release.yaml)
 * the list of the common software package versions that are included in the release is available [here](https://github.com/DUNE-DAQ/daq-release/blob/develop/configs/dunedaq/dunedaq-v4.1.1/release.yaml)
