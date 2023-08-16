@@ -3,11 +3,16 @@
 
 Reference information:
 * the `fddaq-v4.1.1` Far Detector software release is based on the `dunedaq-v4.1.1` release of the common DAQ software packages.
+
+<details><summary>More information (click on the triangle to view the details)</summary>
+
 * the list of the FD software package versions that are included in the release is available [here](https://github.com/DUNE-DAQ/daq-release/blob/develop/configs/fddaq/fddaq-v4.1.1/release.yaml)
 * the list of the common software package versions that are included in the release is available [here](https://github.com/DUNE-DAQ/daq-release/blob/develop/configs/dunedaq/dunedaq-v4.1.1/release.yaml)
 * suggested Spack commands to learn about the characteristics of an existing software area are available as part of the daq-buildtools documentation [here](https://dune-daq-sw.readthedocs.io/en/v4.1.1/packages/daq-buildtools/#finding-info-on-your-work-area)
 * the Tag Collector spreadsheet that was used for this release is [here](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk)
 * the test-tracking spreadsheet that was used for the fddaq-v4.1.0 release is [here](https://docs.google.com/spreadsheets/d/1I-DKAgEsYF9AQ56rymz3Nulya0lRgWXYP3lBCA_z3SE)
+
+</details>
 
 The steps for creating and using the software area:
 
