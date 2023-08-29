@@ -61,6 +61,13 @@ Reference links:
                 cd daq-systemtest ; git checkout f349069dd ; cd ..
                 cd dfmodules ; git checkout e4219219462; cd ..
             fi
+            if [[ "$use_very_latest_dunedaq_code" != "" ]]; then
+                git clone https://github.com/DUNE-DAQ/dqm.git -b develop
+                git clone https://github.com/DUNE-DAQ/hsilibs.git -b develop
+                git clone https://github.com/DUNE-DAQ/timinglibs.git -b develop
+                git clone https://github.com/DUNE-DAQ/trigger.git -b develop
+                git clone https://github.com/DUNE-DAQ/utilities.git -b develop
+            fi
             cd ..
         fi
 
