@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area based on a recent nightly build
-29-Aug-2023 - Work in progress (the following steps have been verified to work)
+30-Aug-2023 - Work in progress (the following steps have been verified to work)
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -25,7 +25,7 @@ Reference links:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest
-      dbt-create -c -n NFD23-08-29 <work_dir>
+      dbt-create -c -n NFD23-08-30 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -57,16 +57,9 @@ Reference links:
             git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             if [[ "$use_recent_verified_dunedaq_code" != "" ]]; then
-                cd daqconf ; git checkout 30fd67e4a; cd ..
+                cd daqconf ; git checkout 0f8524e3e9; cd ..
                 cd daq-systemtest ; git checkout f349069dd ; cd ..
-                cd dfmodules ; git checkout e4219219462; cd ..
-            fi
-            if [[ "$use_very_latest_dunedaq_code" != "" ]]; then
-                git clone https://github.com/DUNE-DAQ/dqm.git -b develop
-                git clone https://github.com/DUNE-DAQ/hsilibs.git -b develop
-                git clone https://github.com/DUNE-DAQ/timinglibs.git -b develop
-                git clone https://github.com/DUNE-DAQ/trigger.git -b develop
-                git clone https://github.com/DUNE-DAQ/utilities.git -b develop
+                cd dfmodules ; git checkout eff853702; cd ..
             fi
             cd ..
         fi
