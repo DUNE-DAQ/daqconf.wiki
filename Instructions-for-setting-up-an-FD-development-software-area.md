@@ -421,7 +421,7 @@ This has ramifications that should be noted, however.  Previously, when localhos
 ### Useful Spack commands
 
 * `spack find fddaq; spack find dunedaq`  # prints out the `fddaq` and `dunedaq` builds that are the basis for the current software area
-* `spack find <external_package_name>`, e.g. `spack find boost`  # prints out the version of the specified external package that is in use in the current software area
+* `spack find --loaded -N <external_package_name>`, e.g. `spack find --loaded -N boost`  # prints out the version of the specified external package that is in use in the current software area
 * `spack info fddaq`  # prints out the packages that are included in the `fddaq` bundle for the current software area
 * `spack info dunedaq`  # prints out the packages that are included in the `dunedaq` (common) bundle for the current software area
 
