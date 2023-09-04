@@ -80,7 +80,7 @@ Reference links:
    dbt-workarea-env
 
    ```
-1. prepare a `daqconf.json` file, such as the one shown here.  This sample includes parameter values that select the PACMAN data type.  (Please note the additional comments on this sample file that are included below!)
+1. prepare a `nddaqconf.json` file, such as the one shown here.  This sample includes parameter values that select the PACMAN data type.  (Please note the additional comments on this sample file that are included below!)
 
    ```JSON
    {
