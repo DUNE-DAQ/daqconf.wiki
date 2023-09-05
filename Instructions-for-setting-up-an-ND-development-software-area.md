@@ -37,6 +37,7 @@ Reference links:
       cd sourcecode ; 
       git clone https://github.com/DUNE-DAQ/nddaqconf.git -b idkakorin/change_nddaqconf ;
       git clone https://github.com/DUNE-DAQ/daqconf.git ;
+      cd ..
       cd <work_dir>;
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
