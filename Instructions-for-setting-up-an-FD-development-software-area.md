@@ -418,9 +418,11 @@ Starting with dunedaq-v4.0.0, when we specify a hostname of "localhost" in a daq
 
 This has ramifications that should be noted, however.  Previously, when localhost-only system configurations were run with `nanorc`, the DAQ processes would be started on the host on which `nanorc` was run.  With the new functionality, however, the DAQ processes that had a hostname of "localhost" will always be run on the computer on which the configruation was generated, independent of where `nanorc` is run.
 
-### Useful Spack commands
+### Useful DBT and Spack commands for software areas
 
-* `spack find fddaq; spack find dunedaq`  # prints out the `fddaq` and `dunedaq` builds that are the basis for the current software area
+* `dbt-release-info`  # prints out the release type and name, and the base release name (version)
+* `dbt-pkg-info <dunedaq_package_name>`  # prints out the package version and commit hash used by the release
+* `dbt-src-status`  # prints out the branch names of source repos under sourcecode, and marks those with local changes with "*"
 * `spack find --loaded -N <external_package_name>`, e.g. `spack find --loaded -N boost`  # prints out the version of the specified external package that is in use in the current software area
 * `spack info fddaq`  # prints out the packages that are included in the `fddaq` bundle for the current software area
 * `spack info dunedaq`  # prints out the packages that are included in the `dunedaq` (common) bundle for the current software area
