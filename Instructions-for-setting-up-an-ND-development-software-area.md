@@ -36,7 +36,7 @@ Reference links:
       dbt-create -c -n NND23-08-22 <work_dir>;
       cd sourcecode ; 
       git clone https://github.com/DUNE-DAQ/nddaqconf.git -b idkakorin/change_nddaqconf ;
-      git clone https://github.com/DUNE-DAQ/daqconf.git ;
+      git clone https://github.com/DUNE-DAQ/daqconf.git -b jtenavidal/daqconfsplit;
       cd ..
       cd <work_dir>;
       ```
