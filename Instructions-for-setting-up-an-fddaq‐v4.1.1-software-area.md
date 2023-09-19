@@ -1,5 +1,5 @@
 ## Instructions for setting up an fddaq-v4.1.1 software area
-16-Aug-2023
+19-Sep-2023
 
 Reference information:
 * the `fddaq-v4.1.1` Far Detector software release is based on the `dunedaq-v4.1.1` release of the common DAQ software packages.
@@ -49,9 +49,9 @@ The steps for creating and using the software area:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/daqconf.git -b fddaq-v4.1.1
-            git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b fddaq-v4.1.1
-            git clone https://github.com/DUNE-DAQ/dfmodules.git -b fddaq-v4.1.1
+            git clone https://github.com/DUNE-DAQ/daqconf.git -b dunedaq-v4.1.1
+            git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b dunedaq-v4.1.1
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b dunedaq-v4.1.1
             cd ..
         fi
 
