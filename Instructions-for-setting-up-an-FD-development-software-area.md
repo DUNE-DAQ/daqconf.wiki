@@ -1,6 +1,8 @@
 ## Instructions for setting up a Far Detector software area based on a recent nightly build
 21-Sep-2023 - Work in progress (the following steps have been verified to work)
 
+&#x1F53A;Please Note&#x1F53A; that as of 16:30 CDT on 21-Sep, these instructions have been updated to use the `fddaqconf_gen` script for generating configurations, replacing the `daqconf_multru_gen` script.
+
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
 * suggested Spack commands to learn about the characteristics of an existing software area are available [here](https://dune-daq-sw.readthedocs.io/en/v4.1.1/packages/daq-buildtools/#finding-info-on-your-work-area)
