@@ -59,6 +59,7 @@ Reference links:
             git clone https://github.com/DUNE-DAQ/fddaqconf.git -b develop
             git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
+            git clone https://github.com/DUNE-DAQ/hsilibs.git -b develop
             if [[ "$use_recent_verified_dunedaq_code" != "" ]]; then
                 cd daqconf ; git checkout 06ae40f84d; cd ..
                 cd daq-systemtest ; git checkout f83d3ff941d ; cd ..
