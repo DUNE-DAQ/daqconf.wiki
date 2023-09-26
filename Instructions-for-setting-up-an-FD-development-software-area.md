@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area based on a recent nightly build
-25-Sep-2023 - Work in progress (the following steps have been verified to work)
+26-Sep-2023 - Work in progress (the following steps have been verified to work)
 
 &#x1F53A;Please Note&#x1F53A; that as of 16:30 CDT on 21-Sep, these instructions have been updated to use the `fddaqconf_gen` script for generating configurations, replacing the `daqconf_multru_gen` script.
 
@@ -27,7 +27,7 @@ Reference links:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest
-      dbt-create -c -n NFD23-09-25 <work_dir>
+      dbt-create -c -n NFD23-09-26 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -55,17 +55,15 @@ Reference links:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/fddaqconf.git -b develop
+            git clone https://github.com/DUNE-DAQ/daqconf.git -b develop
             git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
+            git clone https://github.com/DUNE-DAQ/fddaqconf.git -b develop
             if [[ "$use_recent_verified_dunedaq_code" != "" ]]; then
-                cd fddaqconf ; git checkout cec530ebe; cd ..
+                cd daqconf ; git checkout 47a8ec2f0; cd ..
                 cd daq-systemtest ; git checkout 0791a055c7 ; cd ..
                 cd dfmodules ; git checkout cf588aa16; cd ..
-            fi
-            if [[ "$use_very_latest_dunedaq_code" != "" ]]; then
-                git clone https://github.com/DUNE-DAQ/daqconf.git -b develop
-                git clone https://github.com/DUNE-DAQ/trigger.git -b develop
+                cd fddaqconf ; git checkout cec530ebe; cd ..
             fi
             cd ..
         fi
