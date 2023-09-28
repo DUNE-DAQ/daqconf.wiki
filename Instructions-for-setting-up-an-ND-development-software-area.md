@@ -35,8 +35,8 @@ Reference links:
       setup_dbt latest;
       dbt-create -c -n NND23-09-19 <work_dir>;
       cd sourcecode ; 
-      git clone https://github.com/DUNE-DAQ/nddaqconf.git -b idkakorin/change_nddaqconf ;
-      git clone https://github.com/DUNE-DAQ/daqconf.git -b jtenavidal/daqconfsplit;
+      git clone https://github.com/DUNE-DAQ/nddaqconf.git ;
+      git clone https://github.com/DUNE-DAQ/daqconf.git ;
       cd ..
       cd <work_dir>;
       ```
@@ -65,7 +65,7 @@ Reference links:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/lbrulibs.git -b jtena/ndconfchange
+            git clone https://github.com/DUNE-DAQ/lbrulibs.git 
             cd ..
         fi
 
