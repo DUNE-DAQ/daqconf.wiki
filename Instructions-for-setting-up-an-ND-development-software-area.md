@@ -34,7 +34,7 @@ Reference links:
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh;
       setup_dbt latest;
       dbt-create -c -n NND23-09-19 <work_dir>;
-      cd sourcecode ; 
+      cd <work_dir> ; cd sourcecode ; 
       git clone https://github.com/DUNE-DAQ/nddaqconf.git ;
       git clone https://github.com/DUNE-DAQ/daqconf.git ;
       cd ..
