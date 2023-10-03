@@ -214,45 +214,45 @@ Reference links:
      <summary>Sample daqconf.json for running with TPG</summary>
 
       ```JSON
-{
-  "boot": {
-    "use_connectivity_service": true,
-    "start_connectivity_service": true,
-    "connectivity_service_host": "localhost",
-    "connectivity_service_port": 15432
-  }, 
-  "daq_common": {
-    "data_rate_slowdown_factor": 1
-  },
-  "detector": {
-    "clock_speed_hz": 62500000
-  },
-  "readout": {
-    "use_fake_cards": true,
-    "default_data_file": "asset://?checksum=dd156b4895f1b06a06b6ff38e37bd798",
-    "use_fake_cards": true,
-    "generate_periodic_adc_pattern": true,
-    "emulated_TP_rate_per_ch": 1,
-    "enable_tpg": true,
-    "tpg_threshold": 500,
-    "tpg_algorithm": "SimpleThreshold"
-  },
-  "trigger": {
-    "trigger_window_before_ticks": 1000,
-    "trigger_window_after_ticks": 1000,
-    "trigger_activity_config": {
-      "prescale": 25
-    },
-    "mlt_merge_overlapping_tcs": false
-  },
-  "dataflow": {
-    "apps": [ { "app_name": "dataflow0" } ],
-    "token_count": 20
-  },
-  "hsi": {
-    "random_trigger_rate_hz": 1.0
-  }
-}
+       {
+         "boot": {
+           "use_connectivity_service": true,
+           "start_connectivity_service": true,
+           "connectivity_service_host": "localhost",
+           "connectivity_service_port": 15432
+         }, 
+         "daq_common": {
+           "data_rate_slowdown_factor": 1
+         },
+         "detector": {
+           "clock_speed_hz": 62500000
+         },
+         "readout": {
+           "use_fake_cards": true,
+           "default_data_file": "asset://?checksum=dd156b4895f1b06a06b6ff38e37bd798",
+           "use_fake_cards": true,
+           "generate_periodic_adc_pattern": true,
+           "emulated_TP_rate_per_ch": 1,
+           "enable_tpg": true,
+           "tpg_threshold": 500,
+           "tpg_algorithm": "SimpleThreshold"
+         },
+         "trigger": {
+           "trigger_window_before_ticks": 1000,
+           "trigger_window_after_ticks": 1000,
+           "trigger_activity_config": {
+             "prescale": 25
+           },
+           "mlt_merge_overlapping_tcs": false
+         },
+         "dataflow": {
+           "apps": [ { "app_name": "dataflow0" } ],
+           "token_count": 20
+         },
+         "hsi": {
+           "random_trigger_rate_hz": 1.0
+         }
+       }
       ```
 
    </details>
