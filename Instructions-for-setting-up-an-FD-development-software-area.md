@@ -66,6 +66,10 @@ Reference links:
                 cd dfmodules ; git checkout abb20dd788a; cd ..
                 cd fddaqconf ; git checkout db90f2610f; cd ..
             fi
+            if [[ "$use_very_latest_dunedaq_code" != "" ]]; then
+                git clone https://github.com/DUNE-DAQ/iomanager.git -b develop
+                git clone https://github.com/DUNE-DAQ/hsilibs.git -b develop
+            fi
             cd ..
         fi
 
