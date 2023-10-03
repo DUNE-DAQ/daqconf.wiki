@@ -247,6 +247,7 @@ Reference links:
         },
         "dataflow": {
           "apps": [ { "app_name": "dataflow0" } ],
+          "enable_tpset_writing": true,
           "token_count": 20
         },
         "hsi": {
