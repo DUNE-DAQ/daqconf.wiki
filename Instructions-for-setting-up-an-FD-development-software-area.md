@@ -16,7 +16,7 @@ Reference links:
 1. create a new software area based on the latest nightly build (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
-   1. If you are using one of the _np04daq_ computers, and need to clone packages, add the following lines to your .gitconfig file (no need to activate proxy globally, so you won't forget to disable it...):
+   1. If you are using one of the _np04daq_ computers, and need to clone packages, add the following lines to your .gitconfig file (once you do this, there will be no need to activate the web proxy each time you log in, and this means that you won't forget to disable it...):
       ```
       [http]
         proxy = http://np04-web-proxy.cern.ch:3128
@@ -35,11 +35,11 @@ Reference links:
 1. add any desired repositories to the /sourcecode area. An example is provided here.
    1. decide if you want the very latest code, or a more stable set of packages that has been verified to work.
 
-        Run this command
+        Run this command to select the very latest code
         ```
         export use_very_latest_dunedaq_code=1
         ```
-        or this one, depending on your choice.
+        or this one to select a more stable set of packages, depending on your choice.
         ```
         export use_recent_verified_dunedaq_code=1
         ```
@@ -81,7 +81,7 @@ Reference links:
    dbt-workarea-env
 
    ```
-1. prepare a `daqconf.json` file, such as the one shown here.  This sample includes parameter values that select the WIBEth data type.  (Please note the additional comments on this sample file that are included below!)
+1. prepare a `daqconf.json` file, such as the one shown here.  This sample includes a _playback_ data file that is appropriate for the WIBEth data type.  (Please note the additional comments on this sample file that are included below!)
 
    ```JSON
    {
@@ -147,7 +147,7 @@ Reference links:
 
    </details>
 
-1. prepare a data-readout map file (e.g. my_dro_map.json), listing the detector streams (true or fake) that you want to run with, e.g.:
+1. prepare a data-readout map file (e.g. my_dro_map.json), listing the detector streams (true or fake) that you want to run with.  This sample specifies parameter values that are appropriate for WIBEth data:
    ```JSON
    [
        {
@@ -208,7 +208,190 @@ Reference links:
    * `dbt-build`  # if needed
    * `dbt-workarea-env`  # if needed
 
-1. For reference, here are `daqconf.json` and `dro_map.json` files for emulated DuneWIB electronics
+1. For reference, here are additional sample `daqconf.json` and `dro_map.json` files that illustrate various types of running with WIBEth data.  These can be mixed and matched with the samples above to generate demo systems of various levels of complexity.
+
+   <details>
+     <summary>Sample daqconf.json for running with TPG</summary>
+
+      ```JSON
+{
+  "boot": {
+    "use_connectivity_service": true,
+    "start_connectivity_service": true,
+    "connectivity_service_host": "localhost",
+    "connectivity_service_port": 15432
+  }, 
+  "daq_common": {
+    "data_rate_slowdown_factor": 1
+  },
+  "detector": {
+    "clock_speed_hz": 62500000
+  },
+  "readout": {
+    "use_fake_cards": true,
+    "default_data_file": "asset://?checksum=dd156b4895f1b06a06b6ff38e37bd798",
+    "use_fake_cards": true,
+    "generate_periodic_adc_pattern": true,
+    "emulated_TP_rate_per_ch": 1,
+    "enable_tpg": true,
+    "tpg_threshold": 500,
+    "tpg_algorithm": "SimpleThreshold"
+  },
+  "trigger": {
+    "trigger_window_before_ticks": 1000,
+    "trigger_window_after_ticks": 1000,
+    "trigger_activity_config": {
+      "prescale": 25
+    },
+    "mlt_merge_overlapping_tcs": false
+  },
+  "dataflow": {
+    "apps": [ { "app_name": "dataflow0" } ],
+    "token_count": 20
+  },
+  "hsi": {
+    "random_trigger_rate_hz": 1.0
+  }
+}
+      ```
+
+   </details>
+
+   <details>
+     <summary>Sample dro_map.json for three Readout Apps (3 separate processes), each with two streams of data (i.e. two DataLinkHandler modules)</summary>
+
+      ```JSON
+[
+    {
+        "src_id": 100,
+        "geo_id": {
+            "det_id": 3,
+            "crate_id": 1,
+            "slot_id": 0,
+            "stream_id": 0
+        },
+        "kind": "eth",
+        "parameters": {
+            "protocol": "udp",
+            "mode": "fix_rate",
+            "rx_iface": 0,
+            "rx_host": "localhost",
+            "rx_mac": "00:00:00:00:00:00",
+            "rx_ip": "0.0.0.0",
+            "tx_host": "localhost",
+            "tx_mac": "00:00:00:00:00:00",
+            "tx_ip": "0.0.0.0"
+        }
+    },
+    {
+        "src_id": 101,
+        "geo_id": {
+            "det_id": 3,
+            "crate_id": 1,
+            "slot_id": 0,
+            "stream_id": 1
+        },
+        "kind": "eth",
+        "parameters": {
+            "protocol": "udp",
+            "mode": "fix_rate",
+            "rx_iface": 0,
+            "rx_host": "localhost",
+            "rx_mac": "00:00:00:00:00:00",
+            "rx_ip": "0.0.0.0",
+            "tx_host": "localhost",
+            "tx_mac": "00:00:00:00:00:00",
+            "tx_ip": "0.0.0.0"
+        }
+    },
+    {
+        "src_id": 102,
+        "geo_id": {
+            "det_id": 3,
+            "crate_id": 2,
+            "slot_id": 0,
+            "stream_id": 0
+        },
+        "kind": "eth",
+        "parameters": {
+            "protocol": "udp",
+            "mode": "fix_rate",
+            "rx_iface": 1,
+            "rx_host": "localhost",
+            "rx_mac": "00:00:00:00:00:01",
+            "rx_ip": "0.0.0.1",
+            "tx_host": "localhost",
+            "tx_mac": "00:00:00:00:00:00",
+            "tx_ip": "0.0.0.0"
+        }
+    },
+    {
+        "src_id": 103,
+        "geo_id": {
+            "det_id": 3,
+            "crate_id": 2,
+            "slot_id": 0,
+            "stream_id": 1
+        },
+        "kind": "eth",
+        "parameters": {
+            "protocol": "udp",
+            "mode": "fix_rate",
+            "rx_iface": 1,
+            "rx_host": "localhost",
+            "rx_mac": "00:00:00:00:00:01",
+            "rx_ip": "0.0.0.1",
+            "tx_host": "localhost",
+            "tx_mac": "00:00:00:00:00:00",
+            "tx_ip": "0.0.0.0"
+        }
+    },
+    {
+        "src_id": 104,
+        "geo_id": {
+            "det_id": 3,
+            "crate_id": 3,
+            "slot_id": 0,
+            "stream_id": 0
+        },
+        "kind": "eth",
+        "parameters": {
+            "protocol": "udp",
+            "mode": "fix_rate",
+            "rx_iface": 2,
+            "rx_host": "localhost",
+            "rx_mac": "00:00:00:00:00:02",
+            "rx_ip": "0.0.0.2",
+            "tx_host": "localhost",
+            "tx_mac": "00:00:00:00:00:00",
+            "tx_ip": "0.0.0.0"
+        }
+    },
+    {
+        "src_id": 105,
+        "geo_id": {
+            "det_id": 3,
+            "crate_id": 3,
+            "slot_id": 0,
+            "stream_id": 1
+        },
+        "kind": "eth",
+        "parameters": {
+            "protocol": "udp",
+            "mode": "fix_rate",
+            "rx_iface": 2,
+            "rx_host": "localhost",
+            "rx_mac": "00:00:00:00:00:02",
+            "rx_ip": "0.0.0.2",
+            "tx_host": "localhost",
+            "tx_mac": "00:00:00:00:00:00",
+            "tx_ip": "0.0.0.0"
+        }
+    }
+]
+      ```
+
+1. For further reference, here are `daqconf.json` and `dro_map.json` files for emulated DuneWIB electronics
 
    <details>
      <summary>Sample daqconf.json for DuneWIB</summary>
