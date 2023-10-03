@@ -214,45 +214,45 @@ Reference links:
      <summary>Sample daqconf.json for running with TPG</summary>
 
       ```JSON
-       {
-         "boot": {
-           "use_connectivity_service": true,
-           "start_connectivity_service": true,
-           "connectivity_service_host": "localhost",
-           "connectivity_service_port": 15432
-         }, 
-         "daq_common": {
-           "data_rate_slowdown_factor": 1
-         },
-         "detector": {
-           "clock_speed_hz": 62500000
-         },
-         "readout": {
-           "use_fake_cards": true,
-           "default_data_file": "asset://?checksum=dd156b4895f1b06a06b6ff38e37bd798",
-           "use_fake_cards": true,
-           "generate_periodic_adc_pattern": true,
-           "emulated_TP_rate_per_ch": 1,
-           "enable_tpg": true,
-           "tpg_threshold": 500,
-           "tpg_algorithm": "SimpleThreshold"
-         },
-         "trigger": {
-           "trigger_window_before_ticks": 1000,
-           "trigger_window_after_ticks": 1000,
-           "trigger_activity_config": {
-             "prescale": 25
-           },
-           "mlt_merge_overlapping_tcs": false
-         },
-         "dataflow": {
-           "apps": [ { "app_name": "dataflow0" } ],
-           "token_count": 20
-         },
-         "hsi": {
-           "random_trigger_rate_hz": 1.0
-         }
-       }
+      {
+        "boot": {
+          "use_connectivity_service": true,
+          "start_connectivity_service": true,
+          "connectivity_service_host": "localhost",
+          "connectivity_service_port": 15432
+        }, 
+        "daq_common": {
+          "data_rate_slowdown_factor": 1
+        },
+        "detector": {
+          "clock_speed_hz": 62500000
+        },
+        "readout": {
+          "use_fake_cards": true,
+          "default_data_file": "asset://?checksum=dd156b4895f1b06a06b6ff38e37bd798",
+          "use_fake_cards": true,
+          "generate_periodic_adc_pattern": true,
+          "emulated_TP_rate_per_ch": 1,
+          "enable_tpg": true,
+          "tpg_threshold": 500,
+          "tpg_algorithm": "SimpleThreshold"
+        },
+        "trigger": {
+          "trigger_window_before_ticks": 1000,
+          "trigger_window_after_ticks": 1000,
+          "trigger_activity_config": {
+            "prescale": 25
+          },
+          "mlt_merge_overlapping_tcs": false
+        },
+        "dataflow": {
+          "apps": [ { "app_name": "dataflow0" } ],
+          "token_count": 20
+        },
+        "hsi": {
+          "random_trigger_rate_hz": 1.0
+        }
+      }
       ```
 
    </details>
@@ -261,134 +261,134 @@ Reference links:
      <summary>Sample dro_map.json for three Readout Apps (3 separate processes), each with two streams of data (i.e. two DataLinkHandler modules)</summary>
 
       ```JSON
-[
-    {
-        "src_id": 100,
-        "geo_id": {
-            "det_id": 3,
-            "crate_id": 1,
-            "slot_id": 0,
-            "stream_id": 0
-        },
-        "kind": "eth",
-        "parameters": {
-            "protocol": "udp",
-            "mode": "fix_rate",
-            "rx_iface": 0,
-            "rx_host": "localhost",
-            "rx_mac": "00:00:00:00:00:00",
-            "rx_ip": "0.0.0.0",
-            "tx_host": "localhost",
-            "tx_mac": "00:00:00:00:00:00",
-            "tx_ip": "0.0.0.0"
-        }
-    },
-    {
-        "src_id": 101,
-        "geo_id": {
-            "det_id": 3,
-            "crate_id": 1,
-            "slot_id": 0,
-            "stream_id": 1
-        },
-        "kind": "eth",
-        "parameters": {
-            "protocol": "udp",
-            "mode": "fix_rate",
-            "rx_iface": 0,
-            "rx_host": "localhost",
-            "rx_mac": "00:00:00:00:00:00",
-            "rx_ip": "0.0.0.0",
-            "tx_host": "localhost",
-            "tx_mac": "00:00:00:00:00:00",
-            "tx_ip": "0.0.0.0"
-        }
-    },
-    {
-        "src_id": 102,
-        "geo_id": {
-            "det_id": 3,
-            "crate_id": 2,
-            "slot_id": 0,
-            "stream_id": 0
-        },
-        "kind": "eth",
-        "parameters": {
-            "protocol": "udp",
-            "mode": "fix_rate",
-            "rx_iface": 1,
-            "rx_host": "localhost",
-            "rx_mac": "00:00:00:00:00:01",
-            "rx_ip": "0.0.0.1",
-            "tx_host": "localhost",
-            "tx_mac": "00:00:00:00:00:00",
-            "tx_ip": "0.0.0.0"
-        }
-    },
-    {
-        "src_id": 103,
-        "geo_id": {
-            "det_id": 3,
-            "crate_id": 2,
-            "slot_id": 0,
-            "stream_id": 1
-        },
-        "kind": "eth",
-        "parameters": {
-            "protocol": "udp",
-            "mode": "fix_rate",
-            "rx_iface": 1,
-            "rx_host": "localhost",
-            "rx_mac": "00:00:00:00:00:01",
-            "rx_ip": "0.0.0.1",
-            "tx_host": "localhost",
-            "tx_mac": "00:00:00:00:00:00",
-            "tx_ip": "0.0.0.0"
-        }
-    },
-    {
-        "src_id": 104,
-        "geo_id": {
-            "det_id": 3,
-            "crate_id": 3,
-            "slot_id": 0,
-            "stream_id": 0
-        },
-        "kind": "eth",
-        "parameters": {
-            "protocol": "udp",
-            "mode": "fix_rate",
-            "rx_iface": 2,
-            "rx_host": "localhost",
-            "rx_mac": "00:00:00:00:00:02",
-            "rx_ip": "0.0.0.2",
-            "tx_host": "localhost",
-            "tx_mac": "00:00:00:00:00:00",
-            "tx_ip": "0.0.0.0"
-        }
-    },
-    {
-        "src_id": 105,
-        "geo_id": {
-            "det_id": 3,
-            "crate_id": 3,
-            "slot_id": 0,
-            "stream_id": 1
-        },
-        "kind": "eth",
-        "parameters": {
-            "protocol": "udp",
-            "mode": "fix_rate",
-            "rx_iface": 2,
-            "rx_host": "localhost",
-            "rx_mac": "00:00:00:00:00:02",
-            "rx_ip": "0.0.0.2",
-            "tx_host": "localhost",
-            "tx_mac": "00:00:00:00:00:00",
-            "tx_ip": "0.0.0.0"
-        }
-    }
-]
+      [
+          {
+              "src_id": 100,
+              "geo_id": {
+                  "det_id": 3,
+                  "crate_id": 1,
+                  "slot_id": 0,
+                  "stream_id": 0
+              },
+              "kind": "eth",
+              "parameters": {
+                  "protocol": "udp",
+                  "mode": "fix_rate",
+                  "rx_iface": 0,
+                  "rx_host": "localhost",
+                  "rx_mac": "00:00:00:00:00:00",
+                  "rx_ip": "0.0.0.0",
+                  "tx_host": "localhost",
+                  "tx_mac": "00:00:00:00:00:00",
+                  "tx_ip": "0.0.0.0"
+              }
+          },
+          {
+              "src_id": 101,
+              "geo_id": {
+                  "det_id": 3,
+                  "crate_id": 1,
+                  "slot_id": 0,
+                  "stream_id": 1
+              },
+              "kind": "eth",
+              "parameters": {
+                  "protocol": "udp",
+                  "mode": "fix_rate",
+                  "rx_iface": 0,
+                  "rx_host": "localhost",
+                  "rx_mac": "00:00:00:00:00:00",
+                  "rx_ip": "0.0.0.0",
+                  "tx_host": "localhost",
+                  "tx_mac": "00:00:00:00:00:00",
+                  "tx_ip": "0.0.0.0"
+              }
+          },
+          {
+              "src_id": 102,
+              "geo_id": {
+                  "det_id": 3,
+                  "crate_id": 2,
+                  "slot_id": 0,
+                  "stream_id": 0
+              },
+              "kind": "eth",
+              "parameters": {
+                  "protocol": "udp",
+                  "mode": "fix_rate",
+                  "rx_iface": 1,
+                  "rx_host": "localhost",
+                  "rx_mac": "00:00:00:00:00:01",
+                  "rx_ip": "0.0.0.1",
+                  "tx_host": "localhost",
+                  "tx_mac": "00:00:00:00:00:00",
+                  "tx_ip": "0.0.0.0"
+              }
+          },
+          {
+              "src_id": 103,
+              "geo_id": {
+                  "det_id": 3,
+                  "crate_id": 2,
+                  "slot_id": 0,
+                  "stream_id": 1
+              },
+              "kind": "eth",
+              "parameters": {
+                  "protocol": "udp",
+                  "mode": "fix_rate",
+                  "rx_iface": 1,
+                  "rx_host": "localhost",
+                  "rx_mac": "00:00:00:00:00:01",
+                  "rx_ip": "0.0.0.1",
+                  "tx_host": "localhost",
+                  "tx_mac": "00:00:00:00:00:00",
+                  "tx_ip": "0.0.0.0"
+              }
+          },
+          {
+              "src_id": 104,
+              "geo_id": {
+                  "det_id": 3,
+                  "crate_id": 3,
+                  "slot_id": 0,
+                  "stream_id": 0
+              },
+              "kind": "eth",
+              "parameters": {
+                  "protocol": "udp",
+                  "mode": "fix_rate",
+                  "rx_iface": 2,
+                  "rx_host": "localhost",
+                  "rx_mac": "00:00:00:00:00:02",
+                  "rx_ip": "0.0.0.2",
+                  "tx_host": "localhost",
+                  "tx_mac": "00:00:00:00:00:00",
+                  "tx_ip": "0.0.0.0"
+              }
+          },
+          {
+              "src_id": 105,
+              "geo_id": {
+                  "det_id": 3,
+                  "crate_id": 3,
+                  "slot_id": 0,
+                  "stream_id": 1
+              },
+              "kind": "eth",
+              "parameters": {
+                  "protocol": "udp",
+                  "mode": "fix_rate",
+                  "rx_iface": 2,
+                  "rx_host": "localhost",
+                  "rx_mac": "00:00:00:00:00:02",
+                  "rx_ip": "0.0.0.2",
+                  "tx_host": "localhost",
+                  "tx_mac": "00:00:00:00:00:00",
+                  "tx_ip": "0.0.0.0"
+              }
+          }
+      ]
       ```
 
 1. For further reference, here are `daqconf.json` and `dro_map.json` files for emulated DuneWIB electronics
