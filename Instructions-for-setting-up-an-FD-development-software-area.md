@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area based on a recent nightly build
-03-Oct-2023 - Work in progress (the following steps have been verified to work)
+04-Oct-2023 - Work in progress (the following steps have been verified to work)
 
 &#x1F53A;Please Note&#x1F53A; that as of 16:30 CDT on 21-Sep, these instructions have been updated to use the `fddaqconf_gen` script for generating configurations, replacing the `daqconf_multru_gen` script.
 
@@ -28,7 +28,7 @@ Reference links:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest
-      dbt-create -c -n NFD23-10-03 <work_dir>
+      dbt-create -c -n NFD23-10-04 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -67,8 +67,7 @@ Reference links:
                 cd fddaqconf ; git checkout db90f2610f; cd ..
             fi
             if [[ "$use_very_latest_dunedaq_code" != "" ]]; then
-                git clone https://github.com/DUNE-DAQ/iomanager.git -b develop
-                git clone https://github.com/DUNE-DAQ/hsilibs.git -b develop
+                git clone https://github.com/DUNE-DAQ/snbmodules.git -b develop
             fi
             cd ..
         fi
