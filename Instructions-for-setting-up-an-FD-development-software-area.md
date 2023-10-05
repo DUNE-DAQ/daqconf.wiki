@@ -62,9 +62,14 @@ Reference links:
             git clone https://github.com/DUNE-DAQ/fddaqconf.git -b develop
             if [[ "$use_recent_verified_dunedaq_code" != "" ]]; then
                 cd daqconf ; git checkout e8fc735e34; cd ..
-                cd daq-systemtest ; git checkout8a62e86f1f ; cd ..
+                cd daq-systemtest ; git checkout 8a62e86f1f ; cd ..
                 cd dfmodules ; git checkout abb20dd788a; cd ..
                 cd fddaqconf ; git checkout 116cb9db5; cd ..
+            fi
+            if [[ "$use_very_latest_dunedaq_code" != "" ]]; then
+                git clone https://github.com/DUNE-DAQ/detchannelmaps.git -b develop
+                git clone https://github.com/DUNE-DAQ/hermesmodules.git -b develop
+                git clone https://github.com/DUNE-DAQ/trigger.git -b develop
             fi
             cd ..
         fi
