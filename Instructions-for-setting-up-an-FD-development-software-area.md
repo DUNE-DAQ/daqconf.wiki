@@ -59,12 +59,12 @@ Reference links:
         else
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/daqconf.git -b develop
-            git clone https://github.com/DUNE-DAQ/daq-systemtest.git -b develop
+            git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/fddaqconf.git -b develop
             if [[ "$use_recent_verified_dunedaq_code" != "" ]]; then
                 cd daqconf ; git checkout 5ae575a67f; cd ..
-                cd daq-systemtest ; git checkout 2c0356aeb67 ; cd ..
+                cd daqsystemtest ; git checkout 2c0356aeb67 ; cd ..
                 cd dfmodules ; git checkout abb20dd788a; cd ..
                 cd fddaqconf ; git checkout3898c263b6508; cd ..
             fi
@@ -655,7 +655,7 @@ od -x dataset1.bin
 
 ### Sample integration tests
 
-There are several integration tests available in the _integtest_ directory of the _daq-systemtest_ package.  To run them, we suggest adding the _daq-systemtest_ package to your software area (if not already done), `cd sourcecode/daq-systemtest/integtest`, and cat the README file to view the suggestions listed within it.  (Those suggestions are along the lines of running a test with a command like `pytest -s minimal_system_quick_test.py --nanorc-option partition-number <your_fav_num_1-9>`.)
+There are several integration tests available in the _integtest_ directory of the _daqsystemtest_ package.  To run them, we suggest adding the _daqsystemtest_ package to your software area (if not already done), `cd sourcecode/daqsystemtest/integtest`, and cat the README file to view the suggestions listed within it.  (Those suggestions are along the lines of running a test with a command like `pytest -s minimal_system_quick_test.py --nanorc-option partition-number <your_fav_num_1-9>`.)
 
 ### Monitoring the system
 
