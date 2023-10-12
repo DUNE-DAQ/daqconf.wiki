@@ -63,10 +63,10 @@ Reference links:
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/fddaqconf.git -b develop
             if [[ "$use_recent_verified_dunedaq_code" != "" ]]; then
-                cd daqconf ; git checkout 5ae575a67f; cd ..
+                cd daqconf ; git checkout 3aac672ea20; cd ..
                 cd daqsystemtest ; git checkout 778ed9ad4c9 ; cd ..
-                cd dfmodules ; git checkout abb20dd788a; cd ..
-                cd fddaqconf ; git checkout3898c263b6508; cd ..
+                cd dfmodules ; git checkout 1b2365fa1beb; cd ..
+                cd fddaqconf ; git checkout 3898c263b6508; cd ..
             fi
             cd ..
         fi
