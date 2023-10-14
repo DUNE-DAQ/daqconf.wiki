@@ -232,7 +232,6 @@ Reference links:
         "readout": {
           "use_fake_cards": true,
           "default_data_file": "asset://?checksum=dd156b4895f1b06a06b6ff38e37bd798",
-          "use_fake_cards": true,
           "generate_periodic_adc_pattern": true,
           "emulated_TP_rate_per_ch": 1,
           "enable_tpg": true,
