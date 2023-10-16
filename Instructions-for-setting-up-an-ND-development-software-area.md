@@ -1,15 +1,5 @@
 ## Instructions for setting up a Near Detector software area based on a recent nightly build
 
-<!--
-&#x1F53A;Please Note&#x1F53A; that these instructions have been updated to use Data Readout Map files instead of Hardware Map files, as of 24-May-2023.  If you are starting fresh, then you won't need to worry about the difference.  If you are familiar with using Hardware Map files and want to convert existing ones to Data Readout Map files, you can do that using the following steps:
-```
-dromap_editor
-load-hw-map <HardwareMap filename>
-save <DataReadoutMap filename>
-exit
-```
--->
-
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
 * testing: [NP04 computer inventory](https://twiki.cern.ch/twiki/bin/view/CENF/ComputerAssignments)
@@ -33,11 +23,7 @@ Reference links:
       cd <directory_above_where_you_want_the_new_software_area>;
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh;
       setup_dbt latest;
-      dbt-create -c -n NND23-09-19 <work_dir>;
-      cd <work_dir> ; cd sourcecode ; 
-      git clone https://github.com/DUNE-DAQ/nddaqconf.git ;
-      git clone https://github.com/DUNE-DAQ/daqconf.git ;
-      cd ..
+      dbt-create -c -n NAND23-10-16 <work_dir>   # NND23-10-16 for SL7/CS8
       cd <work_dir>;
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -65,6 +51,8 @@ Reference links:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
+            git clone https://github.com/DUNE-DAQ/nddaqconf.git ;
+            git clone https://github.com/DUNE-DAQ/daqconf.git ;
             git clone https://github.com/DUNE-DAQ/lbrulibs.git 
             cd ..
         fi
@@ -75,9 +63,11 @@ Reference links:
 1. setup the work area, possibly install the latest _nanorc_ version, and build the software
    ```
    dbt-workarea-env
+   git clone https://github.com/DUNE-DAQ/nanorc.git -b develop
+   cd nanorc; pip install -U .; cd ..
    if [[ "$use_very_latest_dunedaq_code" != "" ]]; then
-       git clone https://github.com/DUNE-DAQ/nanorc.git -b develop
-       cd nanorc; pip install -U .; cd ..
+       git clone https://github.com/DUNE-DAQ/integrationtest.git -b develop
+       cd integrationtest; pip install -U .; cd ..
    fi
    dbt-build -j 20
    dbt-workarea-env
