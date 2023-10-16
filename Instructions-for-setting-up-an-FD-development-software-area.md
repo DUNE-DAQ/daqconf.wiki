@@ -68,6 +68,9 @@ Reference links:
                 cd dfmodules ; git checkout 1b2365fa1beb; cd ..
                 cd fddaqconf ; git checkout 1d8e1a2d4069; cd ..
             fi
+            if [[ "$use_very_latest_dunedaq_code" != "" ]]; then
+                git clone https://github.com/DUNE-DAQ/trigger.git -b develop
+            fi
             cd ..
         fi
 
