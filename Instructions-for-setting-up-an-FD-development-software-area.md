@@ -243,8 +243,8 @@ Reference links:
           "trigger_window_after_ticks": 1000,
           "trigger_activity_plugin": ["TriggerActivityMakerPrescalePlugin"],
           "trigger_activity_config": [ {"prescale": 25} ],
-          "trigger_candidate_plugin"]: ["TriggerCandidateMakerPrescalePlugin"],
-          "trigger_candidate_config"]: [ {"prescale": 100} ],
+          "trigger_candidate_plugin": ["TriggerCandidateMakerPrescalePlugin"],
+          "trigger_candidate_config": [ {"prescale": 100} ],
           "mlt_merge_overlapping_tcs": false
         },
         "dataflow": {
@@ -466,8 +466,8 @@ Reference links:
         "trigger": {
           "trigger_activity_plugin": ["TriggerActivityMakerPrescalePlugin"],
           "trigger_activity_config": [ {"prescale": 1000} ],
-          "trigger_candidate_plugin"]: ["TriggerCandidateMakerPrescalePlugin"],
-          "trigger_candidate_config"]: [ {"prescale": 100} ],
+          "trigger_candidate_plugin": ["TriggerCandidateMakerPrescalePlugin"],
+          "trigger_candidate_config": [ {"prescale": 100} ],
           "trigger_window_before_ticks": 1000,
           "trigger_window_after_ticks": 1000
         },
