@@ -44,14 +44,8 @@ Reference links:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/daqconf.git -b develop
             git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b develop
-            git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
-            git clone https://github.com/DUNE-DAQ/fddaqconf.git -b develop
-            cd daqconf ; git checkout 076e4fb14; cd ..
             cd daqsystemtest ; git checkout 53b6ac4e012 ; cd ..
-            cd dfmodules ; git checkout bd4cc9f653; cd ..
-            cd fddaqconf ; git checkout e1b33fecc8a6; cd ..
             cd ..
         fi
 
