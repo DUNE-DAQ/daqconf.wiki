@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area based on an fddaq-v4.2.0 candidate build
-19-Oct-2023 - Work in progress (the following steps have been verified to work)
+24-Oct-2023 - Work in progress (the following steps have been verified to work)
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -26,7 +26,7 @@ Reference links:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest
-      dbt-create -b candidate fd-v4.2.0-c2 <work_dir>  # use "fd-v4.2.0-b1" for CS8; add "-c" to clone python venv
+      dbt-create -c -b candidate fd-v4.2.0-c2 <work_dir>  # use "fd-v4.2.0-b1" for CS8
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -45,14 +45,16 @@ Reference links:
         else
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b v2.1.1
-            git clone https://github.com/DUNE-DAQ/timing.git -b prep-release/dunedaq-v4.2.0
+            git clone https://github.com/DUNE-DAQ/timing.git -b v7.4.1
             cd ..
         fi
 
         ```
-1. setup the work area, possibly install the latest _nanorc_ version, and build the software
+1. setup the work area, possibly install the latest _drunc_ version, and build the software
    ```
    dbt-workarea-env
+   git clone https://github.com/DUNE-DAQ/drunc.git -b v0.2.1
+   cd drunc; pip install -U .; cd ..
    dbt-build -j 20
    dbt-workarea-env
 
