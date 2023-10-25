@@ -26,7 +26,7 @@ Reference links:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest
-      dbt-create -c -b candidate fd-v4.2.0-c2 <work_dir>  # use "fd-v4.2.0-b1" for CS8
+      dbt-create -c -b candidate fd-v4.2.0-c3 <work_dir>  # the SL7/CS8 build will be arriving soon
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -45,16 +45,13 @@ Reference links:
         else
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b v2.1.1
-            git clone https://github.com/DUNE-DAQ/timing.git -b v7.4.1
             cd ..
         fi
 
         ```
-1. setup the work area, possibly install the latest _drunc_ version, and build the software
+1. setup the work area, and build the software
    ```
    dbt-workarea-env
-   git clone https://github.com/DUNE-DAQ/drunc.git -b v0.2.1
-   cd drunc; pip install -U .; cd ..
    dbt-build -j 20
    dbt-workarea-env
 
