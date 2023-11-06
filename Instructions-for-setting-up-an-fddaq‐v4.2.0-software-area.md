@@ -1,5 +1,5 @@
-## Instructions for setting up a Far Detector software area based on an fddaq-v4.2.0 candidate build
-01-Nov-2023 - Work in progress (the following steps have been verified to work)
+## Instructions for setting up a Far Detector software area based on the fddaq-v4.2.0 release
+06-Nov-2023 - Work in progress (the following steps have been verified to work)
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -11,7 +11,7 @@ Reference links:
 * [Tag Collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk)
 * [Latest test-tracking spreadsheet](https://docs.google.com/spreadsheets/d/1I-DKAgEsYF9AQ56rymz3Nulya0lRgWXYP3lBCA_z3SE)
 
-1. create a new software area based on the release candidate build (see step 1.iv for the exact `dbt-create` command to use)
+1. create a new software area based on the release build (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
    1. If you are using one of the _np04daq_ computers, and need to clone packages, add the following lines to your .gitconfig file (once you do this, there will be no need to activate the web proxy each time you log in, and this means that you won't forget to disable it...):
@@ -25,9 +25,9 @@ Reference links:
       ```
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-      setup_dbt latest
-      dbt-create -c -b candidate fd-v4.2.0-c6 <work_dir>  # for AL9
-      #dbt-create -c -b candidate fd-v4.2.0-b7 <work_dir>  # for SL7/CS8
+      setup_dbt fddaq-v4.2.0
+      dbt-create -c fddaq-v4.2.0-a9 <work_dir>  # for AL9
+      #dbt-create -c fddaq-v4.2.0-c8 <work_dir>  # for CS8
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
