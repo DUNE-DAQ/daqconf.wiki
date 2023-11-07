@@ -28,6 +28,7 @@ Reference links:
       setup_dbt fddaq-v4.2.0
       dbt-create -c fddaq-v4.2.0-a9 <work_dir>  # for AL9
       #dbt-create -c fddaq-v4.2.0-c8 <work_dir>  # for CS8
+      #dbt-setup-release fddaq-v4.2.0-a9 or fddaq-v4.2.0-c8 to setup the release without creating a software area
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
