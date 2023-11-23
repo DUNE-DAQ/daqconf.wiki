@@ -42,7 +42,6 @@ Reference links:
         else
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/nddaqconf.git
-            git clone https://github.com/DUNE-DAQ/daqconf.git
             git clone https://github.com/DUNE-DAQ/lbrulibs.git
             cd ..
         fi
