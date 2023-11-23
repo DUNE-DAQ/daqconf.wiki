@@ -84,8 +84,7 @@ Reference links:
                 "app_name": "dataflow0"
             }
         ]
-    },
-    "dqm": {}
+    }
    }
    ```
 
