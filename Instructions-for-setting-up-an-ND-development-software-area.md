@@ -53,9 +53,7 @@ Reference links:
    ```
    dbt-workarea-env
    git clone https://github.com/DUNE-DAQ/nanorc.git -b develop
-   cd nanorc; pip install -U .; cd ..
-   git clone https://github.com/DUNE-DAQ/integrationtest.git -b develop
-   cd integrationtest; pip install -U .; cd ..
+   cd nanorc; pip install -U .; 
    dbt-build -j 20
    dbt-workarea-env
 
