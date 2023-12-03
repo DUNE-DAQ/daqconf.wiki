@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area based on a recent nightly build
-30-Nov-2023 - Work in progress (the following steps have been verified to work)
+03-Dec-2023 - Work in progress (the following steps have been verified to work)
 
 &#x1F53A;Please Note&#x1F53A; that as of 10:00 CDT on 10-Oct, these instructions have been updated to use the AlmaLinux9 build of the software suite when setting up our software areas. This is a reflection of the fact that the DAQ computer cluster at EHN1 has largely been upgraded to AL9. There is still a reminder of the nightly build identifier to use for SL7/CS8 in step 1.iv below, if that is useful.
 
@@ -28,7 +28,7 @@ Reference links:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest
-      dbt-create -c -n NAFD23-11-30 <work_dir>  # NFD23-11-30 for SL7/CS8
+      dbt-create -c -n NAFD23-12-03 <work_dir>  # NFD23-12-03 for SL7/CS8
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -63,7 +63,7 @@ Reference links:
             if [[ "$use_recent_verified_dunedaq_code" != "" ]]; then
                 cd daqconf ; git checkout 080cad35c7f; cd ..
                 cd daqsystemtest ; git checkout be9f03bdb8 ; cd ..
-                cd dfmodules ; git checkout 24e5e8b51d; cd ..
+                cd dfmodules ; git checkout 4dcfafaff; cd ..
                 cd fddaqconf ; git checkout 89d4c7ed74; cd ..
             fi
             cd ..
