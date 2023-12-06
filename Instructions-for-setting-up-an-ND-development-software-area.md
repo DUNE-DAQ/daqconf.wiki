@@ -41,8 +41,9 @@ Reference links:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/nddaqconf.git
-            git clone https://github.com/DUNE-DAQ/lbrulibs.git
+            git clone https://github.com/DUNE-DAQ/daqconf.git -b jtena/MPDTest
+            git clone https://github.com/DUNE-DAQ/nddaqconf.git -b jtena/MPDTest
+            git clone https://github.com/DUNE-DAQ/lbrulibs.git -b jtena/MPDTest
             cd ..
         fi
 
