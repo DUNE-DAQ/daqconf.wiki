@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area based on a recent nightly build
-11-Dec-2023 - Work in progress (the following steps have been verified to work)
+13-Dec-2023 - Work in progress (the following steps have been verified to work)
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -26,7 +26,7 @@ Reference links:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest
-      dbt-create -c -n NAFD23-12-11 <work_dir>  # NFD23-12-11 for SL7/CS8
+      dbt-create -c -n NAFD23-12-13 <work_dir>  # NFD23-12-13 for SL7/CS8
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -59,10 +59,10 @@ Reference links:
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/fddaqconf.git -b develop
             if [[ "$use_recent_verified_dunedaq_code" != "" ]]; then
-                cd daqconf ; git checkout ec64a6e8; cd ..
+                cd daqconf ; git checkout 75ee3767b46; cd ..
                 cd daqsystemtest ; git checkout be9f03bdb8 ; cd ..
-                cd dfmodules ; git checkout 4dcfafaff; cd ..
-                cd fddaqconf ; git checkout c9a3c211; cd ..
+                cd dfmodules ; git checkout c709b7763f9; cd ..
+                cd fddaqconf ; git checkout 4bf1854b8cb; cd ..
             fi
             cd ..
         fi
