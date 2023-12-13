@@ -56,7 +56,7 @@ Reference links:
    ```
 1. run a sample automated integration test
 
-   ```JSON
+   ```
    cd sourcecode/lbrulibs/integtest
    pytest -s test_mpd-raw.py --nanorc-option partition-number 2
    ```
