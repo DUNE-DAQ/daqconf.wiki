@@ -23,7 +23,7 @@ Reference links:
       cd <directory_above_where_you_want_the_new_software_area>;
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh;
       setup_dbt latest;
-      dbt-create -c -n NND23-11-23 <work_dir>   
+      dbt-create -c -n NND24-01-02 <work_dir>   
       cd <work_dir>;
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -41,9 +41,9 @@ Reference links:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/daqconf.git -b jtena/MPDTest
-            git clone https://github.com/DUNE-DAQ/nddaqconf.git -b jtena/MPDTest
-            git clone https://github.com/DUNE-DAQ/lbrulibs.git -b jtena/MPDTest
+            git clone https://github.com/DUNE-DAQ/daqconf.git -b develop
+            git clone https://github.com/DUNE-DAQ/nddaqconf.git -b develop
+            git clone https://github.com/DUNE-DAQ/lbrulibs.git -b develop
             cd ..
         fi
 
@@ -52,8 +52,6 @@ Reference links:
 1. setup the work area, possibly install the latest _nanorc_ version, and build the software
    ```
    dbt-workarea-env
-   git clone https://github.com/DUNE-DAQ/nanorc.git -b develop
-   cd nanorc; pip install -U .; 
    dbt-build -j 20
    dbt-workarea-env
 
