@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area based on a recent nightly build
-26-Dec-2023 - Work in progress (the following steps have been verified to work)
+02-Jan-2024 - Work in progress (the following steps have been verified to work)
 
 Reference links:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -26,7 +26,7 @@ Reference links:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest
-      dbt-create -c -n NAFD23-12-26 <work_dir>  # NFD23-12-26 for SL7/CS8
+      dbt-create -c -n NAFD24-01-02 <work_dir>  # NFD24-01-02 for SL7/CS8
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -60,7 +60,7 @@ Reference links:
             git clone https://github.com/DUNE-DAQ/fddaqconf.git -b develop
             if [[ "$use_recent_verified_dunedaq_code" != "" ]]; then
                 cd daqconf ; git checkout cb8e0adbbb; cd ..
-                cd daqsystemtest ; git checkout 0be612aa51; cd ..
+                cd daqsystemtest ; git checkout 066458fd703; cd ..
                 cd dfmodules ; git checkout 1b2f97b687; cd ..
                 cd fddaqconf ; git checkout 8cf67bbd51; cd ..
             fi
