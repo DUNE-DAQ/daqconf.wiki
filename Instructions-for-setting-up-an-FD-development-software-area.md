@@ -13,6 +13,8 @@ Reference information:
 * [Tag Collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk)
 * [Latest test-tracking spreadsheet](https://docs.google.com/spreadsheets/d/1I-DKAgEsYF9AQ56rymz3Nulya0lRgWXYP3lBCA_z3SE)
 
+Here are the suggested steps:
+
 1. create a new software area based on the latest nightly build (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
