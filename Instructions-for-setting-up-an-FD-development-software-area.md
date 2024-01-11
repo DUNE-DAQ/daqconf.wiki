@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area based on a recent nightly build
-11-Jan-2024 - Work in progress (the following steps have been verified to work)
+11-Jan-2024 - Work in progress (the steps below have been verified to work)
 
 Reference information:
 * [![Nightly Integration Test Workflow](https://github.com/DUNE-DAQ/daq-release/actions/workflows/nightly-integtest.yml/badge.svg)](https://github.com/DUNE-DAQ/daq-release/actions/workflows/nightly-integtest.yml)
