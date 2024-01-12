@@ -390,6 +390,73 @@ Here are the suggested steps:
       ]
       ```
 
+   </details>
+
+   <details>
+     <summary>Sample daqconf.json for running with several trigger sources (FakeHSI, TPG, and RandomTriggerCandidateMaker)</summary>
+
+      ```JSON
+      {
+        "boot": {
+          "use_connectivity_service": true,
+          "start_connectivity_service": true,
+          "connectivity_service_host": "localhost",
+          "connectivity_service_port": 15432
+        }, 
+        "daq_common": {
+          "data_rate_slowdown_factor": 1
+        },
+        "detector": {
+          "clock_speed_hz": 62500000
+        },
+        "readout": {
+          "use_fake_cards": true,
+          "default_data_file": "asset://?checksum=dd156b4895f1b06a06b6ff38e37bd798",
+          "generate_periodic_adc_pattern": true,
+          "emulated_TP_rate_per_ch": 1,
+          "enable_tpg": true,
+          "tpg_threshold": 500,
+          "tpg_algorithm": "SimpleThreshold"
+        },
+        "trigger": {
+          "trigger_window_before_ticks": 1000,
+          "trigger_window_after_ticks": 1000,
+          "trigger_activity_plugin": ["TriggerActivityMakerPrescalePlugin"],
+          "trigger_activity_config": [ {"prescale": 25} ],
+          "trigger_candidate_plugin": ["TriggerCandidateMakerPrescalePlugin"],
+          "trigger_candidate_config": [ {"prescale": 100} ],
+          "mlt_merge_overlapping_tcs": false,
+          "use_random_maker": true,
+          "rtcm_timestamp_method": "kTimeSync",
+          "rtcm_time_distribution": "kUniform",
+          "rtcm_trigger_interval_ticks": 62500000,
+          "mlt_use_readout_map": true,
+            "mlt_td_readout_map": [
+                {
+                    "candidate_type": 4,
+                    "time_before": 100,
+                    "time_after": 200
+                },
+                {
+                    "candidate_type": 5,
+                    "time_before": 300,
+                    "time_after": 400
+                }
+            ]
+        },
+        "dataflow": {
+          "apps": [ { "app_name": "dataflow0" } ],
+          "enable_tpset_writing": true,
+          "token_count": 20
+        },
+        "hsi": {
+          "random_trigger_rate_hz": 1.0
+        }
+      }
+      ```
+
+   </details>
+
 1. For further reference, here are `daqconf.json` and `dro_map.json` files for emulated DuneWIB electronics
 
    <details>
