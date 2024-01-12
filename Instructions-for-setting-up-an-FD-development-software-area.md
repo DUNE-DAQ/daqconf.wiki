@@ -457,6 +457,60 @@ Here are the suggested steps:
 
    </details>
 
+   <details>
+     <summary>Sample daqconf.json for running with 16 Dataflow Apps</summary>
+
+      ```JSON
+      {
+        "boot": {
+          "use_connectivity_service": true,
+          "start_connectivity_service": true,
+          "connectivity_service_host": "localhost",
+          "connectivity_service_port": 15432
+        }, 
+        "daq_common": {
+          "data_rate_slowdown_factor": 1
+        },
+        "detector": {
+          "clock_speed_hz": 62500000
+        },
+        "readout": {
+          "use_fake_cards": true,
+          "default_data_file": "asset://?label=WIBEth&subsystem=readout"
+        },
+        "trigger": {
+          "trigger_window_before_ticks": 1000,
+          "trigger_window_after_ticks": 1000
+        },
+        "dataflow": {
+            "apps":
+            [
+                { "app_name": "dataflow0" },
+                { "app_name": "dataflow1" },
+                { "app_name": "dataflow2" },
+                { "app_name": "dataflow3" },
+                { "app_name": "dataflow4" },
+                { "app_name": "dataflow5" },
+                { "app_name": "dataflow6" },
+                { "app_name": "dataflow7" },
+                { "app_name": "dataflow8" },
+                { "app_name": "dataflow9" },
+                { "app_name": "dataflow10" },
+                { "app_name": "dataflow11" },
+                { "app_name": "dataflow12" },
+                { "app_name": "dataflow13" },
+                { "app_name": "dataflow14" },
+                { "app_name": "dataflow15" }
+            ]
+        },
+        "hsi": {
+          "random_trigger_rate_hz": 8.0
+        }
+      }
+      ```
+
+   </details>
+
 1. For further reference, here are `daqconf.json` and `dro_map.json` files for emulated DuneWIB electronics
 
    <details>
