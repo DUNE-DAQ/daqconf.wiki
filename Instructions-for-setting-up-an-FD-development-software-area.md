@@ -739,14 +739,14 @@ This has ramifications that should be noted, however.  Previously, when localhos
 
 ### Useful DBT and Spack commands for software areas
 
-* `dbt-release-info`  # prints out the release type and name, and the base release name (version)
-* `dbt-pkg-info <dunedaq_package_name>`  # prints out the package version and commit hash used by the release
-* `dbt-src-status`  # prints out the branch names of source repos under sourcecode, and marks those with local changes with "*"
-* `spack find --loaded -N <external_package_name>`, e.g. `spack find --loaded -N boost`  # prints out the version of the specified external package that is in use in the current software area
+The following is current as of the `daq-buildtools` v7.5.0 release (latest as of Jan-17-2024). These and other commands can be found in [this section of the daq-buildtools documentation](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools/#finding-info-on-your-work-area) :
+
+* `dbt-info release`: tells you if it's a far detector or near detector release, what its name is (e.g. `FD23-11-06`), what the name of the base release is, and where the release is located in cvmfs.
+* `dbt-info package <dunedaq_package_name>`: tells you info about the DUNE DAQ package whose name you provide it (git commit hash of its code, etc.). Passing "all" as the package name gives you info for all the DUNE DAQ packages.  
+* `dbt-info sourcecode`:  will tell you the branch each of the repos in your work area is on, as well as whether the code on the branch has been edited (indicated by an `*`)
+* `dbt-info external <external_package_name>`: `external` is same as the package option, except you use it when you want info not on a DUNE DAQ package but an external package (e.g., `boost`) 
 * `spack info fddaq`  # prints out the packages that are included in the `fddaq` bundle for the current software area
 * `spack info dunedaq`  # prints out the packages that are included in the `dunedaq` (common) bundle for the current software area
-
-Also see [here](https://dune-daq-sw.readthedocs.io/en/v4.1.1/packages/daq-buildtools/#finding-info-on-your-work-area).
 
 ### Instructions for using the `HDF5LIBS_TestDumpRecord` utility
 This utility can be used to print out information from the HDF5 raw data files.  To invoke it use
