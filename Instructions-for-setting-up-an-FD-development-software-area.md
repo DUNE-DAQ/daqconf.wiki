@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area based on a recent nightly build
-16-Jan-2024 - Work in progress (the steps below have been verified to work)
+18-Jan-2024 - Work in progress (the steps below have been verified to work)
 
 Reference information:
 * [![AL9 Spack Nightly Workflow](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-nightly-release-alma9.yml/badge.svg)](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-nightly-release-alma9.yml) [![Spack Nightly Workflow](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-nightly-release-sl7.yml/badge.svg)](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-nightly-release-sl7.yml)
@@ -30,7 +30,7 @@ Here are the suggested steps:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest
-      dbt-create -c -n NAFD24-01-16 <work_dir>  # NFD24-01-16 for SL7/CS8
+      dbt-create -c -n NAFD24-01-18 <work_dir>  # NFD24-01-18 for SL7/CS8
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -62,7 +62,9 @@ Here are the suggested steps:
             git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/fddaqconf.git -b develop
-            if [[ "$use_recent_verified_dunedaq_code" != "" ]]; then
+            if [[ "$use_very_latest_dunedaq_code" != "" ]]; then
+                git clone https://github.com/DUNE-DAQ/dpdklibs.git -b develop
+            else
                 cd daqconf ; git checkout 0d727b16a50; cd ..
                 cd daqsystemtest ; git checkout 066458fd703; cd ..
                 cd dfmodules ; git checkout d16be0d5c6; cd ..
@@ -73,16 +75,20 @@ Here are the suggested steps:
 
         ```
 1. setup the work area, possibly install the latest _nanorc_ version, and build the software
-   ```
-   dbt-workarea-env
-   if [[ "$use_very_latest_dunedaq_code" != "" ]]; then
-      git clone https://github.com/DUNE-DAQ/nanorc.git -b develop
-      cd nanorc ; pip install -U . ; cd ..
-   fi
-   dbt-build -j 20
-   dbt-workarea-env
+    ```
+    dbt-workarea-env
+    git clone https://github.com/DUNE-DAQ/nanorc.git -b develop
+    if [[ "$use_very_latest_dunedaq_code" != "" ]]; then
+        git clone https://github.com/DUNE-DAQ/integrationtest.git -b develop
+        cd integrationtest ; pip install -U . ; cd ..
+    else
+        cd nanorc; git checkout f8e67e5c581; cd ..
+    fi
+    cd nanorc ; pip install -U . ; cd ..
+    dbt-build -j 20
+    dbt-workarea-env
 
-   ```
+    ```
 1. prepare a `daqconf.json` file, such as the one shown here.  This sample includes a _playback_ data file that is appropriate for the WIBEth data type.  (Please note the additional comments on this sample file that are included below!)
 
    ```JSON
