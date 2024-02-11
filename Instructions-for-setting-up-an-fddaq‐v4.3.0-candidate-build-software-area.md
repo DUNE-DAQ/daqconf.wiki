@@ -28,12 +28,12 @@ Here are the suggested steps:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest
-      dbt-create -b candidate nd-v4.3.0-c1 <work_dir>  # nd-v4.3.0-b1 for SL7/CS8
+      dbt-create -b candidate fd-v4.3.0-c1 <work_dir>  # fd-v4.3.0-b1 for SL7/CS8
       cd <work_dir>
       ```
-      N.B. If you just want to set up the candidate release without creating a local software area, you can use the following command"
+      N.B. If you just want to set up the candidate release without creating a local software area, you can use the following command:
       ```
-      dbt-setup-release -b candidate fd-v4.3.0-c1
+      dbt-setup-release -b candidate fd-v4.3.0-c1  # fd-v4.3.0-b1 for SL7/CS8
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
 1. add any desired repositories to the /sourcecode area. An example is provided here.
