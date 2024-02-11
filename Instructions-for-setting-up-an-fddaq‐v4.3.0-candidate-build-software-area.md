@@ -1,4 +1,4 @@
-## Instructions for setting up a Far Detector software area based on the current candidate build of the fddaq-v4.3.0 release
+## Instructions for setting up a Far Detector software area based on the latest candidate build of the fddaq-v4.3.0 release
 11-Feb-2024 - Work in progress (the steps below have been verified to work)
 
 Reference information:
