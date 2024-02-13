@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area for v4.x.y development based on a recent nightly build
-12-Feb-2024 - Work in progress (the steps below been verified to work)
+13-Feb-2024 - Work in progress (the steps below been verified to work)
 
 Reference information:
 * [![AL9 Spack Nightly Workflow](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-nightly-release-alma9.yml/badge.svg)](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-nightly-release-alma9.yml) [![Spack Nightly Workflow](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-nightly-release-sl7.yml/badge.svg)](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-nightly-release-sl7.yml)
@@ -30,7 +30,7 @@ Here are the suggested steps:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest
-      dbt-create -n NFD_PROD4_240212_A9 <work_dir>
+      dbt-create -n NFD_PROD4_240213_A9 <work_dir>  # NFD_PROD4_240213_C8 for SL7/CS8
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -72,13 +72,9 @@ Here are the suggested steps:
         fi
 
         ```
-1. setup the work area, possibly install the latest _nanorc_ version, and build the software
+1. setup the work area and build the software
     ```
     dbt-workarea-env
-    git clone https://github.com/DUNE-DAQ/nanorc.git -b v5.1.0
-    git clone https://github.com/DUNE-DAQ/integrationtest.git -b v1.10.0
-    cd nanorc ; pip install -U . ; cd ..
-    cd integrationtest ; pip install -U . ; cd ..
     dbt-build -j 20
     dbt-workarea-env
 
