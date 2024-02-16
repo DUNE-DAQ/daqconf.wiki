@@ -1,7 +1,7 @@
 ## Instructions for setting up a Far Detector software area based on the latest candidate build of the fddaq-v4.3.0 release
 16-Feb-2024 - Work in progress (the steps below have been verified to work)
 
-_**These instructions currently start with release candidate 1 and include changes that are being prepared for release candidate 2.**_
+_**These instructions have been updated to use release candidate 2.**_
 
 Reference information:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -30,12 +30,12 @@ Here are the suggested steps:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest
-      dbt-create -b candidate fd-v4.3.0-c1 <work_dir>  # fd-v4.3.0-b1 for SL7/CS8
+      dbt-create -b candidate fddaq-v4.3.0-rc2-a9  <work_dir>  # fddaq-v4.3.0-rc2-c8 for SL7/CS8
       cd <work_dir>
       ```
       N.B. If you just want to set up the candidate release without creating a local software area, you can use the following command:
       ```
-      dbt-setup-release -b candidate fd-v4.3.0-c1  # fd-v4.3.0-b1 for SL7/CS8
+      dbt-setup-release -b candidate fddaq-v4.3.0-rc2-a9  # fddaq-v4.3.0-rc2-c8 for SL7/CS8
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
 1. add any desired repositories to the /sourcecode area. An example is provided here.
@@ -53,19 +53,13 @@ Here are the suggested steps:
         else
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b v2.2.0
-            git clone https://github.com/DUNE-DAQ/daqconf.git -b v7.2.1
-            git clone https://github.com/DUNE-DAQ/trgtools.git -b v1.0.1
-            git clone https://github.com/DUNE-DAQ/ctbmodules.git -b v2.1.0
-            git clone https://github.com/DUNE-DAQ/dpdklibs.git -b v1.2.1
             cd ..
         fi
 
         ```
-1. setup the work area, install a new verson of _nanorc_ and build the software
+1. setup the work area and build the software
     ```
     dbt-workarea-env
-    git clone https://github.com/DUNE-DAQ/nanorc.git -b v5.1.2
-    cd nanorc ; pip install -U . ; cd ..
     dbt-build -j 20
     dbt-workarea-env
 
