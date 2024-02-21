@@ -57,7 +57,7 @@ Here are the suggested steps:
             git clone https://github.com/DUNE-DAQ/fddaqconf.git -b prep-release/fddaq-v4.3.0
             git clone https://github.com/DUNE-DAQ/dpdklibs.git -b prep-release/fddaq-v4.3.0
             git clone https://github.com/DUNE-DAQ/rawdatautils.git -b prep-release/fddaq-v4.3.0
-            git clone https://github.com/DUNE-DAQ/wibmod.git -b johnfreeman/issue43_fix_workarea_build
+            git clone https://github.com/DUNE-DAQ/wibmod.git -b prep-release/fddaq-v4.3.0
             cd ..
         fi
 
