@@ -53,7 +53,7 @@ Here are the suggested steps:
         else
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b v2.2.0
-            git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b v7.2.1
+            git clone https://github.com/DUNE-DAQ/daqconf.git -b v7.2.1
             git clone https://github.com/DUNE-DAQ/fddaqconf.git -b prep-release/fddaq-v4.3.0
             git clone https://github.com/DUNE-DAQ/dpdklibs.git -b prep-release/fddaq-v4.3.0
             git clone https://github.com/DUNE-DAQ/rawdatautils.git -b prep-release/fddaq-v4.3.0
