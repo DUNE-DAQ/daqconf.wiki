@@ -1,7 +1,7 @@
 ## Instructions for setting up a Far Detector software area based on the latest candidate build of the fddaq-v4.3.0 release
-16-Feb-2024 - Work in progress (the steps below have been verified to work)
+21-Feb-2024 - Work in progress (the steps below have been verified to work)
 
-_**These instructions have been updated to use release candidate 2.**_
+_**These instructions have been updated to use additional changes on top of release candidate 2.**_
 
 Reference information:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -53,13 +53,20 @@ Here are the suggested steps:
         else
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b v2.2.0
+            git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b v7.2.1
+            git clone https://github.com/DUNE-DAQ/fddaqconf.git -b prep-release/fddaq-v4.3.0
+            git clone https://github.com/DUNE-DAQ/dpdklibs.git -b prep-release/fddaq-v4.3.0
+            git clone https://github.com/DUNE-DAQ/rawdatautils.git -b prep-release/fddaq-v4.3.0
+            git clone https://github.com/DUNE-DAQ/wibmod.git -b johnfreeman/issue43_fix_workarea_build
             cd ..
         fi
 
         ```
-1. setup the work area and build the software
+1. setup the work area, install a updated version of nanorc, and build the software
     ```
     dbt-workarea-env
+    git clone https://github.com/DUNE-DAQ/nanorc.git -b prep-release/fddaq-v4.3.0
+    cd nanorc ; pip install -U . ; cd ..
     dbt-build -j 20
     dbt-workarea-env
 
