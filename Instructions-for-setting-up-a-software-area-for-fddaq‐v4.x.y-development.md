@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area for v4.x.y development based on a recent nightly build
-21-Feb-2024 - Work in progress (the steps below been verified to work)
+22-Feb-2024 - Work in progress (the steps below been verified to work)
 
 Reference information:
 * [![AL9 Spack Nightly Workflow](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-nightly-release-alma9.yml/badge.svg)](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-nightly-release-alma9.yml) [![Spack Nightly Workflow](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-nightly-release-sl7.yml/badge.svg)](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-nightly-release-sl7.yml)
@@ -30,7 +30,7 @@ Here are the suggested steps:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest
-      dbt-create -n NFD_PROD4_240221_A9 <work_dir>  # NFD_PROD4_240221_C8 for SL7/CS8
+      dbt-create -n NFD_PROD4_240222_A9 <work_dir>  # NFD_PROD4_240222_C8 for SL7/CS8
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -63,18 +63,10 @@ Here are the suggested steps:
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b production/v4
             git clone https://github.com/DUNE-DAQ/fddaqconf.git -b production/v4
             if [[ "$use_recent_verified_dunedaq_code" != "" ]]; then
-                cd daqconf ; git checkout c06d1d50e5; cd ..
-                cd daqsystemtest ; git checkout 7c027ffdd; cd ..
-                cd dfmodules ; git checkout 568ed2159d; cd ..
-                cd fddaqconf ; git checkout fc374ec415; cd ..
-            fi            
-            if [[ "$use_very_latest_dunedaq_code" != "" ]]; then
-                git clone https://github.com/DUNE-DAQ/trgdataformats.git -b production/v4
-                git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b production/v4
-                git clone https://github.com/DUNE-DAQ/fdreadoutmodules.git -b production/v4
-                git clone https://github.com/DUNE-DAQ/readoutlibs.git -b production/v4
-                git clone https://github.com/DUNE-DAQ/readoutmodules.git -b production/v4
-                git clone https://github.com/DUNE-DAQ/tpgtools.git -b production/v4
+                cd daqconf ; git checkout e045b114f9; cd ..
+                cd daqsystemtest ; git checkout 5f722886cd4; cd ..
+                cd dfmodules ; git checkout ae4c31d2f72; cd ..
+                cd fddaqconf ; git checkout fbebc3cab6; cd ..
             fi
             cd ..
         fi
