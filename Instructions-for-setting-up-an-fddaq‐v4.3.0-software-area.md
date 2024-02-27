@@ -1,7 +1,5 @@
-## Instructions for setting up a Far Detector software area based on the latest candidate build of the fddaq-v4.3.0 release
-22-Feb-2024 - Work in progress (the steps below have been verified to work)
-
-_**These instructions have been updated to use release candidate 3.**_
+## Instructions for setting up a Far Detector software area based on the fddaq-v4.3.0 release
+27-Feb-2024 - Work in progress (the steps below have been verified to work)
 
 Reference information:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -15,7 +13,7 @@ Reference information:
 
 Here are the suggested steps:
 
-1. create a new software area based on the latest release candidate build (see step 1.iv for the exact `dbt-create` command to use)
+1. create a new software area based on the release build (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
    1. If you are using one of the _np04daq_ computers, and need to clone packages, add the following lines to your .gitconfig file (once you do this, there will be no need to activate the web proxy each time you log in, and this means that you won't forget to disable it...):
@@ -30,12 +28,12 @@ Here are the suggested steps:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest
-      dbt-create -b candidate fddaq-v4.3.0-rc3-a9  <work_dir>  # fddaq-v4.3.0-rc3-c8 for SL7/CS8
+      dbt-create -b candidate fddaq-v4.3.0-a9  <work_dir>  # fddaq-v4.3.0-c8 for SL7/CS8
       cd <work_dir>
       ```
       N.B. If you just want to set up the candidate release without creating a local software area, you can use the following command:
       ```
-      dbt-setup-release -b candidate fddaq-v4.3.0-rc3-a9  # fddaq-v4.3.0-rc3-c8 for SL7/CS8
+      dbt-setup-release -b candidate fddaq-v4.3.0-a9  # fddaq-v4.3.0-c8 for SL7/CS8
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
 1. add any desired repositories to the /sourcecode area. An example is provided here.
