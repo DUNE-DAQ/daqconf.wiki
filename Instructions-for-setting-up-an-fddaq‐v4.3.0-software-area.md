@@ -50,7 +50,7 @@ Here are the suggested steps:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b v2.2.0
+            git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b dunedaq-v4.4.0
             cd ..
         fi
 
