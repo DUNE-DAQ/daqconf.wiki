@@ -67,6 +67,7 @@ Here are the suggested steps:
                 git clone https://github.com/DUNE-DAQ/readoutmodules.git -b production/v4
                 git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b production/v4
                 git clone https://github.com/DUNE-DAQ/fdreadoutmodules.git -b production/v4
+                git clone https://github.com/DUNE-DAQ/trigger.git -b production/v4
             else
                 cd daqconf ; git checkout 0a4c59dc802; cd ..
                 cd daqsystemtest ; git checkout 5f722886cd4; cd ..
