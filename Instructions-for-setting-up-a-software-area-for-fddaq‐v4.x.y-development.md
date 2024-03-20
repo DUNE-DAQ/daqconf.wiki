@@ -93,7 +93,8 @@ Here are the suggested steps:
        "data_rate_slowdown_factor": 1
      },
      "detector": {
-       "clock_speed_hz": 62500000
+       "clock_speed_hz": 62500000,
+       "offline_data_stream": "cosmics"
      },
      "readout": {
        "use_fake_cards": true,
@@ -198,8 +199,8 @@ Here are the suggested steps:
    ```
    fddaqconf_gen -c ./daqconf.json --detector-readout-map-file ./my_dro_map.json my_test_config
    ```
-1. `nanorc --partition-number <num> <config name> <partition name> boot conf start_run <run number> wait 60 stop_run scrap terminate`
-   * e.g. `nanorc --partition-number 2 my_test_config ${USER}-test boot conf start_run 111 wait 60 stop_run scrap terminate`
+1. `nanorc --partition-number <num> <config name> <partition name> boot conf start_run --run-type TEST <run number> wait 60 stop_run scrap terminate`
+   * e.g. `nanorc --partition-number 2 my_test_config ${USER}-test boot conf start_run --run-type TEST 111 wait 60 stop_run scrap terminate`
    * or, you can simply invoke `nanorc --partition-number 2 my_test_config ${USER}-test` by itself and input the commands individually
 
 1. When you return to working with the software area after logging out, the steps that you'll need to redo are the following:
