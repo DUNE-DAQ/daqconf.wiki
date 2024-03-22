@@ -62,7 +62,13 @@ Here are the suggested steps:
             git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b production/v4
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b production/v4
             git clone https://github.com/DUNE-DAQ/fddaqconf.git -b production/v4
-            if [[ "$use_very_latest_dunedaq_code" == "" ]]; then
+            if [[ "$use_very_latest_dunedaq_code" != "" ]]; then
+                git clone https://github.com/DUNE-DAQ/readoutlibs.git -b production/v4
+                git clone https://github.com/DUNE-DAQ/readoutmodules.git -b production/v4
+                git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b production/v4
+                git clone https://github.com/DUNE-DAQ/fdreadoutmodules.git -b production/v4
+                git clone https://github.com/DUNE-DAQ/tpgtools.git -b production/v4
+            else
                 cd daqconf ; git checkout e881d7ba5ad; cd ..
                 cd daqsystemtest ; git checkout 5f722886cd4; cd ..
                 cd dfmodules ; git checkout 7b0556e4ba; cd ..
