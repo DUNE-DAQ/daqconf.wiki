@@ -30,7 +30,7 @@ Here are the suggested steps:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest
-      dbt-create -n NFD_PROD4_240326_A9 <work_dir>  # NFD_PROD4_240326_C8 for SL7/CS8
+      dbt-create -n NFD_PROD4_240327_A9 <work_dir>  # NFD_PROD4_240327_C8 for SL7/CS8
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -63,28 +63,13 @@ Here are the suggested steps:
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b production/v4
             git clone https://github.com/DUNE-DAQ/fddaqconf.git -b production/v4
             if [[ "$use_very_latest_dunedaq_code" != "" ]]; then
-                git clone https://github.com/DUNE-DAQ/daqdataformats.git -b production/v4
-                git clone https://github.com/DUNE-DAQ/listrev.git -b production/v4
-                git clone https://github.com/DUNE-DAQ/readoutlibs.git -b production/v4
-                git clone https://github.com/DUNE-DAQ/readoutmodules.git -b production/v4
-                git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b production/v4
-                git clone https://github.com/DUNE-DAQ/fdreadoutmodules.git -b production/v4
                 git clone https://github.com/DUNE-DAQ/timing.git -b production/v4
                 git clone https://github.com/DUNE-DAQ/timinglibs.git -b production/v4
-                git clone https://github.com/DUNE-DAQ/trgdataformats.git -b production/v4
-                git clone https://github.com/DUNE-DAQ/trgtools.git -b production/v4
-                git clone https://github.com/DUNE-DAQ/tpgtools.git -b production/v4
-                git clone https://github.com/DUNE-DAQ/trigger.git -b production/v4
-                git clone https://github.com/DUNE-DAQ/triggeralgs.git -b production/v4
-                git clone https://github.com/DUNE-DAQ/ctbmodules.git -b production/v4
-                git clone https://github.com/DUNE-DAQ/hdf5libs.git -b production/v4
-                git clone https://github.com/DUNE-DAQ/dfmessages.git -b production/v4
-                git clone https://github.com/DUNE-DAQ/rawdatautils.git -b production/v4
             else
-                cd daqconf ; git checkout 07e56418ad; cd ..
+                cd daqconf ; git checkout e9fdb9e1ec; cd ..
                 cd daqsystemtest ; git checkout 5f722886cd4; cd ..
                 cd dfmodules ; git checkout 7b0556e4ba; cd ..
-                cd fddaqconf ; git checkout 25fe5abb9f; cd ..
+                cd fddaqconf ; git checkout e165fe9e9a; cd ..
             fi
             cd ..
         fi
