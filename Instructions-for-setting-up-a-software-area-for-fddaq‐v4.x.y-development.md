@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area for v4.x.y development based on a recent nightly build
-26-Mar-2024 - Work in progress (the steps below been verified to work)
+27-Mar-2024 - Work in progress (the steps below been verified to work)
 
 Reference information:
 * [![AL9 Spack Nightly Workflow](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-v4-release-alma9.yml/badge.svg)](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-v4-release-alma9.yml) [![Spack Nightly Workflow](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-v4-release-sl7.yml/badge.svg)](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-v4-release-sl7.yml)
@@ -93,6 +93,10 @@ Here are the suggested steps:
 1. setup the work area and build the software
     ```
     dbt-workarea-env
+    if [[ "$use_very_latest_dunedaq_code" != "" ]]; then
+        git clone https://github.com/DUNE-DAQ/nanorc.git -b production/v4
+        cd nanorc ; pip install -U . ; cd ..
+    fi
     dbt-build -j 20
     dbt-workarea-env
 
