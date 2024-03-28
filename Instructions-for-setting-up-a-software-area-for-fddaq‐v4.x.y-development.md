@@ -119,8 +119,8 @@ Here are the suggested steps:
        "default_data_file": "asset://?label=WIBEth&subsystem=readout"
      },
      "trigger": {
-       "trigger_window_before_ticks": 1000,
-       "trigger_window_after_ticks": 1000
+       "ttcm_input_map": [{'signal': 1, 'tc_type_name': 'kTiming',
+                           'time_before': 1000, 'time_after': 1000}]
      },
      "hsi": {
        "random_trigger_rate_hz": 1.0
@@ -153,8 +153,8 @@ Here are the suggested steps:
           "default_data_file": "asset://?label=WIBEth&subsystem=readout"
         },
         "trigger": {
-          "trigger_window_before_ticks": 1000,
-          "trigger_window_after_ticks": 1000
+          "ttcm_input_map": [{'signal': 1, 'tc_type_name': 'kTiming',
+                              'time_before': 1000, 'time_after': 1000}]
         },
         "hsi": {
           "random_trigger_rate_hz": 1.0
@@ -256,8 +256,8 @@ Here are the suggested steps:
           "tpg_algorithm": "SimpleThreshold"
         },
         "trigger": {
-          "trigger_window_before_ticks": 1000,
-          "trigger_window_after_ticks": 1000,
+          "ttcm_input_map": [{'signal': 1, 'tc_type_name': 'kTiming',
+                              'time_before': 1000, 'time_after': 1000}]
           "trigger_activity_plugin": ["TriggerActivityMakerPrescalePlugin"],
           "trigger_activity_config": [ {"prescale": 25} ],
           "trigger_candidate_plugin": ["TriggerCandidateMakerPrescalePlugin"],
@@ -446,8 +446,8 @@ Here are the suggested steps:
           "tpg_algorithm": "SimpleThreshold"
         },
         "trigger": {
-          "trigger_window_before_ticks": 1000,
-          "trigger_window_after_ticks": 1000,
+          "ttcm_input_map": [{'signal': 1, 'tc_type_name': 'kTiming',
+                              'time_before': 1000, 'time_after': 1000}]
           "trigger_activity_plugin": ["TriggerActivityMakerPrescalePlugin"],
           "trigger_activity_config": [ {"prescale": 25} ],
           "trigger_candidate_plugin": ["TriggerCandidateMakerPrescalePlugin"],
@@ -506,8 +506,8 @@ Here are the suggested steps:
           "default_data_file": "asset://?label=WIBEth&subsystem=readout"
         },
         "trigger": {
-          "trigger_window_before_ticks": 1000,
-          "trigger_window_after_ticks": 1000
+          "ttcm_input_map": [{'signal': 1, 'tc_type_name': 'kTiming',
+                              'time_before': 1000, 'time_after': 1000}]
         },
         "dataflow": {
             "apps":
@@ -564,8 +564,8 @@ Here are the suggested steps:
           ]
         },
         "trigger": {
-          "trigger_window_before_ticks": 1000,
-          "trigger_window_after_ticks": 1000
+          "ttcm_input_map": [{'signal': 1, 'tc_type_name': 'kTiming',
+                              'time_before': 1000, 'time_after': 1000}]
         },
         "hsi": {
           "random_trigger_rate_hz": 1.0
@@ -612,8 +612,8 @@ Here are the suggested steps:
           "trigger_activity_config": [ {"prescale": 1000} ],
           "trigger_candidate_plugin": ["TriggerCandidateMakerPrescalePlugin"],
           "trigger_candidate_config": [ {"prescale": 100} ],
-          "trigger_window_before_ticks": 1000,
-          "trigger_window_after_ticks": 1000
+          "ttcm_input_map": [{'signal': 1, 'tc_type_name': 'kTiming',
+                              'time_before': 1000, 'time_after': 1000}]
         },
         "hsi": {
           "random_trigger_rate_hz": 1.0
@@ -693,8 +693,8 @@ Here are the suggested steps:
           "default_data_file": "asset://?checksum=759e5351436bead208cf4963932d6327"
         },
         "trigger": {
-          "trigger_window_before_ticks": 1000,
-          "trigger_window_after_ticks": 1000
+          "ttcm_input_map": [{'signal': 1, 'tc_type_name': 'kTiming',
+                              'time_before': 1000, 'time_after': 1000}]
         },
         "hsi": {
           "random_trigger_rate_hz": 1.0
