@@ -79,7 +79,7 @@ Here are the suggested steps:
                 cd daqconf ; git checkout 1b5b2652cc26; cd ..
                 cd daqsystemtest ; git checkout 5f722886cd4; cd ..
                 cd dfmodules ; git checkout 6f8528eac28; cd ..
-                cd fddaqconf ; git checkout 16063df1f1; cd ..
+                cd fddaqconf ; git checkout e165fe9e9a2b; cd ..
             fi
             cd ..
         fi
