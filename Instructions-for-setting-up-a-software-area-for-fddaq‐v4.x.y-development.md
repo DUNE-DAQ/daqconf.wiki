@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area for v4.x.y development based on a recent nightly build
-27-Mar-2024 - Work in progress (the steps below been verified to work)
+28-Mar-2024 - Work in progress (the steps below been verified to work)
 
 Reference information:
 * [![AL9 Spack Nightly Workflow](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-v4-release-alma9.yml/badge.svg)](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-v4-release-alma9.yml) [![Spack Nightly Workflow](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-v4-release-sl7.yml/badge.svg)](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-v4-release-sl7.yml)
@@ -30,7 +30,7 @@ Here are the suggested steps:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest
-      dbt-create -n NFD_PROD4_240327_A9 <work_dir>  # NFD_PROD4_240327_C8 for SL7/CS8
+      dbt-create -n NFD_PROD4_240328_A9 <work_dir>  # NFD_PROD4_240328_C8 for SL7/CS8
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -63,18 +63,21 @@ Here are the suggested steps:
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b production/v4
             git clone https://github.com/DUNE-DAQ/fddaqconf.git -b production/v4
             if [[ "$use_very_latest_dunedaq_code" != "" ]]; then
-                git clone https://github.com/DUNE-DAQ/timing.git -b production/v4
+                git clone https://github.com/DUNE-DAQ/readoutlibs.git -b production/v4
+                git clone https://github.com/DUNE-DAQ/readoutmodules.git -b production/v4
+                git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b production/v4
+                git clone https://github.com/DUNE-DAQ/fdreadoutmodules.git -b production/v4
                 git clone https://github.com/DUNE-DAQ/timinglibs.git -b production/v4
+                git clone https://github.com/DUNE-DAQ/timing.git -b production/v4
+                git clone https://github.com/DUNE-DAQ/trgdataformats.git -b production/v4
                 git clone https://github.com/DUNE-DAQ/trigger.git -b production/v4
                 git clone https://github.com/DUNE-DAQ/triggeralgs.git -b production/v4
-                git clone https://github.com/DUNE-DAQ/trgdataformats.git -b production/v4
-                git clone https://github.com/DUNE-DAQ/daqdataformats.git -b production/v4
-                git clone https://github.com/DUNE-DAQ/hdf5libs.git -b production/v4
+                git clone https://github.com/DUNE-DAQ/dpdklibs.git -b production/v4
             else
-                cd daqconf ; git checkout e9fdb9e1ec; cd ..
+                cd daqconf ; git checkout 1b5b2652cc26; cd ..
                 cd daqsystemtest ; git checkout 5f722886cd4; cd ..
-                cd dfmodules ; git checkout 7b0556e4ba; cd ..
-                cd fddaqconf ; git checkout e165fe9e9a; cd ..
+                cd dfmodules ; git checkout 6f8528eac28; cd ..
+                cd fddaqconf ; git checkout 16063df1f1; cd ..
             fi
             cd ..
         fi
@@ -83,10 +86,11 @@ Here are the suggested steps:
 1. setup the work area and build the software
     ```
     dbt-workarea-env
-    if [[ "$use_very_latest_dunedaq_code" != "" ]]; then
-        git clone https://github.com/DUNE-DAQ/nanorc.git -b production/v4
-        cd nanorc ; pip install -U . ; cd ..
+    git clone https://github.com/DUNE-DAQ/nanorc.git -b production/v4
+    if [[ "$use_very_latest_dunedaq_code" == "" ]]; then
+        cd nanorc; git checkout 4bfc087969; cd ..
     fi
+    cd nanorc ; pip install -U . ; cd ..
     dbt-build -j 20
     dbt-workarea-env
 
