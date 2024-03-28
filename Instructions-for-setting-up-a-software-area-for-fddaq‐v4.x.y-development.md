@@ -73,6 +73,8 @@ Here are the suggested steps:
                 git clone https://github.com/DUNE-DAQ/trigger.git -b production/v4
                 git clone https://github.com/DUNE-DAQ/triggeralgs.git -b production/v4
                 git clone https://github.com/DUNE-DAQ/dpdklibs.git -b production/v4
+                git clone https://github.com/DUNE-DAQ/hdf5libs.git -b production/v4
+                git clone https://github.com/DUNE-DAQ/rawdatautils.git -b production/v4
             else
                 cd daqconf ; git checkout 1b5b2652cc26; cd ..
                 cd daqsystemtest ; git checkout 5f722886cd4; cd ..
