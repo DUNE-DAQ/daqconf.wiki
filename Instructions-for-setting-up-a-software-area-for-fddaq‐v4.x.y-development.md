@@ -257,7 +257,7 @@ Here are the suggested steps:
         },
         "trigger": {
           "ttcm_input_map": [{"signal": 1, "tc_type_name": "kTiming",
-                              "time_before": 1000, "time_after": 1000}]
+                              "time_before": 1000, "time_after": 1000}],
           "trigger_activity_plugin": ["TriggerActivityMakerPrescalePlugin"],
           "trigger_activity_config": [ {"prescale": 25} ],
           "trigger_candidate_plugin": ["TriggerCandidateMakerPrescalePlugin"],
@@ -447,7 +447,7 @@ Here are the suggested steps:
         },
         "trigger": {
           "ttcm_input_map": [{"signal": 1, "tc_type_name": "kTiming",
-                              "time_before": 1000, "time_after": 1000}]
+                              "time_before": 1000, "time_after": 1000}],
           "trigger_activity_plugin": ["TriggerActivityMakerPrescalePlugin"],
           "trigger_activity_config": [ {"prescale": 25} ],
           "trigger_candidate_plugin": ["TriggerCandidateMakerPrescalePlugin"],
