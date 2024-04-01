@@ -75,11 +75,6 @@ Here are the suggested steps:
 1. setup the work area and build the software
     ```
     dbt-workarea-env
-    git clone https://github.com/DUNE-DAQ/nanorc.git -b production/v4
-    if [[ "$use_very_latest_dunedaq_code" == "" ]]; then
-        cd nanorc; git checkout cbf3de8537f; cd ..
-    fi
-    cd nanorc ; pip install -U . ; cd ..
     dbt-build -j 20
     dbt-workarea-env
 
