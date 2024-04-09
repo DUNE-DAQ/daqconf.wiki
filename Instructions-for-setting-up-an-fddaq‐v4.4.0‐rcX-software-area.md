@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area based on the latest fddaq-v4.4.0 candidate release
-08-Apr-2024 - Work in progress (the steps below been verified to work)
+09-Apr-2024 - Work in progress (the steps below been verified to work)
 
 Reference information:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -53,6 +53,8 @@ Here are the suggested steps:
             git clone https://github.com/DUNE-DAQ/trigger.git -b prep-release/fddaq-v4.4.0
             git clone https://github.com/DUNE-DAQ/triggeralgs.git -b prep-release/fddaq-v4.4.0
             git clone https://github.com/DUNE-DAQ/trgtools.git -b prep-release/fddaq-v4.4.0
+            git clone https://github.com/DUNE-DAQ/timing.git -b prep-release/fddaq-v4.4.0
+            git clone https://github.com/DUNE-DAQ/timinglibs.git -b prep-release/fddaq-v4.4.0
             git clone https://github.com/DUNE-DAQ/rawdatautils.git -b prep-release/fddaq-v4.4.0
             cd ..
         fi
@@ -61,6 +63,8 @@ Here are the suggested steps:
 1. setup the work area and build the software
     ```
     dbt-workarea-env
+    git clone https://github.com/DUNE-DAQ/triggeralgs.git -b v5.2.4
+    cd nanorc ; pip install -U . ; cd ..
     dbt-build -j 20
     dbt-workarea-env
 
