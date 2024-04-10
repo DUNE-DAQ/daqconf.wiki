@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area based on the latest fddaq-v4.4.0 candidate release
-09-Apr-2024 - Work in progress (the steps below been verified to work)
+10-Apr-2024 - Work in progress (the steps below been verified to work)
 
 Reference information:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -56,6 +56,11 @@ Here are the suggested steps:
             git clone https://github.com/DUNE-DAQ/timing.git -b prep-release/fddaq-v4.4.0
             git clone https://github.com/DUNE-DAQ/timinglibs.git -b prep-release/fddaq-v4.4.0
             git clone https://github.com/DUNE-DAQ/rawdatautils.git -b prep-release/fddaq-v4.4.0
+            git clone https://github.com/DUNE-DAQ/logging.git -b prep-release/fddaq-v4.4.0
+            git clone https://github.com/DUNE-DAQ/daqconf.git -b prep-release/fddaq-v4.4.0
+            git clone https://github.com/DUNE-DAQ/fddaqconf.git -b prep-release/fddaq-v4.4.0
+            #git clone https://github.com/DUNE-DAQ/daphnemodules.git -b prep-release/fddaq-v4.4.0
+            #git clone https://github.com/DUNE-DAQ/cibmodules.git -b prep-release/fddaq-v4.4.0
             cd ..
         fi
 
