@@ -54,7 +54,7 @@ Here are the suggested steps:
             git clone https://github.com/DUNE-DAQ/triggeralgs.git -b prep-release/fddaq-v4.4.0
             git clone https://github.com/DUNE-DAQ/trgtools.git -b prep-release/fddaq-v4.4.0
             git clone https://github.com/DUNE-DAQ/timing.git -b prep-release/fddaq-v4.4.0
-            git clone https://github.com/DUNE-DAQ/timinglibs.git -b prep-release/fddaq-v4.4.0
+            git clone https://github.com/DUNE-DAQ/timinglibs.git -b v3.2.0
             git clone https://github.com/DUNE-DAQ/rawdatautils.git -b prep-release/fddaq-v4.4.0
             git clone https://github.com/DUNE-DAQ/logging.git -b prep-release/fddaq-v4.4.0
             git clone https://github.com/DUNE-DAQ/daqconf.git -b prep-release/fddaq-v4.4.0
