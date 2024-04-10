@@ -59,8 +59,9 @@ Here are the suggested steps:
             git clone https://github.com/DUNE-DAQ/logging.git -b prep-release/fddaq-v4.4.0
             git clone https://github.com/DUNE-DAQ/daqconf.git -b prep-release/fddaq-v4.4.0
             git clone https://github.com/DUNE-DAQ/fddaqconf.git -b prep-release/fddaq-v4.4.0
+            git clone https://github.com/DUNE-DAQ/cibmodules.git -b prep-release/fddaq-v4.4.0
+            git clone https://github.com/DUNE-DAQ/trgdataformats.git -b prep-release/fddaq-v4.4.0
             #git clone https://github.com/DUNE-DAQ/daphnemodules.git -b prep-release/fddaq-v4.4.0
-            #git clone https://github.com/DUNE-DAQ/cibmodules.git -b prep-release/fddaq-v4.4.0
             cd ..
         fi
 
