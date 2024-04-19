@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area based on the latest fddaq-v4.4.0 candidate release
-11-Apr-2024 - Work in progress (the steps below been verified to work)
+19-Apr-2024 - Work in progress (the steps below been verified to work)
 
 Reference information:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -28,9 +28,9 @@ Here are the suggested steps:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest
-      dbt-create -b candidate fddaq-v4.4.0-rc4-a9 <work_dir> # for AL9
-      #dbt-create -b candidate fddaq-v4.4.0-rc4-c8 <work_dir>  # for SL7/CS8
-      #dbt-setup-release -b candidate fddaq-v4.4.0-rc4-a9 or fddaq-v4.4.0-rc4-c8 to setup the release without creating a software area
+      dbt-create -b candidate fddaq-v4.4.0-rc5-a9 <work_dir> # for AL9
+      #dbt-create -b candidate fddaq-v4.4.0-rc5-c8 <work_dir>  # for SL7/CS8
+      #dbt-setup-release -b candidate fddaq-v4.4.0-rc5-a9 or fddaq-v4.4.0-rc5-c8 to setup the release without creating a software area
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
