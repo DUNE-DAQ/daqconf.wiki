@@ -207,7 +207,8 @@ Here are the suggested steps:
           "data_rate_slowdown_factor": 1
         },
         "detector": {
-          "clock_speed_hz": 62500000
+          "clock_speed_hz": 62500000,
+          "offline_data_stream": "cosmics"
         },
         "readout": {
           "use_fake_cards": true,
