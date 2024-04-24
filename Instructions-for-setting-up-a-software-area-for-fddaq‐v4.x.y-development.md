@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area for v4.x.y development based on a recent nightly build
-14-Apr-2024 - Work in progress (the steps below been verified to work)
+24-Apr-2024 - Work in progress (the steps below been verified to work)
 
 Reference information:
 * [![AL9 Spack Nightly Workflow](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-v4-release-alma9.yml/badge.svg)](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-v4-release-alma9.yml) [![Spack Nightly Workflow](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-v4-release-sl7.yml/badge.svg)](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-v4-release-sl7.yml)
@@ -30,7 +30,7 @@ Here are the suggested steps:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest
-      dbt-create -n NFD_PROD4_240414_A9 <work_dir>  # NFD_PROD4_240414_C8 for SL7/CS8
+      dbt-create -n NFD_PROD4_240424_A9 <work_dir>  # NFD_PROD4_240424_C8 for SL7/CS8
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -63,10 +63,10 @@ Here are the suggested steps:
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b production/v4
             git clone https://github.com/DUNE-DAQ/fddaqconf.git -b production/v4
             if [[ "$use_very_latest_dunedaq_code" == "" ]]; then
-                cd daqconf ; git checkout 81ebfd7974; cd ..
-                cd daqsystemtest ; git checkout a2d6fcb4f4; cd ..
-                cd dfmodules ; git checkout 6e15348ab2; cd ..
-                cd fddaqconf ; git checkout 16063df1f11; cd ..
+                cd daqconf ; git checkout 397b444b78; cd ..
+                cd daqsystemtest ; git checkout 695dfa94c56; cd ..
+                cd dfmodules ; git checkout bd61f366c; cd ..
+                cd fddaqconf ; git checkout 0575bb1ade; cd ..
             fi
             cd ..
         fi
@@ -226,7 +226,8 @@ Here are the suggested steps:
           "data_rate_slowdown_factor": 1
         },
         "detector": {
-          "clock_speed_hz": 62500000
+          "clock_speed_hz": 62500000,
+          "offline_data_stream": "cosmics"
         },
         "readout": {
           "use_fake_cards": true,
