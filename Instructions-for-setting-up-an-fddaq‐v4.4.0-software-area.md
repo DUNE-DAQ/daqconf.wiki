@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area based on the fddaq-v4.4.0 frozen release
-22-Apr-2024 - Work in progress (the steps below been verified to work)
+24-Apr-2024 - Work in progress (the steps below been verified to work)
 
 Reference information:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -48,7 +48,7 @@ Here are the suggested steps:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b v2.3.1
+            git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b fddaq-v4.4.0
             cd ..
         fi
 
