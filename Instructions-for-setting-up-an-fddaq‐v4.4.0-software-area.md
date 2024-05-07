@@ -13,7 +13,7 @@ Reference information:
 
 Here are the suggested steps:
 
-1. create a new software area based on the fddaq-v4.4.0 frozen release (see step 1.iv for the exact `dbt-create` command to use)
+1. create a new software area based on the release build (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
    1. If you are using one of the _np04daq_ computers, and need to clone packages, add the following lines to your .gitconfig file (once you do this, there will be no need to activate the web proxy each time you log in, and this means that you won't forget to disable it...):
