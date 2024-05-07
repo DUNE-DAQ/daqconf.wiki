@@ -46,7 +46,7 @@ Here are the suggested steps:
         else
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b fddaq-v4.4.0
-            git clone https://github.com/DUNE-DAQ/hdf5libs.git -b patch/fddaq-v4.4.0
+            git clone https://github.com/DUNE-DAQ/hdf5libs.git -b patch/fddaq-v4.4.x
             cd ..
         fi
 
