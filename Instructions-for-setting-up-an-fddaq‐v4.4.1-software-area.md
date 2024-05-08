@@ -48,7 +48,7 @@ Here are the suggested steps:
             git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b fddaq-v4.4.0
             git clone https://github.com/DUNE-DAQ/hdf5libs.git -b patch/fddaq-v4.4.x
             git clone https://github.com/DUNE-DAQ/rawdatautils.git -b patch/fddaq-v4.4.x
-            git clone https://github.com/DUNE-DAQ/sspmodules.git -b patch/fddaq-v4.4.x
+            #git clone https://github.com/DUNE-DAQ/sspmodules.git -b patch/fddaq-v4.4.x
             git clone https://github.com/DUNE-DAQ/wibmod.git -b patch/fddaq-v4.4.x
             cd ..
         fi
