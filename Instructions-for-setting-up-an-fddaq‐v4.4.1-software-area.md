@@ -46,10 +46,20 @@ Here are the suggested steps:
         else
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b fddaq-v4.4.0
+            #
             git clone https://github.com/DUNE-DAQ/hdf5libs.git -b patch/fddaq-v4.4.x
             git clone https://github.com/DUNE-DAQ/rawdatautils.git -b patch/fddaq-v4.4.x
             #git clone https://github.com/DUNE-DAQ/sspmodules.git -b patch/fddaq-v4.4.x
             git clone https://github.com/DUNE-DAQ/wibmod.git -b patch/fddaq-v4.4.x
+            #
+            git clone https://github.com/DUNE-DAQ/daqconf.git -b patch/fddaq-v4.4.x
+            git clone https://github.com/DUNE-DAQ/fddaqconf.git -b patch/fddaq-v4.4.x
+            git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b patch/fddaq-v4.4.x
+            git clone https://github.com/DUNE-DAQ/readoutlibs.git -b patch/fddaq-v4.4.x
+            git clone https://github.com/DUNE-DAQ/tpgtools.git -b patch/fddaq-v4.4.x
+            #
+            git clone https://github.com/DUNE-DAQ/fdreadoutmodules.git -b fddaq-v4.4.0
+            git clone https://github.com/DUNE-DAQ/readoutmodules.git -b coredaq-v4.5.0
             cd ..
         fi
 
