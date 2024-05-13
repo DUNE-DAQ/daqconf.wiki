@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area for work on the fddaq-v4.4.1 patch release
-08-May-2024 - Work in progress (the steps below been verified to work)
+12-May-2024 - Work in progress (the steps below been verified to work)
 
 Reference information:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -45,14 +45,14 @@ Here are the suggested steps:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b fddaq-v4.4.0
-            #
             git clone https://github.com/DUNE-DAQ/hdf5libs.git -b patch/fddaq-v4.4.x
             git clone https://github.com/DUNE-DAQ/rawdatautils.git -b patch/fddaq-v4.4.x
-            #git clone https://github.com/DUNE-DAQ/sspmodules.git -b patch/fddaq-v4.4.x
+            git clone https://github.com/DUNE-DAQ/sspmodules.git -b patch/fddaq-v4.4.x
             git clone https://github.com/DUNE-DAQ/wibmod.git -b patch/fddaq-v4.4.x
             #
             git clone https://github.com/DUNE-DAQ/daqconf.git -b patch/fddaq-v4.4.x
+            git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b patch/fddaq-v4.4.x
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b patch/fddaq-v4.4.x
             git clone https://github.com/DUNE-DAQ/fddaqconf.git -b patch/fddaq-v4.4.x
             git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b patch/fddaq-v4.4.x
             git clone https://github.com/DUNE-DAQ/readoutlibs.git -b patch/fddaq-v4.4.x
@@ -60,6 +60,9 @@ Here are the suggested steps:
             #
             git clone https://github.com/DUNE-DAQ/fdreadoutmodules.git -b fddaq-v4.4.0
             git clone https://github.com/DUNE-DAQ/readoutmodules.git -b coredaq-v4.5.0
+            #
+            git clone https://github.com/DUNE-DAQ/trgdataformats.git -b patch/fddaq-v4.4.x
+            git clone https://github.com/DUNE-DAQ/trgtools.git -b patch/fddaq-v4.4.x
             cd ..
         fi
 
@@ -67,6 +70,8 @@ Here are the suggested steps:
 1. setup the work area and build the software
     ```
     dbt-workarea-env
+    git clone https://github.com/DUNE-DAQ/nanorc.git -b patch/fddaq-v4.4.x
+    cd nanorc ; pip install -U . ; cd ..    
     dbt-build -j 20
     dbt-workarea-env
 
