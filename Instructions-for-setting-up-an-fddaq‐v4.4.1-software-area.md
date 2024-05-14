@@ -236,7 +236,7 @@ Here are the suggested steps:
           "generate_periodic_adc_pattern": true,
           "emulated_TP_rate_per_ch": 1,
           "enable_tpg": true,
-          "tpg_threshold": 500,
+          "tpg_threshold_default": 500,
           "tpg_algorithm": "SimpleThreshold"
         },
         "trigger": {
@@ -426,7 +426,7 @@ Here are the suggested steps:
           "generate_periodic_adc_pattern": true,
           "emulated_TP_rate_per_ch": 1,
           "enable_tpg": true,
-          "tpg_threshold": 500,
+          "tpg_threshold_default": 500,
           "tpg_algorithm": "SimpleThreshold"
         },
         "trigger": {
@@ -585,7 +585,7 @@ Here are the suggested steps:
         },
         "readout": {
           "enable_tpg": true,
-          "tpg_threshold": 500,
+          "tpg_threshold_default": 500,
           "use_fake_cards": true,
           "data_files": [
             {"detector_id": 3, "data_file": "asset://?label=DuneWIB&subsystem=readout"}
