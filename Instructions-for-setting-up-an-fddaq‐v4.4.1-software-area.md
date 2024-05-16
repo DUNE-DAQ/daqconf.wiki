@@ -57,10 +57,10 @@ Here are the suggested steps:
             git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b patch/fddaq-v4.4.x
             git clone https://github.com/DUNE-DAQ/readoutlibs.git -b patch/fddaq-v4.4.x
             git clone https://github.com/DUNE-DAQ/tpgtools.git -b patch/fddaq-v4.4.x
-            git clone https://github.com/DUNE-DAQ/fdreadoutmodules.git -b patch/fddaq-v4.4.x
             #
             git clone https://github.com/DUNE-DAQ/appfwk.git -b coredaq-v4.5.0
             git clone https://github.com/DUNE-DAQ/readoutmodules.git -b coredaq-v4.5.0
+            git clone https://github.com/DUNE-DAQ/fdreadoutmodules.git -b fddaq-v4.4.0
             #
             git clone https://github.com/DUNE-DAQ/trgdataformats.git -b patch/fddaq-v4.4.x
             git clone https://github.com/DUNE-DAQ/trgtools.git -b patch/fddaq-v4.4.x
