@@ -1,8 +1,6 @@
 ## Instructions for setting up a Far Detector software area for work on the fddaq-v4.4.1 patch release
 20-May-2024 - Work in progress (the steps below been verified to work)
 
-&#x1F534; These instructions will be updated soon to make use of the official release build...
-
 Reference information:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
 * suggested Spack commands to learn about the characteristics of an existing software area are available [here](https://dune-daq-sw.readthedocs.io/en/v4.1.1/packages/daq-buildtools/#finding-info-on-your-work-area)
