@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area for work on the fddaq-v4.4.1 patch release
-16-May-2024 - Work in progress (the steps below been verified to work)
+20-May-2024 - Work in progress (the steps below been verified to work)
 
 &#x1F534; These instructions will be updated soon to make use of the official release build...
 
@@ -14,7 +14,7 @@ Reference information:
 
 Here are the suggested steps:
 
-1. create a new software area based on the fddaq-v4.4.0 frozen release (see step 1.iv for the exact `dbt-create` command to use)
+1. create a new software area based on the release build (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
    1. If you are using one of the _np04daq_ computers, and need to clone packages, add the following lines to your .gitconfig file (once you do this, there will be no need to activate the web proxy each time you log in, and this means that you won't forget to disable it...):
@@ -28,8 +28,10 @@ Here are the suggested steps:
       ```
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-      setup_dbt fddaq-v4.4.0
-      dbt-create fddaq-v4.4.0-a9 <work_dir>  # fddaq-v4.4.0-c8 for SL7/CS8
+      setup_dbt fddaq-v4.4.1
+      dbt-create fddaq-v4.4.1-a9 <work_dir> # for AL9
+      #dbt-create fddaq-v4.4.1-c8 <work_dir>  # for SL7/CS8
+      #dbt-setup-release fddaq-v4.4.1-a9 or fddaq-v4.4.1-c8 to setup the release without creating a software area
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -47,30 +49,7 @@ Here are the suggested steps:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/hdf5libs.git -b patch/fddaq-v4.4.x
-            git clone https://github.com/DUNE-DAQ/rawdatautils.git -b patch/fddaq-v4.4.x
-            git clone https://github.com/DUNE-DAQ/sspmodules.git -b patch/fddaq-v4.4.x
-            git clone https://github.com/DUNE-DAQ/wibmod.git -b patch/fddaq-v4.4.x
-            #
-            git clone https://github.com/DUNE-DAQ/daqconf.git -b patch/fddaq-v4.4.x
-            git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b patch/fddaq-v4.4.x
-            git clone https://github.com/DUNE-DAQ/dfmodules.git -b patch/fddaq-v4.4.x
-            git clone https://github.com/DUNE-DAQ/fddaqconf.git -b patch/fddaq-v4.4.x
-            git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b patch/fddaq-v4.4.x
-            git clone https://github.com/DUNE-DAQ/readoutlibs.git -b patch/fddaq-v4.4.x
-            git clone https://github.com/DUNE-DAQ/tpgtools.git -b patch/fddaq-v4.4.x
-            #
-            git clone https://github.com/DUNE-DAQ/appfwk.git -b coredaq-v4.5.0
-            git clone https://github.com/DUNE-DAQ/readoutmodules.git -b coredaq-v4.5.0
-            git clone https://github.com/DUNE-DAQ/fdreadoutmodules.git -b fddaq-v4.4.0
-            #
-            git clone https://github.com/DUNE-DAQ/trgdataformats.git -b patch/fddaq-v4.4.x
-            git clone https://github.com/DUNE-DAQ/trgtools.git -b patch/fddaq-v4.4.x
-            #
-            git clone https://github.com/DUNE-DAQ/trigger.git -b patch/fddaq-v4.4.x
-            git clone https://github.com/DUNE-DAQ/triggeralgs.git -b patch/fddaq-v4.4.x
-            #
-            git clone https://github.com/DUNE-DAQ/fddetdataformats.git -b patch/fddaq-v4.4.x
+            git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b fddaq-v4.4.1
             cd ..
         fi
 
@@ -78,8 +57,6 @@ Here are the suggested steps:
 1. setup the work area and build the software
     ```
     dbt-workarea-env
-    git clone https://github.com/DUNE-DAQ/nanorc.git -b patch/fddaq-v4.4.x
-    cd nanorc ; pip install -U . ; cd ..    
     dbt-build -j 20
     dbt-workarea-env
 
