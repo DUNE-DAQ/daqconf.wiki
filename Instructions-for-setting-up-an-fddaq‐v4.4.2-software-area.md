@@ -47,6 +47,7 @@ Here are the suggested steps:
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b patch/fddaq-v4.4.x
             git clone https://github.com/DUNE-DAQ/daphnemodules.git -b patch/fddaq-v4.4.x
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b patch/fddaq-v4.4.x
             cd ..
         fi
 
