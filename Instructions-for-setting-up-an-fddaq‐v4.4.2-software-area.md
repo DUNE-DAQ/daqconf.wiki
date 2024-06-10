@@ -26,7 +26,7 @@ Here are the suggested steps:
       ```
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-      setup_dbt fddaq-v4.4.2
+      setup_dbt fddaq-v4.4.1
       dbt-create fddaq-v4.4.2-a9 <work_dir> # for AL9
       #dbt-create fddaq-v4.4.2-c8 <work_dir>  # for SL7/CS8
       #dbt-setup-release fddaq-v4.4.2-a9 or fddaq-v4.4.2-c8 to setup the release without creating a software area
