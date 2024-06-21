@@ -105,7 +105,7 @@ drunc-unified-shell file://sourcecode/drunc/data/process-manager-no-kafka.json
 This sets up `drunc`'s unified shell. 
 
 #### Boot
-You can now boot the test session in the same terminal using
+You can now boot `test-session` in the same terminal using
 ```
 boot test/config/test-session.data.xml test-session
 ```
