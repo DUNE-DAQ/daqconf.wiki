@@ -87,34 +87,35 @@ Reference links:
    dbt-workarea-env  # if needed
    ```
 
-### Running the `test-session` example configuration from `appmodel`   <===  To be updated for drunc
+### Running the `test-session` example configuration from `appmodel`
+#### Configuration
+We use a configuration coming from the `drunc/data` directory to start up the `process_manager`. The choices for the test configuration include
+ * `data/process-manager-no-kafka.json` - no `kafka` connection (recommended for first time users)
+ * `data/process-manager-CERN-kafka.json` - connect to the `kafka` instance running on the `np04` cluster
+ * `data/process-manager-k8s.json` - `K8s` version of drunc
+ * `data/process-manager-pocket-kafka.json` - `docker` version of `kafka` (recommended for expert use only)
+Then to run the `drunc` CLI, run
+```
+drunc-unified-shell file://<path/to/configuration/file/configuration_file_name>
+```
+where `<path/to/configuration/file/configuration_file_name>` is either the relative or absolute path + configuration file name found in the `$workDir/sourcecode/drunc/data/`. For first time setup this will likely be (from your working directory)
+```
+drunc-unified-shell file://sourcecode/drunc/data/process-manager-no-kafka.json
+```
+This sets up `drunc`'s unified shell. 
 
-1. We still need a configuration "boot.json" file to instantiate applications in NanoRC. Create a configuration directory (e.g. `test_config`) and create a link to the sample boot.json:
+#### Boot
+You can now boot the test session in the same terminal using
+```
+boot test/config/test-session.data.xml test-session
+```
+In this command
+ * `boot` - `drunc-unified-shell` command that parses the configuration file and looks for the session name
+ * `test/config/test-session.data.xml` - `appmodel` configuration file
+ * `test-session` - session name
 
-   ```
-   mkdir test_config && cd test_config
-   if [ -f ../sourcecode/appmodel/test/boot.json ];then
-     ln -s ../sourcecode/appmodel/test/boot.json
-   else
-     wget https://github.com/DUNE-DAQ/appmodl/raw/develop/test/boot.json
-   fi
-   cd ..
-   ```
-
-   A few notes on the sample file:  
-   * Since this is a pre-generated boot.json, it defaults to starting the Connectivity Service on port 15000.  
-   * This configuration starts the ru-01, ru-02, ru-03, df-01, df-02, df-03, dfo-01, and ta-01 apps defined in the OKS database
-   * The OKS "database" file is in `sourcecode/appmodel/test/config` and contains the rest of the configuration information.
-   * You can test the SmartDaqApplication generation of modules and connections using
-     ```
-     listApps test-session sourcecode/appmodel/test/config/test-session.data.xml
-     generate_modules_test test-session <app_name> sourcecode/appmodel/test/config/test-session.data.xml # <app_name> is one of the apps listed by listApps
-     ```
-
-1. `nanorc --partition-number <num> <config name> test-session boot conf wait 10 start_run <run number> wait 60 stop_run scrap terminate`
-   * e.g. `nanorc --partition-number 2 test_config test-session boot conf wait 10 start_run 111 wait 60 stop_run scrap terminate`
-   * or, you can simply invoke `nanorc --partition-number 2 test_config test-session` by itself and input the commands individually
-   * Note that the session name "test-session" refers to the OKS configuration database https://github.com/DUNE-DAQ/appmodel/blob/develop/test/config/test-session.data.xml
+#### Finite State Machine (FSM) sequences
+The FSM will then take all the commands for operating the run control. An outline of the operating instructions can be found in https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc.
 
 ### The `test-session` Example Configuration (And setting up your own)
 
