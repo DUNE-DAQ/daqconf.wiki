@@ -122,7 +122,7 @@ Reference links:
 * It consists of several files in both appmodel/test/config (configuration-specific) and appmodel/config/appmodel (somewhat more generic)
   1. `test-session.data.xml` is the main entry point for this configuration; it includes the other data files and defines the high-level objects like the Session, the DetectorConfig, and some of the Service entries.
   1. `hosts.data.xml` defines the hosts and processing resources
-  1. `dummy-readoutmap.data.xml` defines the "front ends" present in the configuration
+  1. `wiecconfs.data.xml` defines the "front end" electronics configuration
   1. `ru-segment.data.xml` defines the readout applications (ru-01, ru-02, ru-03)
   1. `df-segment.data.xml` defines the dataflow applications (df-01, df-02, df-03 and dfo-01) and their module configurations _except_
   1. `trigger-segment.data.xml` defines the trigger applications (tc-maker-1, mlt and hsi-to-tc-app) and its module configurations
@@ -132,11 +132,13 @@ Reference links:
   1. `moduleconfs.data.xml` contains DAQ Module configuration objects for readout, dataflow, and trigger
 * These files are placed in the `install/appmodel/share/test/config` directory upon build (via the `daq_install()` CMake command, based on their location in `appmodel/test/config`), where OKS can find them
 * To create a new configuration, we are currently limited to copying files from an existing configuration, but tools are in development to generate the readout map from an existing one.
-* XML files can be edited manually or by running `spack load dbe;dbe_main -f /path/to/file`
+
+### Editing database files
+* The data and schema XML files can be edited manually or by running the graphical dbe editors `dbe_main` and `schemaeditor`. To enable use of the dbe editors, you must first run the command `spack load dbe` then `dbe_main -f /path/to/file` for editing data files or `schemaeditor -f /path/to/file` for editing schema files.
 
 ### Running with CRP4 as example with real hardware
 1. Log into the EHN1 DAQ cluster.
-1. setup a work area with a fresh nightly (NFD_DEV_240620_A9++)
+1. setup a work area with a fresh nightly (NFD_DEV_240621_A9++)
 1. Clone appmodel (develop) and build it in your work area.
 1. Copy into the directory from where you want to run the directory `appmodel/test/test-crp4`.
 1. Launch nanorc using the command: `nanorc ./test-crp4 crp4-oks-session`
