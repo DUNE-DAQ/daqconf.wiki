@@ -29,9 +29,11 @@ Reference links:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest
-      dbt-create -q -n NFD_DEV_240620_A9 <work_dir>
+      dbt-create -n NFD_DEV_240620_A9 <work_dir>
       cd <work_dir>
       ```
+     Do not add `-q` to the `dbt-create` command as we need a local Python environment to install `drunc`
+
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
 1. add the needed repositories to the /sourcecode area.
    1. decide if you want the very latest code, or a more stable set of packages that has been verified to work.
@@ -59,6 +61,7 @@ Reference links:
             #if [ ${use_very_latest_dunedaq_code:-0} -eq 1 ]; then
                 git clone https://github.com/DUNE-DAQ/appmodel.git -b develop
                 git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
+                git clone https://github.com/DUNE-DAQ/drunc.git -b develop
             #else
             #fi
             cd ..
@@ -72,6 +75,12 @@ Reference links:
    dbt-build -j 20
    dbt-workarea-env
 
+   ```
+1. install drunc
+   ```
+   cd sourcecode/drunc
+   pip install .
+   cd ..
    ```
 
 1. `dfmodules` contains unit tests which have been updated to use OKS, they can be run with 
@@ -87,7 +96,8 @@ Reference links:
    dbt-workarea-env  # if needed
    ```
 
-### Running the `test-session` example configuration from `appmodel`
+### Running the `test-session` example configuration from `appmodel` with `drunc`
+NB: This recipe currently only works on computers at EHN1 where a kafka server is available.
 #### Configuration
 We use a configuration coming from the `drunc/data` directory to start up the `process_manager`. The choices for the test configuration include
  * `data/process-manager-no-kafka.json` - no `kafka` connection (recommended for first time users)
@@ -100,7 +110,7 @@ drunc-unified-shell file://<path/to/configuration/file/configuration_file_name>
 ```
 where `<path/to/configuration/file/configuration_file_name>` is either the relative or absolute path + configuration file name found in the `$workDir/sourcecode/drunc/data/`. For first time setup this will likely be (from your working directory)
 ```
-drunc-unified-shell file://sourcecode/drunc/data/process-manager-no-kafka.json
+drunc-unified-shell file://sourcecode/drunc/data/process-manager-CERN-kafka.json
 ```
 This sets up `drunc`'s unified shell. 
 
@@ -116,6 +126,36 @@ In this command
 
 #### Finite State Machine (FSM) sequences
 The FSM will then take all the commands for operating the run control. An outline of the operating instructions can be found in https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc.
+
+### Running the `test-session` example configuration from `appmodel` with `nanorc`
+
+1. We still need a configuration "boot.json" file to instantiate applications in NanoRC. Create a configuration directory (e.g. `test_config`) and create a link to the sample boot.json:
+
+   ```
+   mkdir test_config && cd test_config
+   if [ -f ../sourcecode/appdal/test/boot.json ];then
+     ln -s ../sourcecode/appdal/test/boot.json
+   else
+     wget https://github.com/DUNE-DAQ/appdal/raw/develop/test/boot.json
+   fi
+   cd ..
+   ```
+
+   A few notes on the sample file:  
+   * Since this is a pre-generated boot.json, it defaults to starting the Connectivity Service on port 15000.  
+   * This configuration starts the ru-01, ru-02, ru-03, df-01, df-02, df-03, dfo-01, and ta-01 apps defined in the OKS database
+   * The OKS "database" file is in `sourcecode/appdal/test/config` and contains the rest of the configuration information.
+   * You can test the SmartDaqApplication generation of modules and connections using
+     ```
+     listApps test-session sourcecode/appdal/test/config/test-session.data.xml
+     generate_modules_test test-session <app_name> sourcecode/appdal/test/config/test-session.data.xml # <app_name> is one of the apps listed by listApps
+     ```
+
+1. `nanorc --partition-number <num> <config name> test-session boot conf wait 10 start_run <run number> wait 60 stop_run scrap terminate`
+   * e.g. `nanorc --partition-number 2 test_config test-session boot conf wait 10 start_run 111 wait 60 stop_run scrap terminate`
+   * or, you can simply invoke `nanorc --partition-number 2 test_config test-session` by itself and input the commands individually
+   * Note that the session name "test-session" refers to the OKS configuration database https://github.com/DUNE-DAQ/appdal/blob/develop/test/config/test-session.data.xml
+
 
 ### The `test-session` Example Configuration (And setting up your own)
 
