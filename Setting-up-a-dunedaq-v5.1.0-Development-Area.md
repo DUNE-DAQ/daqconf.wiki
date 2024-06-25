@@ -80,7 +80,7 @@ Reference links:
    ```
    cd sourcecode/drunc
    pip install .
-   cd ..
+   cd -
    ```
 
 1. `dfmodules` contains unit tests which have been updated to use OKS, they can be run with 
@@ -100,7 +100,7 @@ Reference links:
 NB: This recipe currently only works on computers at EHN1 where a kafka server is available.
 #### Configuration
 We use a configuration coming from the `drunc/data` directory to start up the `process_manager`. The choices for the test configuration include
- * `data/process-manager-no-kafka.json` - no `kafka` connection (recommended for first time users)
+ * `data/process-manager-no-kafka.json` - no `kafka` connection (for drunc development)
  * `data/process-manager-CERN-kafka.json` - connect to the `kafka` instance running on the `np04` cluster
  * `data/process-manager-k8s.json` - `K8s` version of drunc
  * `data/process-manager-pocket-kafka.json` - `docker` version of `kafka` (recommended for expert use only)
