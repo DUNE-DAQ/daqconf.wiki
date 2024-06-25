@@ -1,5 +1,5 @@
 
-20-June-2024 - Work in progress (the following steps have been verified to NOT work)
+25-June-2024 - Work in progress (the following steps have been verified to work)
 (Thanks to Kurt for making a wonderful "getting started" template)
 
 
@@ -59,7 +59,7 @@ Reference links:
             # We always get appmodel so that we can look at the configurations
             # If you want to run the dfmodules unit tests, clone dfmodules as well
             #if [ ${use_very_latest_dunedaq_code:-0} -eq 1 ]; then
-                git clone https://github.com/DUNE-DAQ/appmodel.git -b develop
+                git clone https://github.com/DUNE-DAQ/appmodel.git -b gcrone/config-fixes
                 git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
                 git clone https://github.com/DUNE-DAQ/drunc.git -b develop
             #else
