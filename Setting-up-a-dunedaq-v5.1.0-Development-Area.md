@@ -179,10 +179,12 @@ The FSM will then take all the commands for operating the run control. An outlin
 
 ### Running with CRP4 as example with real hardware
 1. Log into the EHN1 DAQ cluster.
-1. setup a work area with a fresh nightly (NFD_DEV_240621_A9++)
-1. Clone appmodel (develop) and build it in your work area.
-1. Copy into the directory from where you want to run the directory `appmodel/test/test-crp4`.
-1. Launch nanorc using the command: `nanorc ./test-crp4 crp4-oks-session`
+1. setup a work area with a fresh nightly (NFD_DEV_240621_A9++) as above
+1. Either start `drunc` as above but `boot test/config/CRP4-session.data.xml crp4-oks-session`
+ or
+   1. Clone appmodel (develop) and build it in your work area.
+   1. Copy into the directory from where you want to run the directory `appmodel/test/test-crp4`.
+   1. Launch nanorc using the command: `nanorc ./test-crp4 crp4-oks-session`
 1. You will be able to look at monitoring metrics and errors using grafana (v5 dashboards).
 
 
