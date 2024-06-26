@@ -28,7 +28,7 @@ Reference links:
       ```
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-      setup_dbt latest
+      setup_dbt latest_v5
       dbt-create -n NFD_DEV_240620_A9 <work_dir>
       cd <work_dir>
       ```
@@ -59,7 +59,7 @@ Reference links:
             # We always get appmodel so that we can look at the configurations
             # If you want to run the dfmodules unit tests, clone dfmodules as well
             #if [ ${use_very_latest_dunedaq_code:-0} -eq 1 ]; then
-                git clone https://github.com/DUNE-DAQ/appmodel.git -b gcrone/config-fixes
+                git clone https://github.com/DUNE-DAQ/appmodel.git -b develop
                 git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
                 git clone https://github.com/DUNE-DAQ/drunc.git -b develop
             #else
