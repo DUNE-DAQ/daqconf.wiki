@@ -1,5 +1,5 @@
 
-25-June-2024 - Work in progress (the following steps have been verified to work)
+01-July-2024 - Work in progress (the following steps have been verified to work)
 (Thanks to Kurt for making a wonderful "getting started" template)
 
 
@@ -97,8 +97,13 @@ Reference links:
    ```
 
 ### Running the `test-session` example configuration from `appmodel` with `drunc`
-NB: This recipe currently only works on computers at EHN1 where a kafka server is available.
-#### Configuration
+If you are not running at EHN1 you will need to change the `session-env-connectivity-server` `Variable` in the session to point to a local instance of the connectivity server by settting its `value` attribute approriately (e.g. "localhost").
+If you have podman or docker available pn your system, you can start a local connectivty server as simply as 
+```
+ podman pull ghcr.io/DUNE-DAQ/connectivityserver
+ podman run  -p127.0.0.1:30005:5000  dune-daq/connectivityserver
+```
+#### Drunc Configuration
 We use a configuration coming from the `drunc/data` directory to start up the `process_manager`. The choices for the test configuration include
  * `data/process-manager-no-kafka.json` - no `kafka` connection (for drunc development)
  * `data/process-manager-CERN-kafka.json` - connect to the `kafka` instance running on the `np04` cluster
@@ -110,7 +115,7 @@ drunc-unified-shell file://<path/to/configuration/file/configuration_file_name>
 ```
 where `<path/to/configuration/file/configuration_file_name>` is either the relative or absolute path + configuration file name found in the `$workDir/sourcecode/drunc/data/`. For first time setup this will likely be (from your working directory)
 ```
-drunc-unified-shell file://sourcecode/drunc/data/process-manager-CERN-kafka.json
+drunc-unified-shell file://sourcecode/drunc/data/process-manager-no-kafka.json
 ```
 This sets up `drunc`'s unified shell. 
 
@@ -179,12 +184,9 @@ The FSM will then take all the commands for operating the run control. An outlin
 
 ### Running with CRP4 as example with real hardware
 1. Log into the EHN1 DAQ cluster.
-1. setup a work area with a fresh nightly (NFD_DEV_240621_A9++) as above
-1. Either start `drunc` as above but `boot test/config/CRP4-session.data.xml crp4-oks-session`
- or
-   1. Clone appmodel (develop) and build it in your work area.
-   1. Copy into the directory from where you want to run the directory `appmodel/test/test-crp4`.
-   1. Launch nanorc using the command: `nanorc ./test-crp4 crp4-oks-session`
+1. setup a work area with a fresh nightly (NFD_DEV_240701_A9++) as above
+1. Clone the EHN1 [config repository](https://gitlab.cern.ch/dune-daq/online/ehn1-daqconfigs) and source its `setup_db_path.sh` script
+1. Start `drunc` as above but `boot sessions/crp4-session.data.xml crp4-oks-session`
 1. You will be able to look at monitoring metrics and errors using grafana (v5 dashboards).
 
 
