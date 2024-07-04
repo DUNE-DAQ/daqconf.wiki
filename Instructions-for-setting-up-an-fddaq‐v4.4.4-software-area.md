@@ -53,6 +53,7 @@ Here are the suggested steps:
             git clone https://github.com/DUNE-DAQ/detdataformats.git -b patch/fddaq-v4.4.x
             git clone https://github.com/DUNE-DAQ/hdf5libs.git -b patch/fddaq-v4.4.x
             git clone https://github.com/DUNE-DAQ/utilities.git -b patch/fddaq-v4.4.x
+            git clone https://github.com/DUNE-DAQ/hsilibs.git -b coredaq-v4.5.3
             git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b patch/fddaq-v4.4.x
             git clone https://github.com/DUNE-DAQ/fdreadoutmodules.git -b fddaq-v4.4.3
             git clone https://github.com/DUNE-DAQ/readoutlibs.git -b coredaq-v4.5.3
@@ -67,7 +68,7 @@ Here are the suggested steps:
 1. setup the work area and build the software
     ```
     dbt-workarea-env
-    git clone https://github.com/DUNE-DAQ/daphnemodules.git -b fddaq-v4.4.3
+    git clone https://github.com/DUNE-DAQ/nanorc.git -b patch/fddaq-v4.4.x
     cd nanorc ; pip install -U . ; cd ..
     dbt-build -j 20
     dbt-workarea-env
