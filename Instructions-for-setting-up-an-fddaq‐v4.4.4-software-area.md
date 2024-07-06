@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area for work on the fddaq-v4.4.4 patch release
-05-Jul-2024 - Work in progress (the steps below been verified to work)
+05-Jul-2024, v2 - Work in progress (the steps below been verified to work)
 
 Reference information:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -46,24 +46,26 @@ Here are the suggested steps:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b patch/fddaq-v4.4.x
-            git clone https://github.com/DUNE-DAQ/daqconf.git -b patch/fddaq-v4.4.x
-            git clone https://github.com/DUNE-DAQ/fddaqconf.git -b patch/fddaq-v4.4.x
+            git clone https://github.com/DUNE-DAQ/ctbmodules.git -b patch/fddaq-v4.4.x
             git clone https://github.com/DUNE-DAQ/daphnemodules.git -b patch/fddaq-v4.4.x
+            git clone https://github.com/DUNE-DAQ/daqconf.git -b patch/fddaq-v4.4.x
+            git clone https://github.com/DUNE-DAQ/daqdataformats.git -b patch/fddaq-v4.4.x
+            git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b patch/fddaq-v4.4.x
             git clone https://github.com/DUNE-DAQ/detdataformats.git -b patch/fddaq-v4.4.x
-            git clone https://github.com/DUNE-DAQ/hdf5libs.git -b patch/fddaq-v4.4.x
-            git clone https://github.com/DUNE-DAQ/utilities.git -b patch/fddaq-v4.4.x
-            git clone https://github.com/DUNE-DAQ/hsilibs.git -b coredaq-v4.5.3
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b patch/fddaq-v4.4.x
+            git clone https://github.com/DUNE-DAQ/dqmtools.git -b patch/fddaq-v4.4.x
+            git clone https://github.com/DUNE-DAQ/fddaqconf.git -b patch/fddaq-v4.4.x
             git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b patch/fddaq-v4.4.x
             git clone https://github.com/DUNE-DAQ/fdreadoutmodules.git -b patch/fddaq-v4.4.x
-            git clone https://github.com/DUNE-DAQ/readoutlibs.git -b coredaq-v4.5.3
-            git clone https://github.com/DUNE-DAQ/readoutmodules.git -b coredaq-v4.5.3
-            git clone https://github.com/DUNE-DAQ/ctbmodules.git -b patch/fddaq-v4.4.x
-            git clone https://github.com/DUNE-DAQ/trgtools.git -b patch/fddaq-v4.4.x
+            git clone https://github.com/DUNE-DAQ/hdf5libs.git -b patch/fddaq-v4.4.x
+            git clone https://github.com/DUNE-DAQ/hsilibs.git -b patch/fddaq-v4.4.x
             git clone https://github.com/DUNE-DAQ/rawdatautils.git -b patch/fddaq-v4.4.x
-            git clone https://github.com/DUNE-DAQ/daqdataformats.git -b patch/fddaq-v4.4.x
-            git clone https://github.com/DUNE-DAQ/dfmodules.git -b patch/fddaq-v4.4.x
+            git clone https://github.com/DUNE-DAQ/readoutlibs.git -b patch/fddaq-v4.4.x
+            git clone https://github.com/DUNE-DAQ/readoutmodules.git -b coredaq-v4.5.3
+            git clone https://github.com/DUNE-DAQ/trgdataformats.git -b patch/fddaq-v4.4.x
+            git clone https://github.com/DUNE-DAQ/trgtools.git -b patch/fddaq-v4.4.x
             git clone https://github.com/DUNE-DAQ/trigger.git -b patch/fddaq-v4.4.x
+            git clone https://github.com/DUNE-DAQ/utilities.git -b patch/fddaq-v4.4.x
             cd ..
         fi
 
