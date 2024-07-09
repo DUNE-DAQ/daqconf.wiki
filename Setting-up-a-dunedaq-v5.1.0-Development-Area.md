@@ -1,5 +1,5 @@
 
-01-July-2024 - Work in progress (the following steps have been verified to work)
+09-July-2024 - Work in progress (the following steps have been verified to almost work)
 (Thanks to Kurt for making a wonderful "getting started" template)
 
 
@@ -97,25 +97,15 @@ Reference links:
    ```
 
 ### Running the `test-session` example configuration from `appmodel` with `drunc`
-If you are not running at EHN1 you will need to change the `session-env-connectivity-server` `Variable` in the session to point to a local instance of the connectivity server by settting its `value` attribute approriately (e.g. "localhost").
-If you have podman or docker available pn your system, you can start a local connectivty server as simply as 
-```
- podman pull ghcr.io/DUNE-DAQ/connectivityserver
- podman run  -p127.0.0.1:30005:5000  dune-daq/connectivityserver
-```
 #### Drunc Configuration
-We use a configuration coming from the `drunc/data` directory to start up the `process_manager`. The choices for the test configuration include
- * `data/process-manager-no-kafka.json` - no `kafka` connection (for drunc development)
- * `data/process-manager-CERN-kafka.json` - connect to the `kafka` instance running on the `np04` cluster
- * `data/process-manager-k8s.json` - `K8s` version of drunc
- * `data/process-manager-pocket-kafka.json` - `docker` version of `kafka` (recommended for expert use only)
+We use a configuration coming from the installed drunc package to start up the `process_manager`. The choices for the test configuration include
+ * `ssh-standalone.json` - ssh process manager with no `kafka` connection
+ * `ssh-CERN-kafka.json` - ssh process manager with connection to the `kafka` instance running on the `np04` cluster
+ * `k8s.json` - `K8s` version of drunc
+
 Then to run the `drunc` CLI, run
 ```
-drunc-unified-shell file://<path/to/configuration/file/configuration_file_name>
-```
-where `<path/to/configuration/file/configuration_file_name>` is either the relative or absolute path + configuration file name found in the `$workDir/sourcecode/drunc/data/`. For first time setup this will likely be (from your working directory)
-```
-drunc-unified-shell file://sourcecode/drunc/data/process-manager-no-kafka.json
+drunc-unified-shell <configuration_file_name>
 ```
 This sets up `drunc`'s unified shell. 
 
@@ -127,44 +117,15 @@ boot test/config/test-session.data.xml test-session
 In this command
  * `boot` - `drunc-unified-shell` command that parses the configuration file and looks for the session name
  * `test/config/test-session.data.xml` - `appmodel` configuration file
- * `test-session` - session name
+ * `test-session` - session name.  Note that the session name refers to the name of the `Session` object in OKS configuration database and is not just an arbitrary string.
 
 #### Finite State Machine (FSM) sequences
 The FSM will then take all the commands for operating the run control. An outline of the operating instructions can be found in https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc.
 
-### Running the `test-session` example configuration from `appmodel` with `nanorc`
-
-1. We still need a configuration "boot.json" file to instantiate applications in NanoRC. Create a configuration directory (e.g. `test_config`) and create a link to the sample boot.json:
-
-   ```
-   mkdir test_config && cd test_config
-   if [ -f ../sourcecode/appdal/test/boot.json ];then
-     ln -s ../sourcecode/appdal/test/boot.json
-   else
-     wget https://github.com/DUNE-DAQ/appdal/raw/develop/test/boot.json
-   fi
-   cd ..
-   ```
-
-   A few notes on the sample file:  
-   * Since this is a pre-generated boot.json, it defaults to starting the Connectivity Service on port 15000.  
-   * This configuration starts the ru-01, ru-02, ru-03, df-01, df-02, df-03, dfo-01, and ta-01 apps defined in the OKS database
-   * The OKS "database" file is in `sourcecode/appdal/test/config` and contains the rest of the configuration information.
-   * You can test the SmartDaqApplication generation of modules and connections using
-     ```
-     listApps test-session sourcecode/appdal/test/config/test-session.data.xml
-     generate_modules_test test-session <app_name> sourcecode/appdal/test/config/test-session.data.xml # <app_name> is one of the apps listed by listApps
-     ```
-
-1. `nanorc --partition-number <num> <config name> test-session boot conf wait 10 start_run <run number> wait 60 stop_run scrap terminate`
-   * e.g. `nanorc --partition-number 2 test_config test-session boot conf wait 10 start_run 111 wait 60 stop_run scrap terminate`
-   * or, you can simply invoke `nanorc --partition-number 2 test_config test-session` by itself and input the commands individually
-   * Note that the session name "test-session" refers to the OKS configuration database https://github.com/DUNE-DAQ/appdal/blob/develop/test/config/test-session.data.xml
-
-
 ### The `test-session` Example Configuration (And setting up your own)
 
-* The current example configuration is here: https://github.com/DUNE-DAQ/appmodel/blob/develop/test/config/test-session.data.xml
+* The current example configuration is here: https://github.com/DUNE-DAQ/appmodel/blob/develop/test/config/test-session.data.xml.
+
 * It consists of several files in both appmodel/test/config (configuration-specific) and appmodel/config/appmodel (somewhat more generic)
   1. `test-session.data.xml` is the main entry point for this configuration; it includes the other data files and defines the high-level objects like the Session, the DetectorConfig, and some of the Service entries.
   1. `hosts.data.xml` defines the hosts and processing resources
@@ -178,6 +139,12 @@ The FSM will then take all the commands for operating the run control. An outlin
   1. `moduleconfs.data.xml` contains DAQ Module configuration objects for readout, dataflow, and trigger
 * These files are placed in the `install/appmodel/share/test/config` directory upon build (via the `daq_install()` CMake command, based on their location in `appmodel/test/config`), where OKS can find them
 * To create a new configuration, we are currently limited to copying files from an existing configuration, but tools are in development to generate the readout map from an existing one.
+
+* You can test the SmartDaqApplication generation of modules and connections using
+     ```
+     listApps test-session sourcecode/appdal/test/config/test-session.data.xml
+     generate_modules_test test-session <app_name> sourcecode/appdal/test/config/test-session.data.xml # <app_name> is one of the apps listed by listApps
+     ```
 
 ### Editing database files
 * The data and schema XML files can be edited manually or by running the graphical dbe editors `dbe_main` and `schemaeditor`. To enable use of the dbe editors, you must first run the command `spack load dbe` then `dbe_main -f /path/to/file` for editing data files or `schemaeditor -f /path/to/file` for editing schema files.
