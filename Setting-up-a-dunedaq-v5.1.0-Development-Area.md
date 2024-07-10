@@ -69,7 +69,7 @@ Reference links:
 
         ```
 
-1. setup the work area, possibly install the latest _nanorc_ version, and build the software
+1. setup the work area and build the software. NB: even if you haven't checked out any packages the `dbt-build` is necessary to install the rte script passed to the applications started by `drunc`
    ```
    source env.sh
    dbt-build -j 20
