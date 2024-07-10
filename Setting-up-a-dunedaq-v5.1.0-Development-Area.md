@@ -29,7 +29,7 @@ Reference links:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest_v5
-      dbt-create -n NFD_DEV_240620_A9 <work_dir>
+      dbt-create -n NFD_DEV_240709_A9 <work_dir>
       cd <work_dir>
       ```
      Do not add `-q` to the `dbt-create` command as we need a local Python environment to install `drunc`
@@ -103,9 +103,9 @@ We use a configuration coming from the installed drunc package to start up the `
  * `ssh-CERN-kafka.json` - ssh process manager with connection to the `kafka` instance running on the `np04` cluster
  * `k8s.json` - `K8s` version of drunc
 
-Then to run the `drunc` CLI, run
+Then to run the `drunc` CLI, run for example
 ```
-drunc-unified-shell <configuration_file_name>
+drunc-unified-shell ssh-standalone
 ```
 This sets up `drunc`'s unified shell. 
 
