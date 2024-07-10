@@ -42,7 +42,7 @@ Reference links:
         ```
         export use_very_latest_dunedaq_code=1
         ```
-   1. clone the repositories (the following block has some extra directory checking; it can all be copy/pasted into your shell window)
+   1. clone the repositories you will edit (the following block has some extra directory checking; it can all be copy/pasted into your shell window)
         ```
         # change directory to the "sourcecode" subdir, if possible and needed
         if [[ -d "sourcecode" ]]; then
@@ -55,15 +55,11 @@ Reference links:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-
             # We always get appmodel so that we can look at the configurations
             # If you want to run the dfmodules unit tests, clone dfmodules as well
-            #if [ ${use_very_latest_dunedaq_code:-0} -eq 1 ]; then
-                git clone https://github.com/DUNE-DAQ/appmodel.git -b develop
-                git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
-                git clone https://github.com/DUNE-DAQ/drunc.git -b develop
-            #else
-            #fi
+            # appmodel and dfmodules are used as examples
+            git clone https://github.com/DUNE-DAQ/appmodel.git -b develop
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             cd ..
         fi
 
@@ -76,17 +72,13 @@ Reference links:
    dbt-workarea-env
 
    ```
-1. install drunc
-   ```
-   cd sourcecode/drunc
-   pip install .
-   cd -
-   ```
 
 1. `dfmodules` contains unit tests which have been updated to use OKS, they can be run with 
    ```
    dbt-unittest-summary.sh
    ```
+
+1. If developing `drunc` or `druncschema`, after these are cloned run `pip install` in the corresponding `sourcecode` subdirectories. Run `dbt-workarea-env` in the root of the working directory. 
 
 1. When you return to working with the software area after logging out, the steps that you'll need to redo are the following:
    * `cd <work_dir>`
