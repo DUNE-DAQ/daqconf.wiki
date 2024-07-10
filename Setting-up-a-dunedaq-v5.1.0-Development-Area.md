@@ -134,8 +134,8 @@ The FSM will then take all the commands for operating the run control. An outlin
 
 * You can test the SmartDaqApplication generation of modules and connections using
      ```
-     listApps test-session sourcecode/appdal/test/config/test-session.data.xml
-     generate_modules_test test-session <app_name> sourcecode/appdal/test/config/test-session.data.xml # <app_name> is one of the apps listed by listApps
+     listApps test-session sourcecode/appmodel/test/config/test-session.data.xml
+     generate_modules_test test-session <app_name> sourcecode/appmodel/test/config/test-session.data.xml # <app_name> is one of the apps listed by listApps
      ```
 
 ### Editing database files
