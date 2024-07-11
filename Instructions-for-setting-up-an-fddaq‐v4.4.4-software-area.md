@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area for work on the fddaq-v4.4.4 patch release
-09-Jul-2024 - Work in progress (the steps below been verified to work)
+11-Jul-2024 - Work in progress (the steps below been verified to work)
 
 Reference information:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -732,7 +732,7 @@ The following is current as of the `daq-buildtools` v7.5.0 release (latest as of
 * `dbt-info sourcecode`:  will tell you the branch each of the repos in your work area is on, as well as whether the code on the branch has been edited (indicated by an `*`)
 * `dbt-info external <external_package_name>`: `external` is same as the package option, except you use it when you want info not on a DUNE DAQ package but an external package (e.g., `boost`) 
 * `spack info fddaq`  # prints out the packages that are included in the `fddaq` bundle for the current software area
-* `spack info dunedaq`  # prints out the packages that are included in the `dunedaq` (common) bundle for the current software area
+* `spack info coredaq`  # prints out the packages that are included in the `dunedaq` (common) bundle for the current software area
 
 ### Instructions for using the `HDF5LIBS_TestDumpRecord` utility
 This utility can be used to print out information from the HDF5 raw data files.  To invoke it use
