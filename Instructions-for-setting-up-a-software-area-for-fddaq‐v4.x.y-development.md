@@ -60,7 +60,7 @@ Here are the suggested steps:
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b production/v4
             if [[ "$use_very_latest_dunedaq_code" == "" ]]; then
-                cd daqsystemtest ; git checkout e46ebbccd68; cd ..
+                cd daqsystemtest ; git checkout 629dd0fae0d; cd ..
             fi
             cd ..
         fi
