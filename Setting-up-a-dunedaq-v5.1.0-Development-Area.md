@@ -151,9 +151,9 @@ The FSM will then take all the commands for operating the run control. An outlin
 
 ### Useful DBT and Spack commands for software areas
 
-* `dbt-release-info`  # prints out the release type and name, and the base release name (version)
-* `dbt-pkg-info <dunedaq_package_name>`  # prints out the package version and commit hash used by the release
-* `dbt-src-status`  # prints out the branch names of source repos under sourcecode, and marks those with local changes with "*"
+* `dbt-info release`  # prints out the release type and name, and the base release name (version)
+* `dbt-info package <dunedaq_package_name>`  # prints out the package version and commit hash used by the release
+* `dbt-info sourcecode`  # prints out the branch names of source repos under sourcecode, and marks those with local changes with "*"
 * `spack find --loaded -N <external_package_name>`, e.g. `spack find --loaded -N boost`  # prints out the version of the specified external package that is in use in the current software area
 * `spack info fddaq`  # prints out the packages that are included in the `fddaq` bundle for the current software area
 * `spack info dunedaq`  # prints out the packages that are included in the `dunedaq` (common) bundle for the current software area
