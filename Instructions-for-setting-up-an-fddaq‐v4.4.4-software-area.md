@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area for work on the fddaq-v4.4.4 patch release
-11-Jul-2024 - Work in progress (the steps below been verified to work)
+22-Jul-2024 - Work in progress (the steps below been verified to work)
 
 Reference information:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -26,7 +26,7 @@ Here are the suggested steps:
       ```
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-      setup_dbt fddaq-v4.4.3
+      setup_dbt fddaq-v4.4.4
       dbt-create fddaq-v4.4.4-a9 <work_dir>
       cd <work_dir>
       ```
@@ -45,7 +45,7 @@ Here are the suggested steps:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b v2.3.5
+            git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b fddaq-v4.4.4
             cd ..
         fi
 
