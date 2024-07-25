@@ -1,5 +1,5 @@
 
-09-July-2024 - Work in progress (the following steps have been verified to almost work)
+25-July-2024 - Work in progress (the following steps have been verified to almost work)
 (Thanks to Kurt for making a wonderful "getting started" template)
 
 
@@ -29,19 +29,16 @@ Reference links:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest_v5
-      dbt-create -n NFD_DEV_240709_A9 <work_dir>
-      cd <work_dir>
+      dbt-create fddaq-v5.1.0-a9      # or for a nightly: dbt-create -n NFD_DEV_240725_A9
+      cd fddaq-v5.1.0-a9              # or cd NFD_DEV_240725_A9
       ```
      Do not add `-q` to the `dbt-create` command as we need a local Python environment to install `drunc`
 
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
-1. add the needed repositories to the /sourcecode area.
-   1. decide if you want the very latest code, or a more stable set of packages that has been verified to work.
 
-        Run this command to select the very latest code
-        ```
-        export use_very_latest_dunedaq_code=1
-        ```
+1. add the needed repositories to the /sourcecode area.
+   If you want to be able to modify the `test-session` configuration below, or if you are updating the `appmodel` scheam you will need to clone the `appmodel` package. In order to run the unit tests mentioned below, you will need to clone the `dfmodules` package. To just run the integration tests or the `test-session` as defined in the release, you will not need to clone any packages.
+
    1. clone the repositories you will edit (the following block has some extra directory checking; it can all be copy/pasted into your shell window)
         ```
         # change directory to the "sourcecode" subdir, if possible and needed
@@ -70,7 +67,6 @@ Reference links:
    source env.sh
    dbt-build -j 20
    dbt-workarea-env
-
    ```
 
 1. `dfmodules` contains unit tests which have been updated to use OKS, they can be run with 
@@ -78,6 +74,10 @@ Reference links:
    dbt-unittest-summary.sh
    ```
 
+1. Integration tests can be run straight from the release with
+   ```
+   pytest -s $DUNE_DAQ_RELEASE_SOURCE/daqsystemtest/integtest/minimal_system_quick_test.py
+   ```
 1. If developing `drunc` or `druncschema`, after these are cloned run `pip install` in the corresponding `sourcecode` subdirectories. Run `dbt-workarea-env` in the root of the working directory. 
 
 1. When you return to working with the software area after logging out, the steps that you'll need to redo are the following:
@@ -131,15 +131,17 @@ The FSM will then take all the commands for operating the run control. An outlin
   1. `moduleconfs.data.xml` contains DAQ Module configuration objects for readout, dataflow, and trigger
 * These files are placed in the `install/appmodel/share/test/config` directory upon build (via the `daq_install()` CMake command, based on their location in `appmodel/test/config`), where OKS can find them
 * To create a new configuration, we are currently limited to copying files from an existing configuration, but tools are in development to generate the readout map from an existing one.
-
+* All OKS configurations are loaded from files relative to the current working director and the paths listed in `DUNEDAQ_DB_PATH`. If you are preparing a configuration in a separate directory you may want to prepend it to the list in `DUNEDAQ_DB_PATH`. By default it is set by `dbt` to include the install directory of any packages you have in sourcecode that have a config or schema directory with .xml files, followed by the packages from the release.
 * You can test the SmartDaqApplication generation of modules and connections using
      ```
-     listApps test-session sourcecode/appmodel/test/config/test-session.data.xml
-     generate_modules_test test-session <app_name> sourcecode/appmodel/test/config/test-session.data.xml # <app_name> is one of the apps listed by listApps
+     listApps test-session test/config/test-session.data.xml
+     generate_modules_test test-session <app_name> test/config/test-session.data.xml # <app_name> is one of the apps listed by listApps
      ```
 
 ### Editing database files
-* The data and schema XML files can be edited manually or by running the graphical dbe editors `dbe_main` and `schemaeditor`. To enable use of the dbe editors, you must first run the command `spack load dbe` then `dbe_main -f /path/to/file` for editing data files or `schemaeditor -f /path/to/file` for editing schema files.
+* The data and schema XML files can be edited manually or by running the graphical dbe editors `dbe_main` and `schemaeditor`. To enable use of the dbe editors, you must first run the command `spack load dbe` then `dbe_main -f /path/to/file` for editing data files or `schemaeditor -f <path to file>` for editing schema files.
+
+**NB:** Spack loading the `dbe` package updates your environment in ways that may affect the running of other commands. It is recomemned to do this in a separate shell or window.
 
 ### Running with CRP4 as example with real hardware
 1. Log into the EHN1 DAQ cluster.
