@@ -1,5 +1,5 @@
 ## Instructions for setting up a software area to work with the fddaq-v4.4.6 patch release
-29-Jul-2024 - Work in progress (the steps below been verified to work)
+31-Jul-2024 - Work in progress (the steps below been verified to work)
 
 Reference information:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -26,7 +26,7 @@ Here are the suggested steps:
       ```
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-      setup_dbt fddaq-v4.4.5
+      setup_dbt fddaq-v4.4.6
       dbt-create fddaq-v4.4.6-a9 <work_dir>
       cd <work_dir>
       ```
@@ -45,7 +45,7 @@ Here are the suggested steps:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b v2.3.8
+            git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b fddaq-v4.4.6
             cd ..
         fi
 
@@ -780,7 +780,17 @@ From Pierre on 05-Apr-2023:
 * for nanorc: port_offset = 0 + partition_number * 500 https://github.com/DUNE-DAQ/nanorc/blob/develop/src/nanorc/cli.py#L108
 * for nanotimingrc: port_offset = 300 + partition_number * 500 https://github.com/DUNE-DAQ/nanorc/blob/develop/src/nanorc/__main_timing__.py#L69
 
-### Steps to enable and view TRACE debug messages 
+### Steps to enable and view debug messages
+
+The message logging facility in the _dunedaq_ code provides a wide range of functionality, from traditional printing of messages in application log files, to sending messages to a central server for graphical display and archiving, to storing messages in a very-low-overhead (fast) memory buffer.  It makes use of a couple of underlying tools, and these are ERS (Error Reporting System) and TRACE.  The former is more focussed on the central reporting of messages, and the latter is what we use for storing messages in fast local memory.  Both contribute to the writing of messages to log files, and both provide ways for enabling and disabling the logging of certain messages.
+
+An easy way to enable the printing of various messages to application log files is to set the DUNEDAQ_ERS_DEBUG_LEVEL environment variable in your shell before you run the DAQ.  For example,
+
+```
+export DUNEDAQ_ERS_DEBUG_LEVEL=10
+```
+
+
 
 Here are suggested steps for enabling and viewing debug messages in the TRACE memory buffer:
 * set up your software area, if needed (e.g. `cd <work_dir>; source ./dbt-env.sh ; dbt-workarea-env`)
