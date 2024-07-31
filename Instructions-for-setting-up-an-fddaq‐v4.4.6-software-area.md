@@ -782,7 +782,7 @@ From Pierre on 05-Apr-2023:
 
 ### Steps to enable and view debug messages
 
-The message logging facility in the _dunedaq_ code provides a wide range of functionality, from traditional printing of messages in application log files, to sending messages to a central server for graphical display and archiving, to storing messages in a very-low-overhead (fast) memory buffer.  It makes use of a couple of underlying tools, and these are ERS (Error Reporting System) and TRACE.  The former is more focussed on the central reporting of messages, and the latter is what we use for storing messages in fast local memory.  Both contribute to the writing of messages to log files, and both provide ways for enabling and disabling the logging of certain messages.
+The message logging facility in the _dunedaq_ code provides a wide range of functionality, from traditional printing of messages in application log files, to sending messages to a central server for graphical display and archiving, to storing messages in a very-low-overhead (fast) local memory buffer.  It makes use of a couple of underlying tools, and these are ERS (Error Reporting System) and TRACE.  The former is used for the central reporting of messages, and the latter is used for storing messages in fast local memory.  Both contribute to the writing of messages to log files, and both provide ways for enabling and disabling the logging of certain messages.
 
 An easy way to enable the printing of various messages to application log files is to set the DUNEDAQ_ERS_DEBUG_LEVEL environment variable in your shell before you run the DAQ.  For example,
 
@@ -790,9 +790,12 @@ An easy way to enable the printing of various messages to application log files 
 export DUNEDAQ_ERS_DEBUG_LEVEL=10
 ```
 
+This will enable the printout of all `TLOG_DEBUG(x)` messages in our C++ code that have a value for `x` that is less than or equal to 10.  In the log files, the debug messages will have "DEBUG_x" (e.g. `DEBUG_10`) as part of the message, which can help you find the ones that you are interested in.
 
+There are ways to control the printing of messages from particular pieces of code, and for particular debug levels, using TRACE tools, and we can provide more information on that, if it would be useful.
 
-Here are suggested steps for enabling and viewing debug messages in the TRACE memory buffer:
+Beyond the printing of messages to log files, if you are interested in using the TRACE local memory buffer for storing and viewing debug messages, here are some suggested steps:
+
 * set up your software area, if needed (e.g. `cd <work_dir>; source ./dbt-env.sh ; dbt-workarea-env`)
 * `export TRACE_FILE=$DBT_AREA_ROOT/log/${USER}_dunedaq.trace`
    * this tells TRACE which file on disk to use for its memory buffer, and in this way, enables TRACE in your shell environment and in subsequent runs of the system with `nanorc`.
