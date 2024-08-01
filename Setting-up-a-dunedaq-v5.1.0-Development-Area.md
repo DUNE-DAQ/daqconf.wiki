@@ -81,8 +81,8 @@ Reference links:
 1. If developing `drunc` or `druncschema`, after these are cloned run `pip install` in the corresponding `sourcecode` subdirectories. Run `dbt-workarea-env` in the root of the working directory. 
 
 1. When you return to working with the software area after logging out, the steps that you'll need to redo are the following:
-   * `cd <work_dir>`
    ```
+   cd <work_dir>
    source ./env.sh
    dbt-build  # if needed
    dbt-workarea-env  # if needed
@@ -149,6 +149,28 @@ The FSM will then take all the commands for operating the run control. An outlin
 1. Clone the EHN1 [config repository](https://gitlab.cern.ch/dune-daq/online/ehn1-daqconfigs) and source its `setup_db_path.sh` script
 1. Start `drunc` as above but `boot sessions/crp4-session.data.xml crp4-oks-session`
 1. You will be able to look at monitoring metrics and errors using grafana (v5 dashboards).
+
+### Running `listrev` with `drunc`
+1. For now, you need to check out the `gcrone/drunc-config` branch of listrev as the configuration files in the release only work with `nanorc`
+   ```
+   cd sourcecode
+   git clone https://github.com/DUNE-DAQ/listrev.git -b gcrone/drunc-config
+   cd -
+   dbt-workarea-env
+   dbt-build
+   ```
+1. Launch `drunc-unified-shell` as in the `test-session` above
+1. In the drunc shell, boot the `lr-session`
+   ```
+   boot config/lrSession.data.xml lr-session
+   ```
+1. Start a run, wait a while and stop the run
+
+#### Evaluating the `listrev` Run
+   * `grep Exiting log_*lr-session_listrev*` Will show the reported statistics. 
+   * The example is targeted at 100 Hz, so the expected number of messages seen by ReversedListValidator should be at least 100 times the run duration. There should be three lists in each message (from the three generators), so it should report 300 times the run duration for the number of lists.
+   * Messages are round-robined to the two reversers, so each should see 50*run_duration messages and 150*run_duration lists. They should have approximately equal values for the reported counters.
+   * Generators should generate 100*run_duration lists and send all (or almost all) of them.
 
 
 ### Useful DBT and Spack commands for software areas
