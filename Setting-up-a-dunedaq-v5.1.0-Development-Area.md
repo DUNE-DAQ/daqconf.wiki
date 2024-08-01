@@ -1,5 +1,5 @@
 
-25-July-2024 - Work in progress (the following steps have been verified to almost work)
+01-Aug-2024 - Work in progress (the following steps have been verified to almost work)
 (Thanks to Kurt for making a wonderful "getting started" template)
 
 
@@ -113,6 +113,14 @@ In this command
 
 #### Finite State Machine (FSM) sequences
 The FSM will then take all the commands for operating the run control. An outline of the operating instructions can be found in https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc.
+
+Some examples:
+
+```
+fsm conf
+fsm start run_number 101
+fsm enable_triggers
+```
 
 ### The `test-session` Example Configuration (And setting up your own)
 
