@@ -90,11 +90,11 @@ Reference links:
 
 ### Running the `test-session` example configuration from `appmodel` with `drunc`
 #### Prerequisites
-The connectivity service has statically defined ports, hence at the time of writing check if there are any other `drunc` users on the physical host you are running on you will likely get an error of 
+The connectivity service currently has statically defined ports, hence you need to check if there are any other `drunc` users on the physical host you are running on you. If there are, when you `boot` you will likely get an error of 
 ```
 drunc.utils.grpc_utils.ServerUnreachable: ('failed to connect to all addresses; last error: UNKNOWN: ipv4:127.0.0.1:3333: connection attempt timed out before receiving SETTINGS frame', 14)
 ```
-To resolve this issue, the current recommendation is to use a different physical host.
+To resolve this issue, the current recommendation is to use a different physical host on which there are no other `drunc` users.
 
 #### Drunc Configuration
 We use a configuration coming from the installed drunc package to start up the `process_manager`. The choices for the test configuration include
