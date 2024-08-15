@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area for v4.x.y development based on a recent nightly build
-11-Jul-2024 - Work in progress (the steps below been verified to work)
+15-Aug-2024 - Work in progress (the steps below been verified to work)
 
 Reference information:
 * [![Spack Nightly Workflow](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-v4-release-alma9.yml/badge.svg)](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-v4-release-alma9.yml)
@@ -30,7 +30,7 @@ Here are the suggested steps:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest
-      dbt-create -n NFD_PROD4_240711_A9 <work_dir>  # NFD_PROD4_240520_C8 for SL7/CS8
+      dbt-create -n NFD_PROD4_240815_A9 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -60,7 +60,7 @@ Here are the suggested steps:
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b production/v4
             if [[ "$use_very_latest_dunedaq_code" == "" ]]; then
-                cd daqsystemtest ; git checkout 629dd0fae0d; cd ..
+                cd daqsystemtest ; git checkout 030b72d06c0; cd ..
             fi
             cd ..
         fi
