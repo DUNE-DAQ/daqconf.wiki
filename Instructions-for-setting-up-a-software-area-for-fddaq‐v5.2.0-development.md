@@ -37,8 +37,20 @@ Here are the suggested steps:
 
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
 
-1. add the needed repositories to the /sourcecode area.
-   If you want to be able to modify the `test-session` configuration below, or if you are updating the `appmodel` scheam you will need to clone the `appmodel` package. In order to run the unit tests mentioned below, you will need to clone the `dfmodules` package. To just run the integration tests or the `test-session` as defined in the release, you will not need to clone any packages.
+1. add any desired repositories to the /sourcecode area. Some examples are provided here.
+
+   If you want to be able to modify the `test-session` configuration below, or if you are updating the `appmodel` schema you will need to clone the `appmodel` package. In order to run the unit tests mentioned below, you will need to clone the `dfmodules` package. To just run the integration tests or the `test-session` as defined in the release, you will not need to clone any packages.
+
+   1. decide if you want the very latest code, or a more stable set of packages that has been verified to work.
+
+        Run this command to select the very latest code
+        ```
+        export use_very_latest_dunedaq_code=1
+        ```
+        or this one to select a more stable set of packages, depending on your choice.
+        ```
+        export use_recent_verified_dunedaq_code=1
+        ```
 
    1. clone the repositories you will edit (the following block has some extra directory checking; it can all be copy/pasted into your shell window)
         ```
