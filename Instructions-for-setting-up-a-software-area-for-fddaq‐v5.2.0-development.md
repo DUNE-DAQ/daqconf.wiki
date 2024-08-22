@@ -97,12 +97,12 @@ Here are the suggested steps:
    # from within the drunc shell...
    boot test/config/test-session.data.xml test-session
    fsm conf
-   fsm start run_number 101
+   fsm start run_number 101  # ideally, use a new run number each time
    fsm enable_triggers
    # wait for a few seconds
    fsm disable_triggers
    fsm drain_dataflow
-   fsm stop_trigger_sources  # this step takes a while; that's under investigation
+   fsm stop_trigger_sources  # this step takes a while (under investigation)
    fsm stop
    fsm scrap
    exit
