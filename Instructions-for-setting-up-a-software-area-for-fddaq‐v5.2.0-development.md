@@ -95,14 +95,16 @@ Here are the suggested steps:
    drunc-unified-shell ssh-standalone
 
    # from within the drunc shell...
+   # Note that it is best to use a different run number each time that you "start".
+   # Note also that the "stop_trigger_sources" currently takes a long time, and that is under investigation
    boot test/config/test-session.data.xml test-session
    fsm conf
-   fsm start run_number 101  # ideally, use a new run number each time
+   fsm start run_number 101
    fsm enable_triggers
    # wait for a few seconds
    fsm disable_triggers
    fsm drain_dataflow
-   fsm stop_trigger_sources  # this step takes a while (under investigation)
+   fsm stop_trigger_sources
    fsm stop
    fsm scrap
    exit
