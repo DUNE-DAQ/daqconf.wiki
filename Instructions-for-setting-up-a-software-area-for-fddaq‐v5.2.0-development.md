@@ -100,7 +100,7 @@ Here are the suggested steps:
    # wait for a few seconds
    fsm disable_triggers
    fsm drain_dataflow
-   fsm stop_trigger_sources
+   fsm stop_trigger_sources  # this step takes a while; under investigation
    fsm stop
    fsm scrap
    exit
