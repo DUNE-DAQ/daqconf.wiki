@@ -104,6 +104,11 @@ Here are the suggested steps:
    fsm stop
    fsm scrap
    exit
+
+   # if the shutdown of the system goes smoothly, you will only need to run the following command to clean up after your test:
+   killall drunc-controller
+   # however, if the shutdown does not go smoothly, the following command may be useful:
+   killall gunicorn daq_application drunc-controller drun-unified-shell
    ```
 
 1. `dfmodules` contains unit tests which have been updated to use OKS, they can be run with 
