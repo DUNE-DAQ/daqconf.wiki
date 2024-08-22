@@ -71,7 +71,8 @@ Here are the suggested steps:
             git clone https://github.com/DUNE-DAQ/appmodel.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             if [[ "$use_recent_verified_dunedaq_code" != "" ]]; then
-                # coming soon
+                cd appmodel; git checkout 0d325b0e99; cd ..
+                cd dfmodules; git checkout eab8ce9c25b; cd ..
             fi
             cd ..
         fi
