@@ -13,6 +13,8 @@ Reference links:
 * [OKS System Description](https://github.com/DUNE-DAQ/dal/blob/develop/docs/README.md)
 * [DBE Editor Documentation](https://dune-daq-sw.readthedocs.io/en/latest/packages/dbe)
 
+Here are the suggested steps:
+
 1. create a new software area based on the latest nightly build (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
@@ -28,10 +30,10 @@ Reference links:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest_v5
-      dbt-create fddaq-v5.1.0-a9      # or for a nightly: dbt-create -n NFD_DEV_240725_A9
-      cd fddaq-v5.1.0-a9              # or cd NFD_DEV_240725_A9
+      dbt-create -n NFD_DEV_240822_A9 [work_dir_name]  # work_dir_name is optional
+      cd <work_dir_name if you specified one, or NFD_DEV_240822_A9 otherwise>
       ```
-     Do not add `-q` to the `dbt-create` command as we need a local Python environment to install `drunc`
+     <!--Do not add `-q` to the `dbt-create` command as we need a local Python environment to install `drunc`-->
 
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
 
