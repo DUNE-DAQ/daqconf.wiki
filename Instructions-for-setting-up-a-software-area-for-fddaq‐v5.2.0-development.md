@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area for v5.2.0 development based on a recent nightly build
-22-Aug-2024 - &#x1F53A; Work in progress! &#x1F53A;   Steps 1-4 have been verified to work.  The Reference Information is probably in good shape, but it hasn't been verified yet.  The Reference Information and steps 5+ will be verified soon.
+22-Aug-2024 - &#x1F53A; Work in progress! &#x1F53A;   Steps 1-4 have been verified to work.  The Reference Information and steps 5+ will be (re)verified soon.
 
 Reference information:
 * [![Spack Nightly Workflow](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-nightly-release-alma9.yml/badge.svg)](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-nightly-release-alma9.yml)
