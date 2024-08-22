@@ -86,6 +86,26 @@ Here are the suggested steps:
    dbt-workarea-env
    ```
 
+1. The `appmodel` repository contains a sample configuration for a small test system.  It can be exercised using the following steps:
+   ```
+   # from your Linux shell command line...
+   killall drunc-controller
+   drunc-unified-shell ssh-standalone
+
+   # from within the drunc shell...
+   boot test/config/test-session.data.xml test-session
+   fsm conf
+   fsm start run_number 101
+   fsm enable_triggers
+   # wait for a few seconds
+   fsm disable_triggers
+   fsm drain_dataflow
+   fsm stop_trigger_sources
+   fsm stop
+   fsm scrap
+   exit
+   ```
+
 1. `dfmodules` contains unit tests which have been updated to use OKS, they can be run with 
    ```
    dbt-unittest-summary.sh
