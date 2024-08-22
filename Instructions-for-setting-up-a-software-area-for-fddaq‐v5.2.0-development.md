@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area for v5.2.0 development based on a recent nightly build
-22-Aug-2024 - &#x1F53A; Work in progress! &#x1F53A;   Steps 1-4 have been verified to work.  The Reference Information and steps 5+ will be (re)verified soon.
+22-Aug-2024 - &#x1F53A; Work in progress! &#x1F53A;   Steps 1-4 have been verified to work.  The Reference Information, steps 5+ in the first section, and the remaining sections will be (re)verified soon.
 
 Reference information:
 * [![Spack Nightly Workflow](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-nightly-release-alma9.yml/badge.svg)](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-nightly-release-alma9.yml)
@@ -95,7 +95,7 @@ Here are the suggested steps:
 
    # from within the drunc shell...
    # Note that it is best to use a different run number each time that you "start".
-   # Note also that the "stop_trigger_sources" currently takes a long time, and that is under investigation
+   # Note also that the "stop_trigger_sources" currently takes a long time, and this is under investigation.
    boot test/config/test-session.data.xml test-session
    fsm conf
    fsm start run_number 101
