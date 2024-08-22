@@ -91,7 +91,7 @@ Here are the suggested steps:
 1. The `appmodel` repository contains a sample configuration for a small test system.  It can be exercised using the following steps:
    ```
    # from your Linux shell command line...
-   killall drunc-controller
+   killall drunc-controller 2>/dev/null
    drunc-unified-shell ssh-standalone
 
    # from within the drunc shell...
@@ -102,15 +102,15 @@ Here are the suggested steps:
    # wait for a few seconds
    fsm disable_triggers
    fsm drain_dataflow
-   fsm stop_trigger_sources  # this step takes a while; under investigation
+   fsm stop_trigger_sources  # this step takes a while; that's under investigation
    fsm stop
    fsm scrap
    exit
 
    # if the shutdown of the system goes smoothly, you will only need to run the following command to clean up after your test:
-   killall drunc-controller
-   # however, if the shutdown does not go smoothly, the following command may be useful:
-   killall gunicorn daq_application drunc-controller drun-unified-shell
+   killall drunc-controller 2>/dev/null
+   # however, if the shutdown does _not_ go smoothly, the following command may be useful:
+   killall gunicorn daq_application drunc-controller drun-unified-shell 2>/dev/null
    ```
 
 1. `dfmodules` contains unit tests which have been updated to use OKS, they can be run with 
