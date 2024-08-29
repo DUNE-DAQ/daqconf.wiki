@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area for v5.2.0 development based on a recent nightly build
-27-Aug-2024 - &#x1F53A; Work in progress! &#x1F53A;   Steps 1-4 have been verified to work.  The Reference Information, steps 5+ in the first section, and the remaining sections will be (re)verified soon.
+29-Aug-2024 - &#x1F53A; Work in progress! &#x1F53A;   Steps 1-4 have been verified to work.  The Reference Information, steps 5+ in the first section, and the remaining sections will be (re)verified soon.
 
 Reference information:
 * [![Spack Nightly Workflow](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-nightly-release-alma9.yml/badge.svg)](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-nightly-release-alma9.yml)
@@ -31,8 +31,8 @@ Here are the suggested steps:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest_v5
-      dbt-create -n NFD_DEV_240827_A9 [work_dir_name]  # work_dir_name is optional
-      cd <work_dir_name if you specified one, or NFD_DEV_240822_A9 otherwise>
+      dbt-create -n NFD_DEV_240829_A9 [work_dir_name]  # work_dir_name is optional
+      cd <work_dir_name if you specified one, or NFD_DEV_240829_A9 otherwise>
       ```
      <!--Do not add `-q` to the `dbt-create` command as we need a local Python environment to install `drunc`-->
 
@@ -42,7 +42,6 @@ Here are the suggested steps:
 
    If you want to be able to modify the `test-session` configuration below, or if you are updating the `appmodel` schema you will need to clone the `appmodel` package. In order to run the unit tests mentioned below, you will need to clone the `dfmodules` package. To just run the integration tests or the `test-session` as defined in the release, you will not need to clone any packages.
 
-<!--
    1. decide if you want the very latest code, or a more stable set of packages that has been verified to work.
 
         Run this command to select the very latest code
@@ -53,11 +52,6 @@ Here are the suggested steps:
         ```
         export use_recent_verified_dunedaq_code=1
         ```
-            if [[ "$use_recent_verified_dunedaq_code" != "" ]]; then
-                cd appmodel; git checkout 0d325b0e99; cd ..
-                cd dfmodules; git checkout eab8ce9c25b; cd ..
-            fi
--->
 
    1. clone the repositories (the following block has some extra directory checking; it can all be copy/pasted into your shell window)
         ```
@@ -75,8 +69,12 @@ Here are the suggested steps:
             # We always get appmodel so that we can look at the configurations
             # If you want to run the dfmodules unit tests, clone dfmodules as well
             # appmodel and dfmodules are used as examples
-            git clone https://github.com/DUNE-DAQ/appmodel.git -b glm/action_plans
+            git clone https://github.com/DUNE-DAQ/appmodel.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
+            if [[ "$use_recent_verified_dunedaq_code" != "" ]]; then
+                cd appmodel; git checkout a9346f681f; cd ..
+                cd dfmodules; git checkout b2be893890; cd ..
+            fi
             cd ..
         fi
 
