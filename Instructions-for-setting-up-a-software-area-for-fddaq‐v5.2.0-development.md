@@ -211,11 +211,12 @@ fsm enable_triggers
 1. You will be able to look at monitoring metrics and errors using grafana (v5 dashboards).
 
 ### Running `listrev` with `drunc`
-1. For now, you need to check out the `gcrone/drunc-config` branch of listrev as the configuration files in the release only work with `nanorc`
-   ```
-   cd sourcecode
-   git clone https://github.com/DUNE-DAQ/listrev.git -b gcrone/drunc-config
-   cd -
+1. Setup your area:
+   ```bash
+   # optionally you can have listrev locally doing 
+   cd sourcecode       # optional
+   git clone https://github.com/DUNE-DAQ/listrev.git -b develop # optional
+   cd -                # optional                
    dbt-workarea-env
    dbt-build
    ```
