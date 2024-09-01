@@ -87,6 +87,7 @@ Here are the suggested steps:
         git clone https://github.com/DUNE-DAQ/datahandlinglibs -b glm/post_proc
         git clone https://github.com/DUNE-DAQ/dfmodules -b glm/post_proc
         git clone https://github.com/DUNE-DAQ/fdreadoutlibs -b glm/tpglibs
+        git clone https://github.com/DUNE-DAQ/fdreadoutmodules -b develop
         git clone https://github.com/DUNE-DAQ/hsilibs -b glm/post_proc
         git clone https://github.com/DUNE-DAQ/tpglibs -b aeo/config-updates
         git clone https://github.com/DUNE-DAQ/trigger -b glm/post_proc
