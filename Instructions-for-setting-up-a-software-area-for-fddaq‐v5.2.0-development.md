@@ -81,15 +81,15 @@ Here are the suggested steps:
         ```
    1. September 1st 2024: If you want to validate the action plans, the new organisation of TPG algorithms and the modified schema to enable/disable TP generation more easily checkout the following packages in the sourcecode directory:
         ```
-git clone https://github.com/DUNE-DAQ/appfwk -b eflumerf/ActionPlans_DaqModulesGroup
-git clone https://github.com/DUNE-DAQ/appmodel -b glm/tpglibs
-git clone https://github.com/DUNE-DAQ/confmodel -b eflumerf/ActionPlans_DaqModulesGroup
-git clone https://github.com/DUNE-DAQ/datahandlinglibs -b glm/post_proc
-git clone https://github.com/DUNE-DAQ/dfmodules -b glm/post_proc
-git clone https://github.com/DUNE-DAQ/fdreadoutlibs -b glm/tpglibs
-git clone https://github.com/DUNE-DAQ/hsilibs -b glm/post_proc
-git clone https://github.com/DUNE-DAQ/tpglibs -b aeo/config-updates
-git clone https://github.com/DUNE-DAQ/trigger -b glm/post_proc
+        git clone https://github.com/DUNE-DAQ/appfwk -b eflumerf/ActionPlans_DaqModulesGroup
+        git clone https://github.com/DUNE-DAQ/appmodel -b glm/tpglibs
+        git clone https://github.com/DUNE-DAQ/confmodel -b eflumerf/ActionPlans_DaqModulesGroup
+        git clone https://github.com/DUNE-DAQ/datahandlinglibs -b glm/post_proc
+        git clone https://github.com/DUNE-DAQ/dfmodules -b glm/post_proc
+        git clone https://github.com/DUNE-DAQ/fdreadoutlibs -b glm/tpglibs
+        git clone https://github.com/DUNE-DAQ/hsilibs -b glm/post_proc
+        git clone https://github.com/DUNE-DAQ/tpglibs -b aeo/config-updates
+        git clone https://github.com/DUNE-DAQ/trigger -b glm/post_proc
         ```
 1. setup the work area and build the software. NB: even if you haven't checked out any packages the `dbt-build` is necessary to install the rte script passed to the applications started by `drunc`
    ```
