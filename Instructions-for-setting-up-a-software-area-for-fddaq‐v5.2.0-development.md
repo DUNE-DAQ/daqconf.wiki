@@ -82,7 +82,7 @@ Here are the suggested steps:
    1. September 1st 2024: If you want to validate the action plans, the new organisation of TPG algorithms and the modified schema to enable/disable TP generation more easily checkout the following packages in the sourcecode directory:
 ```
 git clone https://github.com/DUNE-DAQ/appfwk -b eflumerf/ActionPlans_DaqModulesGroup
-git clone https://github.com/DUNE-DAQ/appmodules -b glm/tpglibs
+git clone https://github.com/DUNE-DAQ/appmodel -b glm/tpglibs
 git clone https://github.com/DUNE-DAQ/confmodel -b eflumerf/ActionPlans_DaqModulesGroup
 git clone https://github.com/DUNE-DAQ/datahandlinglibs -b glm/post_proc
 git clone https://github.com/DUNE-DAQ/dfmodules -b glm/post_proc
