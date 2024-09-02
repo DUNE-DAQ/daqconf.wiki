@@ -100,23 +100,19 @@ To resolve this issue, the current recommendation is to use a different physical
 We use a configuration coming from the installed drunc package to start up the `process_manager`. The choices for the test configuration include
  * `ssh-standalone.json` - ssh process manager with no `kafka` connection
  * `ssh-CERN-kafka.json` - ssh process manager with connection to the `kafka` instance running on the `np04` cluster
- * `k8s.json` - `K8s` version of drunc
+ * `ssh-pocket-kafka.json` - ssh process manager with connection to the `kafka` instance running in `pocket`.
 
 Then to run the `drunc` CLI, run for example
 ```
-drunc-unified-shell ssh-standalone
+drunc-unified-shell ssh-standalone  test/config/test-session.data.xml test-session
 ```
-This sets up `drunc`'s unified shell. 
-
-#### Boot
-You can now boot `test-session` in the same terminal using
-```
-boot test/config/test-session.data.xml test-session
-```
-In this command
- * `boot` - `drunc-unified-shell` command that parses the configuration file and looks for the session name
+This sets up `drunc`'s unified shell the arguments are:
+ * `ssh-standalone` - a shorthand for the process manager configuration `ssh-standalone.json`
  * `test/config/test-session.data.xml` - `appmodel` configuration file
  * `test-session` - session name.  Note that the session name refers to the name of the `Session` object in OKS configuration database and is not just an arbitrary string.
+
+#### Boot
+You can now boot `test-session` in the same terminal using the `boot` command. This command parses the configuration file and looks for the session name (both of which were provided to the drunc unified shell arguments).
 
 #### Finite State Machine (FSM) sequences
 The FSM will then take all the commands for operating the run control. An outline of the operating instructions can be found in https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc.
@@ -124,11 +120,11 @@ The FSM will then take all the commands for operating the run control. An outlin
 Some examples:
 
 ```
-fsm conf
-fsm start run_number 101
-fsm enable_triggers
+conf
+start run_number 101
+enable-triggers
 ```
-
+Specific FSM documentation can be found [here](https://github.com/DUNE-DAQ/drunc/wiki/FSM)
 ### The `test-session` Example Configuration (And setting up your own)
 
 * The current example configuration is here: https://github.com/DUNE-DAQ/appmodel/blob/develop/test/config/test-session.data.xml.
@@ -174,12 +170,11 @@ fsm enable_triggers
    dbt-workarea-env
    dbt-build
    ```
-1. Launch `drunc-unified-shell` as in the `test-session` above
-1. In the drunc shell, boot the `lr-session`
+1. Launch `drunc-unified-shell` as in the `test-session` above, with the listrev configuration and session name:
    ```
-   boot config/lrSession.data.xml lr-session
+   drunc-unified-shell ssh-standalone config/lrSession.data.xml lr-session
    ```
-1. Start a run, wait a while and stop the run
+1. Boot, start a run, wait a while and stop the run
 
 #### Evaluating the `listrev` Run
    * `grep Exiting log_*lr-session_listrev*` Will show the reported statistics. 
