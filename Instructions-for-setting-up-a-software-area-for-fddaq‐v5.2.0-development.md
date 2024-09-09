@@ -91,21 +91,22 @@ Here are the suggested steps:
    ```
    # from your Linux shell command line...
    killall drunc-controller 2>/dev/null
-   drunc-unified-shell ssh-standalone
+   drunc-unified-shell ssh-standalone test/config/test-session.data.xml test-session
 
    # from within the drunc shell...
    # Note that it is best to use a different run number each time that you "start".
    # Note also that the "stop_trigger_sources" currently takes a long time, and this is under investigation.
-   boot test/config/test-session.data.xml test-session
-   fsm conf
-   fsm start run_number 101
-   fsm enable_triggers
+   drunc-unified-shell ssh-standalone test/config/test-session.data.xml test-session
+   boot
+   conf
+   start run_number 101
+   enable_triggers
    # wait for a few seconds
-   fsm disable_triggers
-   fsm drain_dataflow
-   fsm stop_trigger_sources
-   fsm stop
-   fsm scrap
+   disable_triggers
+   drain_dataflow
+   stop_trigger_sources
+   stop
+   scrap
    exit
 
    # if the shutdown of the system goes smoothly, you will only need to run the following command to clean up after your test:
@@ -134,45 +135,7 @@ Here are the suggested steps:
    ```
 
 ### Running the `test-session` example configuration from `appmodel` with `drunc`
-#### Prerequisites
-The connectivity service currently has statically defined ports, hence you need to check if there are any other `drunc` users on the physical host you are running on. If there are, when you `boot` you will likely get an error of 
-```
-drunc.utils.grpc_utils.ServerUnreachable: ('failed to connect to all addresses; last error: UNKNOWN: ipv4:127.0.0.1:3333: connection attempt timed out before receiving SETTINGS frame', 14)
-```
-To resolve this issue, the current recommendation is to use a different physical host on which there are no other `drunc` users.
-
-#### Drunc Configuration
-We use a configuration coming from the installed drunc package to start up the `process_manager`. The choices for the test configuration include
- * `ssh-standalone.json` - ssh process manager with no `kafka` connection
- * `ssh-CERN-kafka.json` - ssh process manager with connection to the `kafka` instance running on the `np04` cluster
- * `k8s.json` - `K8s` version of drunc
-
-Then to run the `drunc` CLI, run for example
-```
-drunc-unified-shell ssh-standalone
-```
-This sets up `drunc`'s unified shell. 
-
-#### Boot
-You can now boot `test-session` in the same terminal using
-```
-boot test/config/test-session.data.xml test-session
-```
-In this command
- * `boot` - `drunc-unified-shell` command that parses the configuration file and looks for the session name
- * `test/config/test-session.data.xml` - `appmodel` configuration file
- * `test-session` - session name.  Note that the session name refers to the name of the `Session` object in OKS configuration database and is not just an arbitrary string.
-
-#### Finite State Machine (FSM) sequences
-The FSM will then take all the commands for operating the run control. An outline of the operating instructions can be found in https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc.
-
-Some examples:
-
-```
-fsm conf
-fsm start run_number 101
-fsm enable_triggers
-```
+Look [here](https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc).
 
 ### The `test-session` Example Configuration (And setting up your own)
 
