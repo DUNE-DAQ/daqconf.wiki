@@ -109,9 +109,13 @@ Here are the suggested steps:
    stop-trigger-sources
    stop
    scrap
+   terminate
    exit
 
-   # wait for N seconds for controller processes to exit
+   # Or, you can run everything in one Linux shell command:
+   ssh-standalone test/config/test-session.data.xml test-session boot conf start 108 enable-triggers wait 10 disable-triggers drain-dataflow stop-trigger-sources stop scrap terminate
+
+   # after you exit `drunc`, you should wait for ~30 seconds for controller processes to exit before starting another session
    ```
 
 1. `dfmodules` contains unit tests which have been updated to use OKS, they can be run with 
