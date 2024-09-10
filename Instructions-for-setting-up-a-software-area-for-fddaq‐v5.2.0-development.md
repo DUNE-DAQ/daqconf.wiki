@@ -71,7 +71,7 @@ Here are the suggested steps:
             # appmodel and dfmodules are used as examples
             git clone https://github.com/DUNE-DAQ/appmodel.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
-            if [[ "$use_recent_verified_dunedaq_code" != "" ]]; then
+            if [[ "$use_very_latest_dunedaq_code" == "" ]]; then
                 cd appmodel; git checkout 6de5890814; cd ..
                 cd dfmodules; git checkout 56be2ee571; cd ..
             fi
@@ -84,7 +84,7 @@ Here are the suggested steps:
    ```
    source env.sh
    git clone https://github.com/DUNE-DAQ/drunc.git -b develop
-   if [[ "$use_recent_verified_dunedaq_code" != "" ]]; then
+   if [[ "$use_very_latest_dunedaq_code" == "" ]]; then
        cd drunc; git checkout 65ac46e480; cd ..
    fi
    cd drunc; pip install -U .; cd ..
