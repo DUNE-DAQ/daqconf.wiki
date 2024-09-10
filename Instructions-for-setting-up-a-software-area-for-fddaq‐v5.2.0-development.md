@@ -72,8 +72,8 @@ Here are the suggested steps:
             git clone https://github.com/DUNE-DAQ/appmodel.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             if [[ "$use_recent_verified_dunedaq_code" != "" ]]; then
-                cd appmodel; git checkout a9346f681f; cd ..
-                cd dfmodules; git checkout b2be893890; cd ..
+                cd appmodel; git checkout 6de5890814; cd ..
+                cd dfmodules; git checkout 56be2ee571; cd ..
             fi
             cd ..
         fi
@@ -84,6 +84,9 @@ Here are the suggested steps:
    ```
    source env.sh
    git clone https://github.com/DUNE-DAQ/drunc.git -b develop
+   if [[ "$use_recent_verified_dunedaq_code" != "" ]]; then
+       cd drunc; git checkout 65ac46e480; cd ..
+   fi
    cd drunc; pip install -U .; cd ..
    dbt-build -j 20
    dbt-workarea-env
@@ -92,7 +95,6 @@ Here are the suggested steps:
 1. The `appmodel` repository contains a sample configuration for a small test system.  It can be exercised using the following steps:
    ```
    # from your Linux shell command line...
-   killall drunc-controller 2>/dev/null
    drunc-unified-shell ssh-standalone test/config/test-session.data.xml test-session
 
    # from within the drunc shell...
@@ -109,10 +111,7 @@ Here are the suggested steps:
    scrap
    exit
 
-   # if the shutdown of the system goes smoothly, you will only need to run the following command to clean up after your test:
-   killall drunc-controller 2>/dev/null
-   # however, if the shutdown does not go smoothly, the following command may be useful:
-   killall gunicorn daq_application drunc-controller drun-unified-shell 2>/dev/null
+   # wait for N seconds for controller processes to exit
    ```
 
 1. `dfmodules` contains unit tests which have been updated to use OKS, they can be run with 
