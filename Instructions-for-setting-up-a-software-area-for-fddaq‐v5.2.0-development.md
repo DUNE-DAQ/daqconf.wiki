@@ -99,12 +99,12 @@ Here are the suggested steps:
    # Note that it is best to use a different run number each time that you "start".
    boot
    conf
-   start run_number 101
-   enable_triggers
+   start 101
+   enable-triggers
    # wait for a few seconds
-   disable_triggers
-   drain_dataflow
-   stop_trigger_sources
+   disable-triggers
+   drain-dataflow
+   stop-trigger-sources
    stop
    scrap
    exit
