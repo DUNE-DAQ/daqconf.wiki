@@ -82,11 +82,11 @@ Here are the suggested steps:
 
 1. setup the work area and build the software. NB: even if you haven't checked out any packages the `dbt-build` is necessary to install the rte script passed to the applications started by `drunc`
    ```
-   git clone https://github.com/DUNE-DAQ/drunc.git -b develop
-   cd drunc; pip install -U .; pip install -U .; cd ..  # seems to need to be installed twice to work
    source env.sh
    dbt-build -j 20
    dbt-workarea-env
+   git clone https://github.com/DUNE-DAQ/drunc.git -b develop
+   cd drunc; pip install -U .; cd ..
    ```
 
 1. The `appmodel` repository contains a sample configuration for a small test system.  It can be exercised using the following steps:
