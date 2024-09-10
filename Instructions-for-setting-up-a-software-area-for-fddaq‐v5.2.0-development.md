@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area for v5.2.0 development based on a recent nightly build
-29-Aug-2024 - &#x1F53A; Work in progress! &#x1F53A;   Steps 1-4 have been verified to work.  The Reference Information, steps 5+ in the first section, and the remaining sections will be (re)verified soon.
+10-Sep-2024 - &#x1F53A; Work in progress! &#x1F53A;   Steps 1-4 have been verified to work.  The Reference Information, steps 5+ in the first section, and the remaining sections will be (re)verified soon.
 
 Reference information:
 * [![Spack Nightly Workflow](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-nightly-release-alma9.yml/badge.svg)](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-nightly-release-alma9.yml)
@@ -31,8 +31,8 @@ Here are the suggested steps:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest_v5
-      dbt-create -n NFD_DEV_240901_A9 [work_dir_name]  # work_dir_name is optional
-      cd <work_dir_name if you specified one, or NFD_DEV_240901_A9 otherwise>
+      dbt-create -n NFD_DEV_240910_A9 [work_dir_name]  # work_dir_name is optional
+      cd <work_dir_name if you specified one, or NFD_DEV_240910_A9 otherwise>
       ```
      <!--Do not add `-q` to the `dbt-create` command as we need a local Python environment to install `drunc`-->
 
@@ -82,6 +82,8 @@ Here are the suggested steps:
 
 1. setup the work area and build the software. NB: even if you haven't checked out any packages the `dbt-build` is necessary to install the rte script passed to the applications started by `drunc`
    ```
+   git clone https://github.com/DUNE-DAQ/drunc.git -b develop
+   cd drunc; pip install -U .; cd ..
    source env.sh
    dbt-build -j 20
    dbt-workarea-env
@@ -95,8 +97,6 @@ Here are the suggested steps:
 
    # from within the drunc shell...
    # Note that it is best to use a different run number each time that you "start".
-   # Note also that the "stop_trigger_sources" currently takes a long time, and this is under investigation.
-   drunc-unified-shell ssh-standalone test/config/test-session.data.xml test-session
    boot
    conf
    start run_number 101
