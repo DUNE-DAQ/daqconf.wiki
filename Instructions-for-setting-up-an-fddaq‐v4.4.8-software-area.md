@@ -46,6 +46,12 @@ Here are the suggested steps:
         else
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b fddaq-v4.4.7
+            git clone https://github.com/DUNE-DAQ/daqconf.git -b patch/fddaq-v4.4.x
+            git clone https://github.com/DUNE-DAQ/fddaqconf.git -b fddaq-v4.4.7
+            git clone https://github.com/DUNE-DAQ/triggeralgs.git -b patch/fddaq-v4.4.x
+            git clone https://github.com/DUNE-DAQ/trigger.git -b fddaq-v4.4.7
+            git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b patch/fddaq-v4.4.x
+            git clone https://github.com/DUNE-DAQ/fdreadoutmodules.git -b fddaq-v4.4.7
             cd ..
         fi
 
