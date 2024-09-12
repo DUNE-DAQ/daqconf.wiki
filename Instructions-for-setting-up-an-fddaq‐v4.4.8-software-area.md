@@ -49,7 +49,7 @@ Here are the suggested steps:
             git clone https://github.com/DUNE-DAQ/daqconf.git -b patch/fddaq-v4.4.x
             git clone https://github.com/DUNE-DAQ/fddaqconf.git -b fddaq-v4.4.7
             git clone https://github.com/DUNE-DAQ/triggeralgs.git -b patch/fddaq-v4.4.x
-            git clone https://github.com/DUNE-DAQ/trigger.git -b fddaq-v4.4.7
+            git clone https://github.com/DUNE-DAQ/trigger.git -b coredaq-v4.5.7
             git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b patch/fddaq-v4.4.x
             git clone https://github.com/DUNE-DAQ/fdreadoutmodules.git -b fddaq-v4.4.7
             cd ..
