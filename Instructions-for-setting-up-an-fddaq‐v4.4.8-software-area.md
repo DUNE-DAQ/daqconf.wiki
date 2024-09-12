@@ -27,7 +27,7 @@ Here are the suggested steps:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt fddaq-v4.4.7
-      dbt-create fddaq-v4.4.7-a9 <work_dir>
+      dbt-create fddaq-v4.4.8-a9 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -45,13 +45,7 @@ Here are the suggested steps:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b fddaq-v4.4.7
-            git clone https://github.com/DUNE-DAQ/daqconf.git -b patch/fddaq-v4.4.x
-            git clone https://github.com/DUNE-DAQ/fddaqconf.git -b fddaq-v4.4.7
-            git clone https://github.com/DUNE-DAQ/triggeralgs.git -b patch/fddaq-v4.4.x
-            git clone https://github.com/DUNE-DAQ/trigger.git -b coredaq-v4.5.7
-            git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b patch/fddaq-v4.4.x
-            git clone https://github.com/DUNE-DAQ/fdreadoutmodules.git -b fddaq-v4.4.7
+            git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b fddaq-v4.4.8
             cd ..
         fi
 
