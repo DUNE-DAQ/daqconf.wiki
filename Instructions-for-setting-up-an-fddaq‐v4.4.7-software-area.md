@@ -1,4 +1,4 @@
-## Instructions for setting up a software area to work with the fddaq-v4.4.6 patch release
+## Instructions for setting up a software area to work with the fddaq-v4.4.7 patch release
 12-Sep-2024 - Work in progress (the steps below been verified to work)
 
 Reference information:
