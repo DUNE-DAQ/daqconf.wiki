@@ -223,6 +223,56 @@ Here are suggested steps for enabling and viewing debug messages in the TRACE me
 * set up your software area, if needed (e.g. `cd <work_dir>; source ./dbt-env.sh ; dbt-workarea-env`)
 * `export TRACE_FILE=$DBT_AREA_ROOT/log/${USER}_dunedaq.trace`
    * this tells TRACE which file on disk to use for its memory buffer, and in this way, enables TRACE in your shell environment and in subsequent runs of the system with `nanorc`.
+* edit your the OKS session that you are using to add the TRACE_FILE env var to the `drunc` environment:
+   * the highlighted lines in the following snippet of a config.data.xml file should be added (with the appropriate value for TRACE_FILE for your software area)
+
+```
+<obj class="Session" id="mdapp-basic-session">
+ <attr name="use_connectivity_server" type="bool" val="1"/>
+ <attr name="connectivity_service_interval_ms" type="u32" val="2000"/>
+ <attr name="data_request_timeout_ms" type="u32" val="1000"/>
+ <attr name="data_rate_slowdown_factor" type="u32" val="1"/>
+ <rel name="environment">
+  <ref class="Variable" id="session-env-session-name-0"/>
+  <ref class="Variable" id="session-env-session-name-1"/>
+  <ref class="Variable" id="session-env-ers-verb"/>
+  <ref class="Variable" id="session-env-ers-info"/>
+  <ref class="Variable" id="session-env-ers-warning"/>
+  <ref class="Variable" id="session-env-ers-error"/>
+  <ref class="Variable" id="session-env-ers-fatal"/>
+  <ref class="Variable" id="session-env-connectivity-server"/>
+  <ref class="Variable" id="session-env-connectivity-port"/>
+  <ref class="Variable" id="daqapp-cli-configuration"/>
+  <ref class="Variable" id="session-env-trace_file"/>
+ </rel>
+ <rel name="disabled">
+ </rel>
+ <rel name="segment" class="Segment" id="root-segment"/>
+ <rel name="infrastructure_applications">
+  <ref class="ConnectionService" id="local-connection-server"/>
+  <ref class="OpMonService" id="local-opmon-application-service"/>
+ </rel>
+ <rel name="detector_configuration" class="DetectorConfig" id="dummy-detector"/>
+</obj>
+
+...
+
+<obj class="Variable" id="session-env-ers-warning">
+ <attr name="name" type="string" val="DUNEDAQ_ERS_WARNING"/>
+ <attr name="value" type="string" val="erstrace,throttle,lstdout"/>
+</obj>
+
+<obj class="Variable" id="session-env-trace_file">
+ <attr name="name" type="string" val="TRACE_FILE"/>
+ <attr name="value" type="string" val="/home/nfs/biery/dunedaq/16SepFDv5Test_0858/log/biery_dunedaq.trace"/>
+</obj>
+
+<obj class="Variable" id="session-env-session-name-0">
+ <attr name="name" type="string" val="DUNEDAQ_PARTITION"/>
+ <attr name="value" type="string" val="mdapp-basic-session"/>
+</obj>
+```
+
 * run the application using the `nanorc` commands described above
    * this populates the list of already-enabled TRACE levels so that you can view them in the next step
 * run `tlvls`
