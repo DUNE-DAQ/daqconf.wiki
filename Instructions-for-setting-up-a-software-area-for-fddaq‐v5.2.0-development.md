@@ -226,6 +226,9 @@ Here are suggested steps for enabling and viewing debug messages in the TRACE me
 * edit your the OKS session that you are using to add the TRACE_FILE env var to the `drunc` environment:
    * the highlighted lines in the following snippet of a config.data.xml file should be added (with the appropriate value for TRACE_FILE for your software area)
 
+<details>
+   <summary>Session snippet:</summary>
+
 ```
 <obj class="Session" id="mdapp-basic-session">
  <attr name="use_connectivity_server" type="bool" val="1"/>
@@ -243,7 +246,7 @@ Here are suggested steps for enabling and viewing debug messages in the TRACE me
   <ref class="Variable" id="session-env-connectivity-server"/>
   <ref class="Variable" id="session-env-connectivity-port"/>
   <ref class="Variable" id="daqapp-cli-configuration"/>
-  <ref class="Variable" id="session-env-trace_file"/>
+  <ref class="Variable" id="session-env-trace_file"/>   ### add a line like this ###
  </rel>
  <rel name="disabled">
  </rel>
@@ -262,7 +265,7 @@ Here are suggested steps for enabling and viewing debug messages in the TRACE me
  <attr name="value" type="string" val="erstrace,throttle,lstdout"/>
 </obj>
 
-<obj class="Variable" id="session-env-trace_file">
+<obj class="Variable" id="session-env-trace_file">  ### add these 4 lines, also ###
  <attr name="name" type="string" val="TRACE_FILE"/>
  <attr name="value" type="string" val="/home/nfs/biery/dunedaq/16SepFDv5Test_0858/log/biery_dunedaq.trace"/>
 </obj>
@@ -272,6 +275,7 @@ Here are suggested steps for enabling and viewing debug messages in the TRACE me
  <attr name="value" type="string" val="mdapp-basic-session"/>
 </obj>
 ```
+</details>
 
 * run the application using the `nanorc` commands described above
    * this populates the list of already-enabled TRACE levels so that you can view them in the next step
