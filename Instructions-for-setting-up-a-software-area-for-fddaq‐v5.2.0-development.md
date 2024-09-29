@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area for v5.2.0 development based on a recent nightly build
-26-Sep-2024 - &#x1F53A; Work in progress! &#x1F53A;   Steps 1-8 in the first section have been verified to work.  The Reference Information, and the remaining sections, will be (re)verified soon.
+29-Sep-2024 - &#x1F53A; Work in progress! &#x1F53A;   Steps 1-8 in the first section have been verified to work.  The Reference Information, and the remaining sections, will be (re)verified soon.
 
 Reference information:
 * [![Spack Nightly Workflow](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-nightly-release-alma9.yml/badge.svg)](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-nightly-release-alma9.yml)
@@ -31,8 +31,8 @@ Here are the suggested steps:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest_v5
-      dbt-create -n NFD_DEV_240926_A9 [work_dir_name]  # work_dir_name is optional
-      cd <work_dir_name if you specified one, or NFD_DEV_240926_A9 otherwise>
+      dbt-create -n NFD_DEV_240929_A9 [work_dir_name]  # work_dir_name is optional
+      cd <work_dir_name if you specified one, or NFD_DEV_240929_A9 otherwise>
       ```
      <!--Do not add `-q` to the `dbt-create` command as we need a local Python environment to install `drunc`-->
 
@@ -73,9 +73,9 @@ Here are the suggested steps:
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b develop
             if [[ "$use_very_latest_dunedaq_code" == "" ]]; then
-                cd appmodel; git checkout 6b48b2cdceb; cd ..
+                cd appmodel; git checkout fa393f4ba5; cd ..
                 cd dfmodules; git checkout 8678c63293; cd ..
-                cd daqsystemtest; git checkout 463aa957cae; cd ..
+                cd daqsystemtest; git checkout be4f1237c; cd ..
             fi
             cd ..
         fi
@@ -92,7 +92,7 @@ Here are the suggested steps:
 1. The `appmodel` repository contains a sample configuration for a small test system.  It can be exercised using the following steps:
    ```
    # from your Linux shell command line...
-   drunc-unified-shell ssh-standalone test/config/test-session.data.xml test-session
+   drunc-unified-shell ssh-standalone config/daqsystemtest/example-configs.data.xml local-1x1-config
 
    # from within the drunc shell...
    # Note that it is best to use a different run number each time that you "start".
@@ -110,7 +110,7 @@ Here are the suggested steps:
    exit
 
    # Or, you can run everything in one Linux shell command:
-   drunc-unified-shell ssh-standalone test/config/test-session.data.xml test-session boot wait 5 conf wait 3 start 101 enable-triggers wait 10 disable-triggers drain-dataflow stop-trigger-sources stop scrap terminate
+   drunc-unified-shell ssh-standalone config/daqsystemtest/example-configs.data.xml local-1x1-config boot wait 10 conf wait 10 start 101 wait 10  enable-triggers wait 10 disable-triggers drain-dataflow stop-trigger-sources stop scrap terminate
 
    # after you exit `drunc`, you should wait for ~30 seconds for controller processes to exit before starting another session
    ```
