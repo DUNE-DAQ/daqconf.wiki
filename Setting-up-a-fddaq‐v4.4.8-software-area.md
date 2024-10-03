@@ -1,5 +1,5 @@
 ## Instructions for setting up a software area to work with the fddaq-v4.4.8 patch release
-12-Sep-2024 - Work in progress (the steps below been verified to work)
+02-Oct-2024 - Work in progress (the steps below been verified to work)
 
 Reference information:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -26,7 +26,7 @@ Here are the suggested steps:
       ```
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-      setup_dbt fddaq-v4.4.7
+      setup_dbt fddaq-v4.4.8
       dbt-create fddaq-v4.4.8-a9 <work_dir>
       cd <work_dir>
       ```
