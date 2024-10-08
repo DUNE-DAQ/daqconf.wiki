@@ -76,6 +76,16 @@ Here are the suggested steps:
                 cd appmodel; git checkout 35adc5c981; cd ..
                 cd dfmodules; git checkout 8678c63293; cd ..
                 cd daqsystemtest; git checkout eccbf0d5b; cd ..
+            else
+                git clone https://github.com/DUNE-DAQ/appfwk.git -b develop
+                git clone https://github.com/DUNE-DAQ/cmdlib.git -b develop
+                git clone https://github.com/DUNE-DAQ/confmodel.git -b develop
+                git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b develop
+                git clone https://github.com/DUNE-DAQ/fdreadoutmodules.git -b develop
+                git clone https://github.com/DUNE-DAQ/hdf5libs.git -b develop
+                git clone https://github.com/DUNE-DAQ/hsilibs.git -b develop
+                git clone https://github.com/DUNE-DAQ/rcif.git -b develop
+                git clone https://github.com/DUNE-DAQ/trigger.git -b develop
             fi
             cd ..
         fi
@@ -85,6 +95,10 @@ Here are the suggested steps:
 1. setup the work area and build the software. NB: even if you haven't checked out any packages the `dbt-build` is necessary to install the rte script passed to the applications started by `drunc`
    ```
    source env.sh
+   git clone https://github.com/DUNE-DAQ/integrationtest.git -b develop
+   cd integrationtest; pip install -U .; cd ..
+   git clone https://github.com/DUNE-DAQ/drunc.git -b develop
+   cd drunc; pip install -U .; cd ..
    dbt-build -j 20
    dbt-workarea-env
    ```
