@@ -138,7 +138,7 @@ Here are the suggested steps:
 
 1. Integration tests can be run straight from the release with
    ```
-   pytest -s $DUNE_DAQ_RELEASE_SOURCE/daqsystemtest/integtest/minimal_system_quick_test.py
+   pytest -s ${DAQSYSTEMTEST_SHARE}/integtest/minimal_system_quick_test.py
    ```
 1. If developing `drunc` or `druncschema`, after these are cloned run `pip install` in the corresponding `sourcecode` subdirectories. Run `dbt-workarea-env` in the root of the working directory. 
 
