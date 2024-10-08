@@ -95,10 +95,12 @@ Here are the suggested steps:
 1. setup the work area and build the software. NB: even if you haven't checked out any packages the `dbt-build` is necessary to install the rte script passed to the applications started by `drunc`
    ```
    source env.sh
-   git clone https://github.com/DUNE-DAQ/integrationtest.git -b develop
-   cd integrationtest; pip install -U .; cd ..
-   git clone https://github.com/DUNE-DAQ/drunc.git -b develop
-   cd drunc; pip install -U .; cd ..
+   if [[ "$use_very_latest_dunedaq_code" == "" ]]; then
+      git clone https://github.com/DUNE-DAQ/integrationtest.git -b develop
+      cd integrationtest; pip install -U .; cd ..
+      git clone https://github.com/DUNE-DAQ/drunc.git -b develop
+      cd drunc; pip install -U .; cd ..
+   fi
    dbt-build -j 20
    dbt-workarea-env
    ```
