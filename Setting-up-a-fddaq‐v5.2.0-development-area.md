@@ -40,7 +40,9 @@ Here are the suggested steps:
 
 1. add any desired repositories to the /sourcecode area. Some examples are provided in this section.  
 
+<!--
    If you want to be able to modify the `test-session` configuration below, or if you are updating the `appmodel` schema you will need to clone the `appmodel` package. In order to run the unit tests mentioned below, you will need to clone the `dfmodules` package. To just run the integration tests or the `test-session` as defined in the release, you will not need to clone any packages.
+-->
 
    1. decide if you want the very latest code, or a more stable set of packages that has been verified to work.
 
@@ -134,6 +136,7 @@ Here are the suggested steps:
    dbt-workarea-env  # if needed
    ```
 
+<!--
 ### Running the `test-session` example configuration from `appmodel` with `drunc`
 Look [here](https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc).
 
@@ -195,7 +198,7 @@ Look [here](https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc).
    * The example is targeted at 100 Hz, so the expected number of messages seen by ReversedListValidator should be at least 100 times the run duration. There should be three lists in each message (from the three generators), so it should report 300 times the run duration for the number of lists.
    * Messages are round-robined to the two reversers, so each should see 50*run_duration messages and 150*run_duration lists. They should have approximately equal values for the reported counters.
    * Generators should generate 100*run_duration lists and send all (or almost all) of them.
-
+-->
 
 ### Useful DBT and Spack commands for software areas
 
@@ -214,6 +217,7 @@ When running with _drunc_, metrics reports appear in the `info_*.json` files tha
 
 It is also possible to monitor the system using a [graphic interface](https://github.com/DUNE-DAQ/kafkaopmon/wiki/Graphic-operational-monitoring).
 
+<!--
 ### Steps to enable and view TRACE debug messages 
 
 Here are suggested steps for enabling and viewing debug messages in the TRACE memory buffer:
@@ -297,3 +301,4 @@ A couple of additional notes:
    * `toffM -n <TRACE NAME> <level>` disables the specified level for the specified TRACE name
    * `toffMg <level>` disables the specified level for *all* TRACE names
    * `tlvlM -n <TRACE name> <mask>` explicitly sets (and un-sets) the levels specified in the bitmask
+-->
