@@ -41,10 +41,6 @@ Here are the suggested steps:
 
 1. add any desired repositories to the /sourcecode area. Some examples are provided in this section.  
 
-<!--
-   If you want to be able to modify the `test-session` configuration below, or if you are updating the `appmodel` schema you will need to clone the `appmodel` package. In order to run the unit tests mentioned below, you will need to clone the `dfmodules` package. To just run the integration tests or the `test-session` as defined in the release, you will not need to clone any packages.
--->
-
    1. decide if you want the very latest code, or a more stable set of packages that has been verified to work.
 
         Run this command to select the very latest code
