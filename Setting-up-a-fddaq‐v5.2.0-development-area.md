@@ -75,6 +75,8 @@ Here are the suggested steps:
                 cd appmodel; git checkout 2e6998d8e64; cd ..
                 cd dfmodules; git checkout b61515716f0; cd ..
                 cd daqsystemtest; git checkout 5c5e63d887bf; cd ..
+            else
+                git clone https://github.com/DUNE-DAQ/trigger.git -b develop
             fi
             cd ..
         fi
