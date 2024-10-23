@@ -95,7 +95,7 @@ Here are the suggested steps:
 
    # from within the drunc shell...
    # Note that it is best to use a different run number each time that you "start".
-   boot
+   boot --no-override-logs
    conf
    start 101
    enable-triggers
@@ -109,9 +109,9 @@ Here are the suggested steps:
    exit
 
    # Or, you can run everything in one Linux shell command:
-   drunc-unified-shell ssh-standalone config/daqsystemtest/example-configs.data.xml local-1x1-config boot wait 5 conf wait 3 start 101 enable-triggers wait 10 disable-triggers drain-dataflow stop-trigger-sources stop scrap terminate
+   drunc-unified-shell ssh-standalone config/daqsystemtest/example-configs.data.xml local-1x1-config boot --no-override-logs wait 5 conf wait 3 start 101 enable-triggers wait 10 disable-triggers drain-dataflow stop-trigger-sources stop scrap terminate
 
-   # after you exit `drunc`, you should wait for ~30 seconds for controller processes to exit before starting another session
+   # after you exit `drunc`, you should wait for several seconds for controller processes to exit before starting another session
    ```
 
 1. `dfmodules` contains unit tests which have been updated to use OKS, they can be run with 
