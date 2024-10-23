@@ -90,6 +90,11 @@ Here are the suggested steps:
 
 1. The `daqsystemtest` repository contains a sample configuration for a small test system.  It can be exercised using the following steps:
    ```
+   # Modify your local copy of the example configs to have a randomly-generated (and therefore hopefully
+   # reasonably unique) port number for the ConnectivityService.  This will help avoid collisions between users
+   # running these examples at the same time on the same computer.
+   <coming soon!>
+
    # from your Linux shell command line...
    drunc-unified-shell ssh-standalone config/daqsystemtest/example-configs.data.xml local-1x1-config
 
