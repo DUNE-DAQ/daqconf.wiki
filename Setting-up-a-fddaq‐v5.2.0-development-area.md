@@ -13,7 +13,7 @@ Reference information:
 * [Tag Collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk)
 * [OKS System Description](https://github.com/DUNE-DAQ/dal/blob/develop/docs/README.md)
 * [DBE Editor Documentation](https://dune-daq-sw.readthedocs.io/en/latest/packages/dbe)
-* [Generate Configuration Diagrams](https://dune-daq-sw.readthedocs.io/en/latest/packages/appmodel/#creating-a-diagram-of-your-configuration)
+* [Generate Configuration Diagrams](https://dune-daq-sw.readthedocs.io/en/latest/packages/daqconf/ConfigPlotting/)
 
 Here are the suggested steps:
 
