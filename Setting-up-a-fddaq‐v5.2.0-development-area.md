@@ -75,6 +75,13 @@ Here are the suggested steps:
                 cd appmodel; git checkout ad79ecee077; cd ..
                 cd dfmodules; git checkout c5969428e39; cd ..
                 cd daqsystemtest; git checkout d07c8783ee9; cd ..
+            else
+                git clone https://github.com/DUNE-DAQ/datahandlinglibs.git -b develop
+                git clone https://github.com/DUNE-DAQ/hsilibs.git -b develop
+                git clone https://github.com/DUNE-DAQ/iomanager.git -b develop
+                git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b develop
+                git clone https://github.com/DUNE-DAQ/fdreadoutmodules.git -b develop
+                git clone https://github.com/DUNE-DAQ/rawdatautils.git -b develop
             fi
             cd ..
         fi
