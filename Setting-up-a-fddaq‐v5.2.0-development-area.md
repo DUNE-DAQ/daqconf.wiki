@@ -90,7 +90,7 @@ Here are the suggested steps:
 
 1. Set the ConnectivityService port in your local copy of the example configurations to a random available port number.  This helps avoids conflicts between users running example systems on the same computer at the same time.
    ```
-   daqconf_set_connectivity_service_port  # running this with no argument gets a random port
+   daqconf_set_connectivity_service_port local-1x1-config config/daqsystemtest/example-configs.data.xml
    ```
 
 1. The `daqsystemtest` repository contains a sample configuration for a small test system.  It can be exercised using the following steps:
