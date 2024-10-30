@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area for v5.2.0 development based on a recent nightly build
-29-Oct-2024 - &#x1F53A; Work in progress! &#x1F53A;   Steps 1-8 in the first section have been verified to work.  The Reference Information, and the remaining sections, will be (re)verified soon.
+30-Oct-2024 - &#x1F53A; Work in progress! &#x1F53A;   Steps 1-8 in the first section have been verified to work.  The Reference Information, and the remaining sections, will be (re)verified soon.
 
 Reference information:
 * [![Spack Nightly Workflow](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-nightly-release-alma9.yml/badge.svg)](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-nightly-release-alma9.yml)
@@ -32,8 +32,8 @@ Here are the suggested steps:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest_v5
-      dbt-create -n NFD_DEV_241029_A9 [work_dir_name]  # work_dir_name is optional
-      cd <work_dir_name if you specified one, or NFD_DEV_241029_A9 otherwise>
+      dbt-create -n NFD_DEV_241030_A9 [work_dir_name]  # work_dir_name is optional
+      cd <work_dir_name if you specified one, or NFD_DEV_241030_A9 otherwise>
       ```
      <!--Do not add `-q` to the `dbt-create` command as we need a local Python environment to install `drunc`-->
 
@@ -74,14 +74,7 @@ Here are the suggested steps:
             if [[ "$use_very_latest_dunedaq_code" == "" ]]; then
                 cd appmodel; git checkout ad79ecee077; cd ..
                 cd dfmodules; git checkout c5969428e39; cd ..
-                cd daqsystemtest; git checkout d07c8783ee9; cd ..
-            else
-                git clone https://github.com/DUNE-DAQ/datahandlinglibs.git -b develop
-                git clone https://github.com/DUNE-DAQ/hsilibs.git -b develop
-                git clone https://github.com/DUNE-DAQ/iomanager.git -b develop
-                git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b develop
-                git clone https://github.com/DUNE-DAQ/fdreadoutmodules.git -b develop
-                git clone https://github.com/DUNE-DAQ/rawdatautils.git -b develop
+                cd daqsystemtest; git checkout 4862d0231ae; cd ..
             fi
             cd ..
         fi
