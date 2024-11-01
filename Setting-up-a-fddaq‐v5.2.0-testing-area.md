@@ -33,6 +33,7 @@ Here are the suggested steps:
       setup_dbt latest_v5
       dbt-create -b candidate fddaq-v5.2.0-rc1-a9 [work_dir_name]  # work_dir_name is optional
       cd <work_dir_name if you specified one, or fddaq-v5.2.0-rc1-a9 otherwise>
+      # or dbt-setup-release -b candidate fddaq-v5.2.0-rc1-a9
       ```
      <!--Do not add `-q` to the `dbt-create` command as we need a local Python environment to install `drunc`-->
 
