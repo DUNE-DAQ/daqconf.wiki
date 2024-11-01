@@ -1,4 +1,4 @@
-## Instructions for setting up a Far Detector software area for v5.2.0 development based on a recent nightly build
+## Instructions for setting up a Far Detector software area for post-v5.2.0 development based on a recent nightly build
 01-Nov-2024 - &#x1F53A; Work in progress! &#x1F53A;   Steps 1-8 in the first section have been verified to work.  The Reference Information, and the remaining sections, will be (re)verified soon.
 
 Reference information:
