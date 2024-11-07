@@ -37,9 +37,9 @@ Here are the suggested steps:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest_v5
-      dbt-create -b candidate fddaq-v5.2.0-rc2-a9 [work_dir_name]  # work_dir_name is optional
-      cd <work_dir_name if you specified one, or fddaq-v5.2.0-rc2-a9 otherwise>
-      # or dbt-setup-release -b candidate fddaq-v5.2.0-rc2-a9
+      dbt-create -b candidate fddaq-v5.2.0-rc3-a9 [work_dir_name]  # work_dir_name is optional
+      cd <work_dir_name if you specified one, or fddaq-v5.2.0-rc3-a9 otherwise>
+      # or dbt-setup-release -b candidate fddaq-v5.2.0-rc3-a9
       ```
 
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/alma9-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -59,9 +59,7 @@ Here are the suggested steps:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b prep-release/fddaq-v5.2.0
-            git clone https://github.com/DUNE-DAQ/trigger.git -b prep-release/fddaq-v5.2.0
-            git clone https://github.com/DUNE-DAQ/daqconf.git -b prep-release/fddaq-v5.2.0
+            git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b v4.0.2
             cd ..
         fi
 
