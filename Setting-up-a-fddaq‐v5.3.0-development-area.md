@@ -76,6 +76,7 @@ Here are the suggested steps:
             git clone https://github.com/DUNE-DAQ/appmodel.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b develop
+            cd ../; git clone https://github.com/DUNE-DAQ/drunc.git -b develop; cd sourcecode
             if [[ "$use_very_latest_dunedaq_code" == "" ]]; then
                 cd appmodel; git checkout 23c71792ef1; cd ..
                 cd dfmodules; git checkout 6a10bf348bb; cd ..
@@ -91,6 +92,9 @@ Here are the suggested steps:
    source env.sh
    dbt-build -j 20
    dbt-workarea-env
+   if [[ -d "sourcecode" ]]; then
+     cd drunc;pip install .;cd ..
+   fi
    ```
 
 1. Set the ConnectivityService port in your local copy of the example configurations to a random available port number.  This helps avoids conflicts between users running example systems on the same computer at the same time.
