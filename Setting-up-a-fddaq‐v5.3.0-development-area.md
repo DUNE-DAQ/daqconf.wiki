@@ -92,7 +92,7 @@ Here are the suggested steps:
    source env.sh
    dbt-build -j 20
    dbt-workarea-env
-   if [[ -d "sourcecode" ]]; then
+   if [[ -d "drunc" ]]; then
      cd drunc;pip install .;cd ..
    fi
    ```
