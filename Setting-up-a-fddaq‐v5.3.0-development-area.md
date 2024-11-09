@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area for post-v5.2.0 development based on a recent nightly build
-07-Nov-2024 - &#x1F53A; Work in progress! &#x1F53A;   Steps 1-8 in the first section have been verified to work.  The Reference Information, and the remaining sections, will be (re)verified soon.
+09-Nov-2024 - &#x1F53A; Work in progress! &#x1F53A;   Steps 1-8 in the first section have been verified to work.  The Reference Information, and the remaining sections, will be (re)verified soon.
 
 Reference information:
 * [![Spack Nightly Workflow](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-nightly-release-alma9.yml/badge.svg)](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-nightly-release-alma9.yml)
@@ -38,8 +38,8 @@ Here are the suggested steps:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest_v5
-      dbt-create -n NFD_DEV_241107_A9 [work_dir_name]  # work_dir_name is optional
-      cd <work_dir_name if you specified one, or NFD_DEV_241107_A9 otherwise>
+      dbt-create -n NFD_DEV_241109_A9 [work_dir_name]  # work_dir_name is optional
+      cd <work_dir_name if you specified one, or NFD_DEV_241109_A9 otherwise>
       ```
 
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/alma9-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -79,7 +79,7 @@ Here are the suggested steps:
             if [[ "$use_very_latest_dunedaq_code" == "" ]]; then
                 cd appmodel; git checkout 23c71792ef1; cd ..
                 cd dfmodules; git checkout 6a10bf348bb; cd ..
-                cd daqsystemtest; git checkout 34dae4fd9d4; cd ..
+                cd daqsystemtest; git checkout 643ceaa8b13; cd ..
             fi
             cd ..
         fi
@@ -91,10 +91,6 @@ Here are the suggested steps:
    source env.sh
    dbt-build -j 20
    dbt-workarea-env
-   if [[ "$use_very_latest_dunedaq_code" == "1" ]]; then
-     git clone https://github.com/DUNE-DAQ/drunc.git -b develop;
-     cd drunc;pip install .;cd ..
-   fi
    ```
 
 1. Set the ConnectivityService port in your local copy of the example configurations to a random available port number.  This helps avoids conflicts between users running example systems on the same computer at the same time.
@@ -104,11 +100,6 @@ Here are the suggested steps:
 
 1. The `daqsystemtest` repository contains a sample configuration for a small test system.  It can be exercised using the following steps:
    ```
-   # Modify your local copy of the example configs to have a randomly-generated (and therefore hopefully
-   # reasonably unique) port number for the ConnectivityService.  This will help avoid collisions between users
-   # running these examples at the same time on the same computer.
-   <instructions for how to do this will be coming soon!>
-
    # from your Linux shell command line...
    drunc-unified-shell ssh-standalone config/daqsystemtest/example-configs.data.xml local-1x1-config
 
