@@ -220,7 +220,7 @@ Look [here](https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc).
 * `dbt-info sourcecode`  # prints out the branch names of source repos under sourcecode, and marks those with local changes with "*"
 * `spack find --loaded -N <external_package_name>`, e.g. `spack find --loaded -N boost`  # prints out the version of the specified external package that is in use in the current software area
 * `spack info fddaq`  # prints out the packages that are included in the `fddaq` bundle for the current software area
-* `spack info dunedaq`  # prints out the packages that are included in the `dunedaq` (common) bundle for the current software area
+* `spack info coredaq`  # prints out the packages that are included in the `coreedaq` (common) bundle for the current software area
 
 Also see [here](https://dune-daq-sw.readthedocs.io/en/v4.1.1/packages/daq-buildtools/#finding-info-on-your-work-area).
 
