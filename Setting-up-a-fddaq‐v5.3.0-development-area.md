@@ -80,6 +80,10 @@ Here are the suggested steps:
                 cd appmodel; git checkout d2c67cfafa9; cd ..
                 cd dfmodules; git checkout a413bd54602; cd ..
                 cd daqsystemtest; git checkout fbc2e108a7; cd ..
+            else
+                git clone https://github.com/DUNE-DAQ/trgdataformats.git -b develop
+                git clone https://github.com/DUNE-DAQ/trigger.git -b develop
+                git clone https://github.com/DUNE-DAQ/triggeralgs.git -b develop
             fi
             cd ..
         fi
