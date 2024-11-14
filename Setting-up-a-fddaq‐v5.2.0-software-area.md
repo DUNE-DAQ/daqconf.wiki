@@ -231,6 +231,17 @@ Once you have the binary file, you can examine it with tools like Linux `od` (oc
 od -x dataset1.bin
 ```
 
+### Running integration tests
+
+There are several integration tests available in the _integtest_ directory of the _daqsystemtest_ package.  To run them, we suggest adding the _daqsystemtest_ package to your software area (if not already done), `cd $DBT_AREA_ROOT/sourcecode/daqsystemtest/integtest`, and cat the README file to view the suggestions listed within it. To run a test, type
+```python
+pytest -s <test_name>
+```
+For example,
+```python
+pytest -s minimal_system_quick_test.py
+```
+
 ### Monitoring the system
 
 When running with _drunc_, metrics reports appear in the `info_*.json` files that are produced, one for each application (e.g. `info_df-01.json`).  We can collate these, grouped by metric name, using `python -m opmonlib.info_file_collator info_*.json` (default output file is `opmon_collated.json`).
