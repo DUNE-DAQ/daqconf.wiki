@@ -222,6 +222,47 @@ Look [here](https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc).
 
 Also see [here](https://dune-daq-sw.readthedocs.io/en/v4.1.1/packages/daq-buildtools/#finding-info-on-your-work-area).
 
+### Instructions for using the `HDF5LIBS_TestDumpRecord` utility
+This utility can be used to print out information from the HDF5 raw data files.  To invoke it use
+* `HDF5LIBS_TestDumpRecord <filename>`
+
+### Getting an overview of the HDF5 file structure
+```bash
+h5dump-shared -H <filename>
+```
+
+### Dumping the binary content of a certain block from HDF5 file
+
+This is another use of the `h5dump-shared` utility. This case uses the following command-line arguments:
+
+* the HDF5 path of the block we want to dump (-d <path>)
+* the output binary file name (-o <output_file>)
+* the HDF5 file to be dumped
+
+An example is:
+
+```
+h5dump-shared -d /TriggerRecord00001.0000/RawData/Detector_Readout_0x00000064_WIBEth -
+bLE -o dataset1.bin test_raw_run001041_0000_df-01_dw_0_20241113T163255.hdf5
+```
+
+Once you have the binary file, you can examine it with tools like Linux `od` (octal dump), for example
+
+```
+od -x dataset1.bin
+```
+
+### Running integration tests
+
+There are several integration tests available in the _integtest_ directory of the _daqsystemtest_ package.  To run them, we suggest adding the _daqsystemtest_ package to your software area (if not already done), `cd $DBT_AREA_ROOT/sourcecode/daqsystemtest/integtest`, and cat the README file to view the suggestions listed within it. To run a test, type
+```python
+pytest -s <test_name>
+```
+For example,
+```python
+pytest -s minimal_system_quick_test.py
+```
+
 ### Monitoring the system
 
 When running with _drunc_, metrics reports appear in the `info_*.json` files that are produced, one for each application (e.g. `info_df-01.json`).  We can collate these, grouped by metric name, using `python -m opmonlib.info_file_collator info_*.json` (default output file is `opmon_collated.json`).
