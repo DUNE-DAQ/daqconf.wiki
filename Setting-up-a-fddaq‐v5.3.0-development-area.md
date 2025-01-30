@@ -81,7 +81,7 @@ Here are the suggested steps:
             git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b develop
             if [[ "$use_very_latest_dunedaq_code" == "" ]]; then
                 cd appmodel; git checkout 9ff7330e80; cd ..
-                cd dfmodules; git checkout f4ac940a57; cdqkee ..
+                cd dfmodules; git checkout f4ac940a57; cd ..
                 cd daqsystemtest; git checkout 2f0b8bbefc; cd ..
             fi
             cd ..
