@@ -80,9 +80,9 @@ Here are the suggested steps:
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b develop
             if [[ "$use_very_latest_dunedaq_code" == "" ]]; then
-                cd appmodel; git checkout 9ff7330e80; cd ..
-                cd dfmodules; git checkout f4ac940a57; cd ..
-                cd daqsystemtest; git checkout a4913bd8f8; cd ..
+                cd appmodel; git checkout d78a155446; cd ..
+                cd dfmodules; git checkout 2f1edd9cf7; cd ..
+                cd daqsystemtest; git checkout 290003d5f5; cd ..
             fi
             cd ..
         fi
