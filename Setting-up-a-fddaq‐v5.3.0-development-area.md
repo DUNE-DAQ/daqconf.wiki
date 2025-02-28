@@ -82,7 +82,7 @@ Here are the suggested steps:
             if [[ "$use_very_latest_dunedaq_code" == "" ]]; then
                 cd appmodel; git checkout f50dfabf78; cd ..
                 cd dfmodules; git checkout 2f1edd9cf7; cd ..
-                cd daqsystemtest; git checkout e7f95be8ab; cd ..
+                cd daqsystemtest; git checkout fc5a173af5; cd ..
             fi
             cd ..
         fi
