@@ -122,7 +122,7 @@ Here are the suggested steps:
    exit
 
    # Or, you can run everything in one Linux shell command:
-   drunc-unified-shell ssh-standalone config/daqsystemtest/example-configs.data.xml local-1x1-config boot --no-override-logs wait 5 conf wait 3 start --run-number 101 enable-triggers wait 10 disable-triggers drain-dataflow stop-trigger-sources stop scrap terminate
+   drunc-unified-shell ssh-standalone config/daqsystemtest/example-configs.data.xml local-1x1-config uname-local-test boot --no-override-logs wait 5 conf wait 3 start --run-number 101 enable-triggers wait 10 disable-triggers drain-dataflow stop-trigger-sources stop scrap terminate
 
    # after you exit `drunc`, you should wait for several seconds for controller processes to exit before starting another session
    ```
