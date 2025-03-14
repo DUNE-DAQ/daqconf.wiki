@@ -104,7 +104,7 @@ Here are the suggested steps:
 1. The `daqsystemtest` repository contains a sample configuration for a small test system.  It can be exercised using the following steps:
    ```
    # from your Linux shell command line...
-   drunc-unified-shell ssh-standalone config/daqsystemtest/example-configs.data.xml local-1x1-config
+   drunc-unified-shell ssh-standalone config/daqsystemtest/example-configs.data.xml local-1x1-config uname-local-test
 
    # from within the drunc shell...
    # Note that it is best to use a different run number each time that you "start".
