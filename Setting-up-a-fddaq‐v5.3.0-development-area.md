@@ -84,6 +84,9 @@ Here are the suggested steps:
                 cd dfmodules; git checkout 91f0e35b06; cd ..
                 cd daqsystemtest; git checkout e715ce7c76; cd ..
             fi
+            if [[ "$use_very_latest_dunedaq_code" != "" ]]; then
+                git clone https://github.com/DUNE-DAQ/daqdataformats.git -b develop
+            fi
             cd ..
         fi
 
@@ -94,6 +97,10 @@ Here are the suggested steps:
    source env.sh
    git clone https://github.com/DUNE-DAQ/drunc.git -b develop
    cd drunc; pip install -U .; cd ..
+   if [[ "$use_very_latest_dunedaq_code" != "" ]]; then
+      git clone https://github.com/DUNE-DAQ/integrationtest.git -b develop
+      cd integrationtest; pip install -U .; cd ..
+   fi
    dbt-build -j 20
    dbt-workarea-env
    ```
