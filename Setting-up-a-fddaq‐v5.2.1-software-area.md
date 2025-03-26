@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area for fddaq-v5.2.1
-15-Feb-2025 - &#x1F53A; Work in progress! &#x1F53A;   Steps 1-8 in the first section have been verified to work.  The Reference Information, and the remaining sections, will be (re)verified soon.
+26-Mar-2025 - &#x1F53A; Work in progress! &#x1F53A;   Steps 1-8 in the first section have been verified to work.  The Reference Information, and the remaining sections, will be (re)verified soon.
 
 Reference information:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -35,7 +35,7 @@ Here are the suggested steps:
       ```
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-      setup_dbt latest_v5
+      setup_dbt fddaq-v5.2.1
       dbt-create fddaq-v5.2.1-a9 [work_dir_name]  # work_dir_name is optional
       cd <work_dir_name if you specified one, or fddaq-v5.2.1-a9 otherwise>
       # or dbt-setup-release fddaq-v5.2.1-a9
