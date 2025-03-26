@@ -40,7 +40,7 @@ Here are the suggested steps:
       ```
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-      setup_dbt latest_v5
+      setup_dbt latest
       dbt-create -n NFD_DEV_250326_A9 [work_dir_name]  # work_dir_name is optional
       cd <work_dir_name if you specified one, or NFD_DEV_250326_A9 otherwise>
       ```
