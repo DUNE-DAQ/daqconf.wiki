@@ -28,7 +28,7 @@ Reference links:
       ```
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-      setup_dbt latest_v5
+      setup_dbt fddaq-v5.1.0
       dbt-create fddaq-v5.1.0-a9      # or for a nightly: dbt-create -n NFD_DEV_240725_A9
       cd fddaq-v5.1.0-a9              # or cd NFD_DEV_240725_A9
       ```
