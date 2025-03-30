@@ -78,19 +78,14 @@ Here are the suggested steps:
 
 1. The `daqsystemtest` repository contains a sample configuration for a small test system.  It can be exercised using the following steps:
    ```
-   # Modify your local copy of the example configs to have a randomly-generated (and therefore hopefully
-   # reasonably unique) port number for the ConnectivityService.  This will help avoid collisions between users
-   # running these examples at the same time on the same computer.
-   <instructions for how to do this will be coming soon!>
-
    # from your Linux shell command line...
-   drunc-unified-shell ssh-standalone config/daqsystemtest/example-configs.data.xml local-1x1-config
+   drunc-unified-shell ssh-standalone config/daqsystemtest/example-configs.data.xml local-1x1-config uname-local-test
 
    # from within the drunc shell...
    # Note that it is best to use a different run number each time that you "start".
    boot --no-override-logs
    conf
-   start 101
+   start --run-number 101
    enable-triggers
    # wait for a few seconds
    disable-triggers
@@ -102,7 +97,7 @@ Here are the suggested steps:
    exit
 
    # Or, you can run everything in one Linux shell command:
-   drunc-unified-shell ssh-standalone config/daqsystemtest/example-configs.data.xml local-1x1-config boot --no-override-logs wait 5 conf wait 3 start 101 enable-triggers wait 10 disable-triggers drain-dataflow stop-trigger-sources stop scrap terminate
+   drunc-unified-shell ssh-standalone config/daqsystemtest/example-configs.data.xml local-1x1-config uname-local-test boot --no-override-logs wait 5 conf wait 3 start --run-number 101 enable-triggers wait 10 disable-triggers drain-dataflow stop-trigger-sources stop scrap terminate
 
    # after you exit `drunc`, you should wait for several seconds for controller processes to exit before starting another session
    ```
