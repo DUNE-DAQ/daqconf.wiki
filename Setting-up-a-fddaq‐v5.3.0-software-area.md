@@ -102,9 +102,15 @@ Here are the suggested steps:
    # after you exit `drunc`, you should wait for several seconds for controller processes to exit before starting another session
    ```
 
-1. `dfmodules` contains unit tests which have been updated to use OKS, they can be run with 
+1. Unit tests from software packages that have been cloned into the software development area can be run with the following command:
    ```
    dbt-unittest-summary.sh
+   ```
+   If this command is run with only `daqsystemtest` in the software area, the results will be rather underwhelming because that package doesn't have any unit tests defined.  Additional repositories can be added to the software area using commands like the following:
+   ```
+   cd sourcecode
+   git clone https://github.com/DUNE-DAQ/dfmodules.git -b fddaq-v5.3.0
+   cd ..
    ```
 
 1. Integration tests can be run straight from the release with
