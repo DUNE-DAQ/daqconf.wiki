@@ -35,7 +35,7 @@ Here are the suggested steps:
       ```
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-      setup_dbt latest
+      setup_dbt fddaq-v5.3.0
       dbt-create fddaq-v5.3.0-a9 [work_dir_name]  # work_dir_name is optional
       cd <work_dir_name if you specified one, or fddaq-v5.3.0-a9 otherwise>
       # or dbt-setup-release fddaq-v5.3.0-a9
