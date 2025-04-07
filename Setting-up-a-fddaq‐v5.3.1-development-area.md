@@ -95,7 +95,7 @@ Here are the suggested steps:
    git clone https://github.com/DUNE-DAQ/druncschema.git -b develop
    cd druncschema; pip install -U .; cd ..
    git clone https://github.com/DUNE-DAQ/drunc.git -b develop
-   cd druncschema; pip install -U .; cd ..
+   cd drunc; pip install -U .; cd ..
    dbt-build -j 20
    dbt-workarea-env
    ```
