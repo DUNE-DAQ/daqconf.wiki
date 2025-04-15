@@ -109,7 +109,7 @@ Here are the suggested steps:
    If this command is run with only `daqsystemtest` in the software area, the results will be rather underwhelming because that package doesn't have any unit tests defined.  Additional repositories can be added to the software area using commands like the following:
    ```
    cd $DBT_AREA_ROOT/sourcecode
-   git clone https://github.com/DUNE-DAQ/dfmodules.git -b coredaq-v5.3.0
+   git clone https://github.com/DUNE-DAQ/dfmodules.git -b <version>
    cd ..
    dbt-build -j 20
    dbt-unittest-summary.sh
