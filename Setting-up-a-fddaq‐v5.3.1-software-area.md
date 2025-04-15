@@ -1,4 +1,4 @@
-## Instructions for setting up a Far Detector software area for fddaq-v5.3.0
+## Instructions for setting up a Far Detector software area for fddaq-v5.3.1
 15-Apr-2025 - &#x1F53A; Work in progress! &#x1F53A;   Steps 1-8 in the first section have been verified to work.  The Reference Information, and the remaining sections, will be (re)verified soon.
 
 Reference information:
