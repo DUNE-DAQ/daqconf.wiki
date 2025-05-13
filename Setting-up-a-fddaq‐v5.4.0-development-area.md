@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area for v5.4.0 development based on a recent nightly build
-07-May-2025 - &#x1F53A; Work in progress! &#x1F53A;   Steps 1-8 in the first section have been verified to work.  The Reference Information, and the remaining sections, will be (re)verified soon.
+12-May-2025 - &#x1F53A; Work in progress! &#x1F53A;   Steps 1-8 in the first section have been verified to work.  The Reference Information, and the remaining sections, will be (re)verified soon.
 
 Reference information:
 * DUNE DAQ workflow statuses:
@@ -80,9 +80,9 @@ Here are the suggested steps:
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b develop
             if [[ "$use_very_latest_dunedaq_code" == "" ]]; then
-                cd appmodel; git checkout aa6e9d78c7; cd ..
-                cd dfmodules; git checkout ba7ccd4356; cd ..
-                cd daqsystemtest; git checkout 16cfb63da9; cd ..
+                cd appmodel; git checkout 9e852198b2; cd ..
+                cd dfmodules; git checkout a187d0b2af; cd ..
+                cd daqsystemtest; git checkout 6f1a49586d; cd ..
             fi
             cd ..
         fi
