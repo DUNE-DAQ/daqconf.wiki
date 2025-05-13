@@ -63,8 +63,8 @@ Here are the suggested steps:
             git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b patch/fddaq-v5.3.x
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b patch/fddaq-v5.3.x
             git clone https://github.com/DUNE-DAQ/datahandlinglibs.git -b patch/fddaq-v5.3.x
+            git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b fddaq-v5.3.1
             git clone https://github.com/DUNE-DAQ/fdreadoutmodules.git -b patch/fddaq-v5.3.x
-            git clone https://github.com/DUNE-DAQ/fdreadoutmodules.git -b fddaq-v5.3.1
             git clone https://github.com/DUNE-DAQ/rawdatautils.git -b patch/fddaq-v5.3.x
             cd ..
         fi
