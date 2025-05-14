@@ -58,21 +58,30 @@ Here are the suggested steps:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/appmodel.git -b patch/fddaq-v5.3.x
-            git clone https://github.com/DUNE-DAQ/conffwk.git -b patch/fddaq-v5.3.x
-            git clone https://github.com/DUNE-DAQ/confmodel.git -b patch/fddaq-v5.3.x
+            git clone https://github.com/DUNE-DAQ/conffwk.git -b thea/virtual_strikes_back
+            git clone https://github.com/DUNE-DAQ/oksconflibs.git -b thea/virtual_strikes_back
+            git clone https://github.com/DUNE-DAQ/oksdalgen.git -b thea/virtual_strikes_back
+            git clone https://github.com/DUNE-DAQ/confmodel.git -b thea/virtual_strikes_back
+            git clone https://github.com/DUNE-DAQ/appmodel.git -b thea/virtual_strikes_back
+
             git clone https://github.com/DUNE-DAQ/daqconf.git -b patch/fddaq-v5.3.x
             git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b patch/fddaq-v5.3.x
             git clone https://github.com/DUNE-DAQ/datahandlinglibs.git -b patch/fddaq-v5.3.x
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b patch/fddaq-v5.3.x
-            git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b fddaq-v5.3.1
             git clone https://github.com/DUNE-DAQ/fdreadoutmodules.git -b patch/fddaq-v5.3.x
             git clone https://github.com/DUNE-DAQ/oks.git -b patch/fddaq-v5.3.x
-            git clone https://github.com/DUNE-DAQ/oksconflibs.git -b patch/fddaq-v5.3.x
-            git clone https://github.com/DUNE-DAQ/oksdalgen.git -b patch/fddaq-v5.3.x
             git clone https://github.com/DUNE-DAQ/opmonlib.git -b patch/fddaq-v5.3.x
             git clone https://github.com/DUNE-DAQ/rawdatautils.git -b patch/fddaq-v5.3.x
+
+            git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b fddaq-v5.3.1
             git clone https://github.com/DUNE-DAQ/trigger.git -b coredaq-v5.3.1
+            git clone https://github.com/DUNE-DAQ/appfwk.git -b coredaq-v5.3.1
+            git clone https://github.com/DUNE-DAQ/hdf5libs.git -b coredaq-v5.3.1
+            git clone https://github.com/DUNE-DAQ/hsilibs.git -b coredaq-v5.3.1
+            git clone https://github.com/DUNE-DAQ/iomanager.git -b coredaq-v5.3.1
+            git clone https://github.com/DUNE-DAQ/listrev.git -b coredaq-v5.3.1
+            git clone https://github.com/DUNE-DAQ/timinglibs.git -b coredaq-v5.3.1
+
             cd ..
         fi
 
