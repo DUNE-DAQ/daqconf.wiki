@@ -64,9 +64,8 @@ Here are the suggested steps:
             git clone https://github.com/DUNE-DAQ/oksconflibs.git -b thea/virtual_strikes_back
             git clone https://github.com/DUNE-DAQ/oksdalgen.git -b thea/virtual_strikes_back
  
-            git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b kbiery/new_daphne_playback_data_file
-
             git clone https://github.com/DUNE-DAQ/daqconf.git -b patch/fddaq-v5.3.x
+            git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b patch/fddaq-v5.3.x
             git clone https://github.com/DUNE-DAQ/datahandlinglibs.git -b patch/fddaq-v5.3.x
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b patch/fddaq-v5.3.x
             git clone https://github.com/DUNE-DAQ/fdreadoutmodules.git -b patch/fddaq-v5.3.x
