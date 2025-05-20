@@ -83,6 +83,8 @@ Here are the suggested steps:
                 cd appmodel; git checkout d398755d6d; cd ..
                 cd dfmodules; git checkout a187d0b2af; cd ..
                 cd daqsystemtest; git checkout e88b6b9adf; cd ..
+            else
+                git clone https://github.com/DUNE-DAQ/daqconf.git -b develop
             fi
             cd ..
         fi
