@@ -59,7 +59,9 @@ Here are the suggested steps:
         else
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/appmodel.git -b patch/fddaq-v5.3.x
+            git clone https://github.com/DUNE-DAQ/appfwk.git -b patch/fddaq-v5.3.x
             git clone https://github.com/DUNE-DAQ/conffwk.git -b patch/fddaq-v5.3.x
+            git clone https://github.com/DUNE-DAQ/daqconf.git -b patch/fddaq-v5.3.x
             git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b patch/fddaq-v5.3.x
             git clone https://github.com/DUNE-DAQ/iomanager.git -b patch/fddaq-v5.3.x
             cd ..
