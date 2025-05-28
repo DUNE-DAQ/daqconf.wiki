@@ -70,6 +70,8 @@ Here are the suggested steps:
             git clone https://github.com/DUNE-DAQ/trigger.git -b coredaq-v5.3.1
             git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b patch/fddaq-v5.3.x
             git clone https://github.com/DUNE-DAQ/fdreadoutmodules.git -b patch/fddaq-v5.3.x
+            git clone https://github.com/DUNE-DAQ/tdemodules.git
+            git clone https://github.com/DUNE-DAQ/detchannelmaps.git -b patch/fddaq-v5.3.x
             cd ..
         fi
 
