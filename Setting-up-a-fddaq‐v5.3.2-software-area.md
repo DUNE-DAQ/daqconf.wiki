@@ -83,8 +83,10 @@ Here are the suggested steps:
    source env.sh
    git clone https://github.com/DUNE-DAQ/drunc.git -b patch/fddaq-v5.3.x
    git clone https://github.com/DUNE-DAQ/druncschema.git -b patch/fddaq-v5.3.x
+   git clone https://github.com/DUNE-DAQ/integrationtest.git -b patch/fddaq-v5.3.x
    cd drunc; pip install -U .; cd ..
    cd druncschema; pip install -U .; cd ..
+   cd integrationtest; pip install -U .; cd ..
    dbt-build -j 20
    dbt-workarea-env
    ```
