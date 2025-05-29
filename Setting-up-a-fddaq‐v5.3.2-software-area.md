@@ -69,9 +69,9 @@ Here are the suggested steps:
             git clone https://github.com/DUNE-DAQ/tdemodules.git
             git clone https://github.com/DUNE-DAQ/detchannelmaps.git -b patch/fddaq-v5.3.x
             git clone https://github.com/DUNE-DAQ/rawdatautils.git -b patch/fddaq-v5.3.x
+            git clone https://github.com/DUNE-DAQ/hsilibs.git -b patch/fddaq-v5.3.x
 
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b patch/fddaq-v5.3.x
-            git clone https://github.com/DUNE-DAQ/hsilibs.git -b coredaq-v5.3.1
             git clone https://github.com/DUNE-DAQ/trigger.git -b coredaq-v5.3.1
             cd ..
         fi
