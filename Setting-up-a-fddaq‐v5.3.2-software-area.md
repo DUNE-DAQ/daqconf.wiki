@@ -66,7 +66,7 @@ Here are the suggested steps:
             git clone https://github.com/DUNE-DAQ/iomanager.git -b patch/fddaq-v5.3.x
             git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b patch/fddaq-v5.3.x
             git clone https://github.com/DUNE-DAQ/fdreadoutmodules.git -b patch/fddaq-v5.3.x
-            git clone https://github.com/DUNE-DAQ/tdemodules.git
+            git clone https://github.com/DUNE-DAQ/tdemodules.git -b patch/fddaq-v5.3.x
             git clone https://github.com/DUNE-DAQ/detchannelmaps.git -b patch/fddaq-v5.3.x
             git clone https://github.com/DUNE-DAQ/rawdatautils.git -b patch/fddaq-v5.3.x
             git clone https://github.com/DUNE-DAQ/hsilibs.git -b patch/fddaq-v5.3.x
