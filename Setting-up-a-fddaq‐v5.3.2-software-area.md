@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area for fddaq-v5.3.2 development
-29-May-2025 - &#x1F53A; Work in progress! &#x1F53A;   Steps 1-8 in the first section have been verified to work.  The Reference Information, and the remaining sections, will be (re)verified soon.
+31-May-2025 - &#x1F53A; Work in progress! &#x1F53A;   Steps 1-8 in the first section have been verified to work.  The Reference Information, and the remaining sections, will be (re)verified soon.
 
 Reference information:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -36,9 +36,9 @@ Here are the suggested steps:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt fddaq-v5.3.1
-      dbt-create -b candidate fddaq-v5.3.2-rc1-a9 [work_dir_name]  # work_dir_name is optional
-      cd <work_dir_name if you specified one, or fddaq-v5.3.2-rc1-a9 otherwise>
-      # or dbt-setup-release -b candidate fddaq-v5.3.2-rc1-a9
+      dbt-create -b candidate fddaq-v5.3.2-rc2-a9 [work_dir_name]  # work_dir_name is optional
+      cd <work_dir_name if you specified one, or fddaq-v5.3.2-rc2-a9 otherwise>
+      # or dbt-setup-release -b candidate fddaq-v5.3.2-rc2-a9
       ```
 
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/alma9-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -58,24 +58,7 @@ Here are the suggested steps:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/appfwk.git -b patch/fddaq-v5.3.x
-            git clone https://github.com/DUNE-DAQ/appmodel.git -b patch/fddaq-v5.3.x
-            git clone https://github.com/DUNE-DAQ/conffwk.git -b patch/fddaq-v5.3.x
-            git clone https://github.com/DUNE-DAQ/daqconf.git -b patch/fddaq-v5.3.x
             git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b patch/fddaq-v5.3.x
-            git clone https://github.com/DUNE-DAQ/iomanager.git -b patch/fddaq-v5.3.x
-            git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b patch/fddaq-v5.3.x
-            git clone https://github.com/DUNE-DAQ/fdreadoutmodules.git -b patch/fddaq-v5.3.x
-            git clone https://github.com/DUNE-DAQ/tdemodules.git -b patch/fddaq-v5.3.x
-            git clone https://github.com/DUNE-DAQ/detchannelmaps.git -b patch/fddaq-v5.3.x
-            git clone https://github.com/DUNE-DAQ/rawdatautils.git -b patch/fddaq-v5.3.x
-            git clone https://github.com/DUNE-DAQ/hsilibs.git -b patch/fddaq-v5.3.x
-
-            git clone https://github.com/DUNE-DAQ/dfmodules.git -b patch/fddaq-v5.3.x
-            git clone https://github.com/DUNE-DAQ/trigger.git -b patch/fddaq-v5.3.x
-            git clone https://github.com/DUNE-DAQ/oks.git -b patch/fddaq-v5.3.x
-            git clone https://github.com/DUNE-DAQ/utilities.git -b patch/fddaq-v5.3.x
-            git clone https://github.com/DUNE-DAQ/wibmod.git -b patch/fddaq-v5.3.x
             cd ..
         fi
 
@@ -84,12 +67,6 @@ Here are the suggested steps:
 1. setup the work area, install the latest version of drunc, and build the software. NB: even if you haven't checked out any packages the `dbt-build` is necessary to install the rte script passed to the applications started by `drunc`
    ```
    source env.sh
-   git clone https://github.com/DUNE-DAQ/drunc.git -b patch/fddaq-v5.3.x
-   git clone https://github.com/DUNE-DAQ/druncschema.git -b patch/fddaq-v5.3.x
-   git clone https://github.com/DUNE-DAQ/integrationtest.git -b patch/fddaq-v5.3.x
-   cd drunc; pip install -U .; cd ..
-   cd druncschema; pip install -U .; cd ..
-   cd integrationtest; pip install -U .; cd ..
    dbt-build -j 20
    dbt-workarea-env
    ```
