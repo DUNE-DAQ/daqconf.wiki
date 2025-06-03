@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area for fddaq-v5.3.2 development
-31-May-2025 - &#x1F53A; Work in progress! &#x1F53A;   Steps 1-8 in the first section have been verified to work.  The Reference Information, and the remaining sections, will be (re)verified soon.
+03-Jun-2025 - &#x1F53A; Work in progress! &#x1F53A;   Steps 1-8 in the first section have been verified to work.  The Reference Information, and the remaining sections, will be (re)verified soon.
 
 Reference information:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -67,6 +67,8 @@ Here are the suggested steps:
 1. setup the work area, install the latest version of drunc, and build the software. NB: even if you haven't checked out any packages the `dbt-build` is necessary to install the rte script passed to the applications started by `drunc`
    ```
    source env.sh
+   git clone https://github.com/DUNE-DAQ/drunc.git -b patch/fddaq-v5.3.x
+   cd drunc ; pip install -U . ; cd ..
    dbt-build -j 20
    dbt-workarea-env
    ```
