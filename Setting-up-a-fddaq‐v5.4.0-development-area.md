@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area for v5.4.0 development based on a recent nightly build
-05-Jun-2025 - &#x1F53A; Work in progress! &#x1F53A;   Steps 1-8 in the first section have been verified to work.  The Reference Information, and the remaining sections, will be (re)verified soon.
+10-Jun-2025 - &#x1F53A; Work in progress! &#x1F53A;   Steps 1-8 in the first section have been verified to work.  The Reference Information, and the remaining sections, will be (re)verified soon.
 
 Reference information:
 * DUNE DAQ workflow statuses:
@@ -41,8 +41,8 @@ Here are the suggested steps:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest
-      dbt-create -n NFD_DEV_250605_A9 [work_dir_name]  # work_dir_name is optional
-      cd <work_dir_name if you specified one, or NFD_DEV_250605_A9 otherwise>
+      dbt-create -n NFD_DEV_250610_A9 [work_dir_name]  # work_dir_name is optional
+      cd <work_dir_name if you specified one, or NFD_DEV_250610_A9 otherwise>
       ```
 
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/alma9-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -80,9 +80,9 @@ Here are the suggested steps:
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b develop
             if [[ "$use_very_latest_dunedaq_code" == "" ]]; then
-                cd appmodel; git checkout 02ac85c254; cd ..
+                cd appmodel; git checkout 79ff28de02; cd ..
                 cd dfmodules; git checkout a187d0b2af; cd ..
-                cd daqsystemtest; git checkout 7459ede22b; cd ..
+                cd daqsystemtest; git checkout ea7d521e41; cd ..
             fi
             cd ..
         fi
@@ -264,7 +264,12 @@ pytest -s minimal_system_quick_test.py
 
 ### Monitoring the system
 
-When running with _drunc_, metrics reports appear in the `info_*.json` files that are produced, one for each application (e.g. `info_df-01.json`).  We can collate these, grouped by metric name, using `python -m opmonlib.info_file_collator info_*.json` (default output file is `opmon_collated.json`).
+When running the DAQ system outside of CERN, metrics reports appear in the `info_*.json` files that are produced, one for each application (e.g. `info_df-01.json`).  We can collate these, grouped by metric name, using `info_file_collator info*.json` (default output file is `opmon_collated.json`).
+* To summarize the metrics produced by a regression test, we need to `cd` to the pytest output directory first:
+    * `cd /tmp/pytest-of-${USER}/pytest-current/runcurrent`
+    * `info_file_collator info*.json`
+    * edit `opmon_collated.json`
+* Note that when we run the system interactively, the file-based metrics are added to existing files for each new run.  So, it is possible to have metrics from different, widely-separated-in-time, runs in the same opmon files.
 
 It is also possible to monitor the system using a [graphic interface](https://github.com/DUNE-DAQ/kafkaopmon/wiki/Graphic-operational-monitoring).
 
