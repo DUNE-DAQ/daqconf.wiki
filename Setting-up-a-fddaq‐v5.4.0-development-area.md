@@ -269,7 +269,7 @@ When running the DAQ system outside of CERN, metrics reports appear in the `info
     * `cd /tmp/pytest-of-${USER}/pytest-current/runcurrent`
     * `info_file_collator info*.json`
     * edit `opmon_collated.json`
-* Note that when we run the system interactively, the file-based metrics are added to existing files for each new run.  So, it is possible to have metrics from different, widely-separated-in-time, runs in the same opmon files.
+* Note that when we run the system multiple times from the same directory, the file-based metrics are added to existing files for each new run.  So, it is possible to have metrics from different, widely-separated-in-time, runs in the same opmon files.
 
 It is also possible to monitor the system using a [graphic interface](https://github.com/DUNE-DAQ/kafkaopmon/wiki/Graphic-operational-monitoring).
 
