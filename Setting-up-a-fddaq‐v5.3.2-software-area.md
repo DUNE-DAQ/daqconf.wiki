@@ -120,7 +120,7 @@ Here are the suggested steps:
    ```
    pytest -s ${DAQSYSTEMTEST_SHARE}/integtest/minimal_system_quick_test.py
    ```
-   In case of errors, a more verbose log can be found in the /tmp directory.
+   In case of errors, a more verbose log can be found in the `/tmp/pytest-of-${USER}` directory.  `pytest` creates a new subdirectory for each of our integration/regression tests, so you will see subdirs with names like `pytest-1234`.  The application log files will be in "run" directories underneath those subdirs, e.g. `runcurrent`.  A quick short-hand is `cd /tmp/pytest-of-${USER}/pytest-current/runcurrent`.
 
 1. If developing `drunc` or `druncschema`, after these are cloned run `pip install` in the corresponding `sourcecode` subdirectories. Run `dbt-workarea-env` in the root of the working directory. 
 
