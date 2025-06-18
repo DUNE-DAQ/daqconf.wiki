@@ -134,6 +134,9 @@ Here are the suggested steps:
    ```
    pytest -s ${DAQSYSTEMTEST_SHARE}/integtest/minimal_system_quick_test.py
    ```
+
+In case of errors, a more verbose log can be found in the /tmp directory.
+
 1. If developing `drunc` or `druncschema`, after these are cloned run `pip install` in the corresponding `sourcecode` subdirectories. Run `dbt-workarea-env` in the root of the working directory. 
 
 1. When you return to working with the software area after logging out, the steps that you'll need to redo are the following:
