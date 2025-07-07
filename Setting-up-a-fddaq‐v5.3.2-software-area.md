@@ -249,7 +249,12 @@ pytest -s minimal_system_quick_test.py
 
 ### Monitoring the system
 
-When running with _drunc_, metrics reports appear in the `info_*.json` files that are produced, one for each application (e.g. `info_df-01.json`).  We can collate these, grouped by metric name, using `python -m opmonlib.info_file_collator info_*.json` (default output file is `opmon_collated.json`).
+When running the DAQ system outside of CERN, metrics reports appear in the `info_*.json` files that are produced, one for each application (e.g. `info_df-01.json`).  We can collate these, grouped by metric name, using `info_file_collator info*.json` (default output file is `opmon_collated.json`).
+* To summarize the metrics produced by a regression test, we need to `cd` to the pytest output directory first:
+    * `cd /tmp/pytest-of-${USER}/pytest-current/runcurrent`
+    * `info_file_collator info*.json`
+    * edit `opmon_collated.json`
+* Note that when we run the system multiple times from the same directory, the file-based metrics are added to existing files for each new run.  So, it is possible to have metrics from different, widely-separated-in-time, runs in the same opmon files.
 
 It is also possible to monitor the system using a [graphic interface](https://github.com/DUNE-DAQ/kafkaopmon/wiki/Graphic-operational-monitoring).
 
