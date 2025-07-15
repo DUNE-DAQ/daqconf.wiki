@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area for fddaq-v5.3.3 development
-10-Jul-2025 - &#x1F53A; Work in progress! &#x1F53A;   Steps 1-8 in the first section have been verified to work.  The Reference Information, and the remaining sections, will be (re)verified soon.
+15-Jul-2025 - &#x1F53A; Work in progress! &#x1F53A;   Steps 1-8 in the first section have been verified to work.  The Reference Information, and the remaining sections, will be (re)verified soon.
 
 Reference information:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -58,9 +58,24 @@ Here are the suggested steps:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
+            git clone https://github.com/DUNE-DAQ/appfwk.git -b patch/fddaq-v5.3.x
             git clone https://github.com/DUNE-DAQ/appmodel.git -b patch/fddaq-v5.3.x
+            git clone https://github.com/DUNE-DAQ/asiolibs.git -b patch/fddaq-v5.3.x
+            git clone https://github.com/DUNE-DAQ/confmodel.git -b patch/fddaq-v5.3.x
+            git clone https://github.com/DUNE-DAQ/ctbmodules.git -b patch/fddaq-v5.3.x
+            git clone https://github.com/DUNE-DAQ/daqconf.git -b patch/fddaq-v5.3.x
             git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b patch/fddaq-v5.3.x
+            git clone https://github.com/DUNE-DAQ/datahandlinglibs.git -b patch/fddaq-v5.3.x
+            git clone https://github.com/DUNE-DAQ/detchannelmaps.git -b patch/fddaq-v5.3.x
             git clone https://github.com/DUNE-DAQ/detdataformats.git -b patch/fddaq-v5.3.x
+            git clone https://github.com/DUNE-DAQ/dpdklibs.git -b patch/fddaq-v5.3.x
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b patch/fddaq-v5.3.x
+            git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b patch/fddaq-v5.3.x
+            git clone https://github.com/DUNE-DAQ/fdreadoutmodules.git -b patch/fddaq-v5.3.x
+            git clone https://github.com/DUNE-DAQ/flxlibs.git -b patch/fddaq-v5.3.x
+            git clone https://github.com/DUNE-DAQ/hdf5libs.git -b patch/fddaq-v5.3.x
+            git clone https://github.com/DUNE-DAQ/hsilibs.git -b patch/fddaq-v5.3.x
+            git clone https://github.com/DUNE-DAQ/hermesmodules.git -b patch/fddaq-v5.3.x
             git clone https://github.com/DUNE-DAQ/rawdatautils.git -b patch/fddaq-v5.3.x
             git clone https://github.com/DUNE-DAQ/sspmodules.git -b patch/fddaq-v5.3.x
             git clone https://github.com/DUNE-DAQ/trgdataformats.git -b patch/fddaq-v5.3.x
