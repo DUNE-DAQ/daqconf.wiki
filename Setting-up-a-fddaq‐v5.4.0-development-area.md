@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area for v5.4.0 development based on a recent nightly build
-28-Jul-2025 - &#x1F53A; Work in progress! &#x1F53A;   Steps 1-8 in the first section have been verified to work.  The Reference Information, and the remaining sections, will be (re)verified soon.
+29-Jul-2025 - &#x1F53A; Work in progress! &#x1F53A;   Steps 1-8 in the first section have been verified to work.  The Reference Information, and the remaining sections, will be (re)verified soon.
 
 Reference information:
 * DUNE DAQ workflow statuses:
@@ -129,15 +129,14 @@ Here are the suggested steps:
 
 1. Unit tests from software packages that have been cloned into the software development area can be run with the following command:
    ```
-   dbt-unittest-summary.sh
+   dbt-build --unittest
    ```
    If this command is run with only `daqsystemtest` in the software area, the results will be rather underwhelming because that package doesn't have any unit tests defined.  Additional repositories can be added to the software area using commands like the following:
    ```
    cd $DBT_AREA_ROOT/sourcecode
    git clone https://github.com/DUNE-DAQ/dfmodules.git -b <version>
    cd ..
-   dbt-build -j 20
-   dbt-unittest-summary.sh
+   dbt-build --unittest
    ```
 
 1. Integration tests can be run straight from the release with
