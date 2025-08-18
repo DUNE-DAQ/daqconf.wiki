@@ -36,9 +36,9 @@ Here are the suggested steps:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest
-      dbt-create fddaq-v5.4.0-rc1-a9 [work_dir_name]  # work_dir_name is optional
+      dbt-create -b candidate fddaq-v5.4.0-rc1-a9 [work_dir_name]  # work_dir_name is optional
       cd <work_dir_name if you specified one, or fddaq-v5.4.0-rc1-a9 otherwise>
-      # or dbt-setup-release fddaq-v5.4.0-rc1-a9
+      # or dbt-setup-release -b candidate fddaq-v5.4.0-rc1-a9
       ```
 
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/alma9-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
