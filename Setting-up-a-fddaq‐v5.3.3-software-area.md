@@ -43,7 +43,7 @@ Here are the suggested steps:
 
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/alma9-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
 
-1. add repositories that have patch-branch changes to the /sourcecode area.  Known examples are listed in this section.  
+1. add any desired repositories to the /sourcecode area. Some examples are provided in this section.
 
    1. clone the repositories (the following block has some extra directory checking; it can all be copy/pasted into your shell window)
         ```
