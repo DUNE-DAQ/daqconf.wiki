@@ -111,7 +111,6 @@ Here are the suggested steps:
    cd $DBT_AREA_ROOT/sourcecode
    git clone https://github.com/DUNE-DAQ/dfmodules.git -b <version>
    cd ..
-   dbt-build -j 20
    dbt-build --unittest
    ```
 
