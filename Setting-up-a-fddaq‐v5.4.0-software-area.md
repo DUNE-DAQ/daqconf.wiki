@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area for testing fddaq-v5.4.0
-18-Aug-2025 - &#x1F53A; Work in progress! &#x1F53A;   Steps 1-8 in the first section have been verified to work.  The Reference Information, and the remaining sections, will be (re)verified soon.
+25-Aug-2025 - &#x1F53A; Work in progress! &#x1F53A;   Steps 1-8 in the first section have been verified to work.  The Reference Information, and the remaining sections, will be (re)verified soon.
 
 Reference information:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -59,6 +59,10 @@ Here are the suggested steps:
         else
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b v4.5.0
+            git clone https://github.com/DUNE-DAQ/dbe.git -b prep-release/fddaq-v5.4.0
+            git clone https://github.com/DUNE-DAQ/crtmodules.git -b prep-release/fddaq-v5.4.0
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b prep-release/fddaq-v5.4.0
+            git clone https://github.com/DUNE-DAQ/trgtools.git -b prep-release/fddaq-v5.4.0
             cd ..
         fi
 
