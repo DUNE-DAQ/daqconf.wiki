@@ -7,16 +7,15 @@ Reference information:
     * [![Nightly Integration Test Workflow](https://github.com/DUNE-DAQ/daq-release/actions/workflows/integration_tests.yml/badge.svg)](https://github.com/DUNE-DAQ/daq-release/actions/workflows/integration_tests.yml) - Nightly integration tests
     * [![Nightly daq-buildtools Workflow](https://github.com/DUNE-DAQ/daq-release/actions/workflows/nightly-dbt-tests.yml/badge.svg)](https://github.com/DUNE-DAQ/daq-release/actions/workflows/nightly-dbt-tests.yml) - Checks of various `dbt` commands
     * [![Nightly unit tests and clang format check](https://github.com/DUNE-DAQ/daq-release/actions/workflows/nightly-code-check.yml/badge.svg)](https://github.com/DUNE-DAQ/daq-release/actions/workflows/nightly-code-check.yml) - Unit tests and clang format checks for all packages
-* general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
+* general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/), [Doxygen documentation](https://dune-daq.github.io/docs/)
 * suggested Spack commands to learn about the characteristics of an existing software area are available [here](https://dune-daq-sw.readthedocs.io/en/v4.1.1/packages/daq-buildtools/#finding-info-on-your-work-area)
 * an introduction to the "assets" system, which we use to store files that are not code, is [here](https://github.com/DUNE-DAQ/daq-assettools)
 * testing: [NP04 computer inventory](https://twiki.cern.ch/twiki/bin/view/CENF/ComputerAssignments)
 * other: [Working Group task lists](https://docs.google.com/spreadsheets/d/1q-aWGE42HWq0U6Cns2xQfGpxpBKQsgCIF8KxFdRsa5s), [List of DUNE-DAQ GitHub teams and repos](https://github.com/DUNE-DAQ/daq-release/blob/develop/docs/team_repos.md)
 * Main [grafana dashboard](http://np04-srv-009:3000/d/46s_xKL4/daq-overview?orgId=1&refresh=5s), [Suggestions for setting up a proxy to see Grafana displays outside CERN](https://github.com/DUNE-DAQ/kafkaopmon/wiki/Graphic-operational-monitoring#access-to-the-cern-grafana-server)
 * [Tag Collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk)
-* [OKS System Description](https://github.com/DUNE-DAQ/dal/blob/develop/docs/README.md)
-* [DBE Editor Documentation](https://dune-daq-sw.readthedocs.io/en/latest/packages/dbe)
-* [Generate Configuration Diagrams](https://dune-daq-sw.readthedocs.io/en/latest/packages/daqconf/ConfigPlotting/)
+* [OKS System Description](https://github.com/DUNE-DAQ/dal/blob/develop/docs/README.md), [DBE Editor Documentation](https://dune-daq-sw.readthedocs.io/en/latest/packages/dbe)
+* [Generating Configuration Diagrams](https://dune-daq-sw.readthedocs.io/en/latest/packages/daqconf/ConfigPlotting/)
 
 Here are the suggested steps:
 
