@@ -15,7 +15,7 @@ Reference information:
 
 Here are the suggested steps:
 
-1. create a new software area based on the v5.4.0 release candidate build (see step 1.v for the exact `dbt-create` command to use)
+1. create a new software area based on the v5.4.0 release build (see step 1.v for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
    1. If you are using one of the _np04daq_ computers, and need to interact with GitHub servers (e.g clone packages), add the following lines to your $HOME/.gitconfig file.  (Once you do this, there will be no need to activate the web proxy each time you want to run a git command that talks to the GitHub servers, and this means that you won't forget to disable it before running `drunc`...):
