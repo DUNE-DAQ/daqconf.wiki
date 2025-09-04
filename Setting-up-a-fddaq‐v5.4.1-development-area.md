@@ -59,11 +59,18 @@ Here are the suggested steps:
         else
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b fddaq-v5.4.0
+
             git clone https://github.com/DUNE-DAQ/appmodel.git -b patch/fddaq-v5.4.x
             git clone https://github.com/DUNE-DAQ/daqconf.git -b patch/fddaq-v5.4.x
             git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b patch/fddaq-v5.4.x
             git clone https://github.com/DUNE-DAQ/dfmessages.git -b patch/fddaq-v5.4.x
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b patch/fddaq-v5.4.x
+
+            git clone https://github.com/DUNE-DAQ/datahandlinglibs.git -b patch/fddaq-v5.4.x
+            git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b fddaq-v5.4.0
+            git clone https://github.com/DUNE-DAQ/fdreadoutmodules.git -b fddaq-v5.4.0
+            git clone https://github.com/DUNE-DAQ/hsilibs.git -b coredaq-v5.4.0
+            git clone https://github.com/DUNE-DAQ/trigger.git -b coredaq-v5.4.0
             cd ..
         fi
 
