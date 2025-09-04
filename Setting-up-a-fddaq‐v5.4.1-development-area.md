@@ -58,8 +58,6 @@ Here are the suggested steps:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b fddaq-v5.4.0
-
             git clone https://github.com/DUNE-DAQ/appmodel.git -b patch/fddaq-v5.4.x
             git clone https://github.com/DUNE-DAQ/daqconf.git -b patch/fddaq-v5.4.x
             git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b patch/fddaq-v5.4.x
