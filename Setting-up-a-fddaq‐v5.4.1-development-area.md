@@ -77,7 +77,7 @@ Here are the suggested steps:
 1. setup the work area, install the patch branch from the `integrationtest` repo, and build the software. NB: even if you haven't checked out any packages the `dbt-build` is necessary to install the rte script passed to the applications started by `drunc`
    ```
    source env.sh
-   git clone https://github.com/DUNE-DAQ/integrationtest.git -b patch/fddaq-v5.4.x
+   git clone https://github.com/DUNE-DAQ/integrationtest.git -b patch/coredaq-v5.4.x
    cd integrationtest; pip install -U .; cd ..
    dbt-build -j 20
    dbt-workarea-env
