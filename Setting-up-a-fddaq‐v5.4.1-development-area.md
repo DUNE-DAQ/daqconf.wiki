@@ -37,7 +37,7 @@ Here are the suggested steps:
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt fddaq-v5.4.0
       dbt-create fddaq-v5.4.1-a9 [work_dir_name]  # work_dir_name is optional
-      cd <work_dir_name if you specified one, or fddaq-v5.4.1-a9 otherwise>
+      cd <work_dir_name if you specified one, or fddaq-v5.4.1-a9-1 otherwise>
       # or dbt-setup-release fddaq-v5.4.1-a9
       ```
 
