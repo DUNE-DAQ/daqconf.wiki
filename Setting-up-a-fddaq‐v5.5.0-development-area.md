@@ -82,6 +82,9 @@ Here are the suggested steps:
                 cd appmodel; git checkout 27f6644409; cd ..
                 cd dfmodules; git checkout ecf885182e; cd ..
                 cd daqsystemtest; git checkout 6e7949e71d; cd ..
+            else
+                git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b develop
+                git clone https://github.com/DUNE-DAQ/fdreadoutmodules.git -b develop
             fi
             cd ..
         fi
