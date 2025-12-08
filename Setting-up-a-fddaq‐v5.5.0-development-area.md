@@ -95,6 +95,15 @@ Here are the suggested steps:
    dbt-workarea-env
    ```
 
+   1. If you clone a Python package into your software area, it is recommended that you do that at the top level.  For example:
+
+      ```
+      cd $DBT_AREA_ROOT
+      git clone https://github.com/DUNE-DAQ/drunc.git
+      cd drunc ; pip install -U . ; cd
+      dbt-workarea-env
+      ```
+
 1. Set the ConnectivityService and `drunc` root controller ports in your local copy of the example configurations to random available port numbers.  This helps avoids conflicts between users running example systems on the same computer at the same time.
    ```
    daqconf_set_connectivity_service_port local-1x1-config config/daqsystemtest/example-configs.data.xml
