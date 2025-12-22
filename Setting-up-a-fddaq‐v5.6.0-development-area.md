@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area for v5.6.0 development based on a recent nightly build
-16-Dec-2025 - &#x1F53A; Work in progress! &#x1F53A;   Steps 1-8 in the first section have been verified to work.  The Reference Information, and the remaining sections, will be (re)verified soon.
+22-Dec-2025 - &#x1F53A; Work in progress! &#x1F53A;   Steps 1-8 in the first section have been verified to work.  The Reference Information, and the remaining sections, will be (re)verified soon.
 
 Reference information:
 * DUNE DAQ workflow statuses:
@@ -40,8 +40,8 @@ Here are the suggested steps:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest
-      dbt-create -n NFD_DEV_251216_A9 [work_dir_name]  # work_dir_name is optional
-      cd <work_dir_name if you specified one, or NFD_DEV_251216_A9 otherwise>
+      dbt-create -n NFD_DEV_251222_A9 [work_dir_name]  # work_dir_name is optional
+      cd <work_dir_name if you specified one, or NFD_DEV_251222_A9 otherwise>
       ```
 
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/alma9-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -81,7 +81,7 @@ Here are the suggested steps:
             if [[ "$use_very_latest_dunedaq_code" == "" ]]; then
                 cd appmodel; git checkout 9c4e69d5bb; cd ..
                 cd dfmodules; git checkout 12d4d8aec6; cd ..
-                cd daqsystemtest; git checkout 01239b1eee; cd ..
+                cd daqsystemtest; git checkout ec24f03e72; cd ..
             fi
             cd ..
         fi
