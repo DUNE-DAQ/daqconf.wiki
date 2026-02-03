@@ -106,7 +106,7 @@ Here are the suggested steps:
       dbt-workarea-env
       ```
 
-1. If you are running small-system tests that are not part of official data taking, set the ConnectivityService and `drunc` root controller ports in your local copy of the example configurations to random available port numbers.  This helps avoids conflicts between users running example systems on the same computer at the same time.
+1. If you are running software tests that are not part of official data taking, set the ConnectivityService and `drunc` root controller ports in your local copy of the example configurations to random available port numbers.  This helps avoids conflicts between users running test systems on the same computer at the same time.
    ```
    daqconf_set_connectivity_service_port local-1x1-config config/daqsystemtest/example-configs.data.xml
    daqconf_set_rc_controller_port local-1x1-config config/daqsystemtest/example-configs.data.xml
