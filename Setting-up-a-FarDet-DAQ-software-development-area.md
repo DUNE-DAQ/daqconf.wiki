@@ -101,7 +101,7 @@ Here are the suggested steps:
       cd $DBT_AREA_ROOT
       cd pythoncode
       git clone https://github.com/DUNE-DAQ/drunc.git
-      pip install drunc
+      pip install drunc/.
       cd $DBT_AREA_ROOT      
       dbt-workarea-env
       ```
