@@ -293,7 +293,6 @@ When running the DAQ system outside of CERN, metrics reports appear in the `info
 
 It is also possible to monitor the system using a [graphic interface](https://github.com/DUNE-DAQ/kafkaopmon/wiki/Graphic-operational-monitoring).
 
-<!--
 ### Steps to enable and view TRACE debug messages 
 
 Here are suggested steps for enabling and viewing debug messages in the TRACE memory buffer:
@@ -377,4 +376,3 @@ A couple of additional notes:
    * `toffM -n <TRACE NAME> <level>` disables the specified level for the specified TRACE name
    * `toffMg <level>` disables the specified level for *all* TRACE names
    * `tlvlM -n <TRACE name> <mask>` explicitly sets (and un-sets) the levels specified in the bitmask
--->
