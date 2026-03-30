@@ -2,8 +2,8 @@
 30-Mar-2026 - &#x1F53A; Work in progress! &#x1F53A;   Steps 1-8 in the first section have been verified to work.  The Reference Information, and the remaining sections, will be (re)verified soon.
 
 Reference information:
-* [CI Dashboard](https://dune-daq.github.io/daq-release/)
 * DUNE DAQ workflow statuses:
+    * [CI Dashboard](https://dune-daq.github.io/daq-release/)
     * [![Spack Nightly Workflow](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-nightly-release-alma9.yml/badge.svg)](https://github.com/DUNE-DAQ/daq-release/actions/workflows/build-nightly-release-alma9.yml) - Nightly build
     * [![Nightly Integration Test Workflow](https://github.com/DUNE-DAQ/daq-release/actions/workflows/integration_tests.yml/badge.svg)](https://github.com/DUNE-DAQ/daq-release/actions/workflows/integration_tests.yml) - Nightly integration tests
     * [![Nightly daq-buildtools Workflow](https://github.com/DUNE-DAQ/daq-release/actions/workflows/nightly-dbt-tests.yml/badge.svg)](https://github.com/DUNE-DAQ/daq-release/actions/workflows/nightly-dbt-tests.yml) - Checks of various `dbt` commands
