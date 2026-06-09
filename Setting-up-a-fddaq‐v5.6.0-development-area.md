@@ -130,9 +130,35 @@ Here are the suggested steps:
 
 There are a substantial number of integration/regression tests available.  They are located in the _integtest_ directory of several repositories, including _daqsystemtest_.  To run them, we can use the global bundle script (_dunedaq_integtest_bundle.sh_) or we can run them directly.
 
-The global bundle script has the word "bundle" in its name because it can be used to run many integration tests with one command.  It is referred to as the "global" bundle script because it provides access to the integration tests in all of the C++ repositories.  It has options that allow users to select which tests are run and the conditions under which they are run.  Please see this page for more information about this script.  Here is a summary of the currently available options:
+The global bundle script has the word "bundle" in its name because it can be used to run many integration tests with one command.  It is referred to as the "global" bundle script because it provides access to the integration tests in all of the C++ repositories.  It has options that allow users to select which tests are run and the conditions under which they are run.  Please see [text](https://github.com/DUNE-DAQ/daqsystemtest/blob/develop/docs/bundle_script_overview.md) for more information about this script.  Here is a summary of the options that are available in the _fddaq-v5.6.0_ version of this script:
 
 ```
+Usage:
+dunedaq_integtest_bundle.sh [option(s)]
+
+Options:
+    -h, --help : prints out usage information
+    -r <the list of repositories for which integtests will be run>
+       - this can be the name of a single repo; it defaults to "daqsystemtest"
+       - it can be a pipe-delimited string with a list of repos, e.g. 'dfmodules|trigger'
+       - it can have the special value of "all" - integtests in all repos will be run
+       - it can have the special value of "local" - integtests in locally-cloned repos will be run
+    -k, --include <pipe-delimited string to select the tests that will be run ('egrep -i' match to test name)>
+    -x, --exclude <pipe-delimited string to specify tests to be excluded ('egrep -i' match to test name)>
+    -n <number of times to run each individual test, default=1>
+    -N <number of times to run the full set of selected tests, default=1>
+    --stop-on-failure : causes the script to stop when one of the integtests reports a failure
+    --concise-output : suppresses run control and DAQApp messages in order to focus on test results
+    --tmpdir : specifies a root directory to use for test output, e.g. a directory instead of '/tmp'
+    --list-only : list the tests that match the requested patterns without running them
+    --pytest-options : string with one or more dunedaq-specific command-line options to pass to Pytest
+       - available options include the following:
+         --dunerc-path <path> : Path to DUNE run control. Default is to search in $PATH
+         --skip-resource-checks : Whether to skip the node resource (CPU/Memory) checks for this test
+         --process-manager-type <type> : The run control process manager type to use for this test, e.g. ssh-standalone
+         --dunerc-option <option-name> <option-value> : Repeatable, run control arguments without leading dashes
+             for example, --dunerc-option log-level debug
+       - example: --pytest-options "--skip-resource-checks --process-manager-type ssh-standalone --dunerc-option no-override-logs"
 ```
 
 If we want to run an integration test directly, we can use commands like the following:
