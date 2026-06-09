@@ -155,7 +155,7 @@ Here are the suggested steps:
 
    There are a substantial number of integration/regression tests available.  They are located in the _integtest_ directory of several repositories, including _daqsystemtest_.  To run them, we can use the global bundle script (_dunedaq_integtest_bundle.sh_) or we can run them directly.
 
-   The global bundle script has the word "bundle" in its name because it can be used to run many integration tests with one command.  It is referred to as the "global" bundle script because it provides access to the integration tests in all of the C++ repositories.  It has options that allow users to select which tests are run and the conditions under which they are run.  Please see [this page](https://github.com/DUNE-DAQ/daqsystemtest/blob/develop/docs/bundle_script_overview.md) for more information about this script.  Here is a summary of the options that are available in the _fddaq-v5.6.0_ version of this script:
+   The global bundle script has the word "bundle" in its name because it can be used to run many integration tests with one command.  It is referred to as the "global" bundle script because it provides access to the integration tests in all of the C++ repositories.  It has options that allow users to select which tests are run and the conditions under which they are run.  Please see [this page](https://github.com/DUNE-DAQ/daqsystemtest/blob/develop/docs/bundle_script_overview.md) for more information about this script.  Here is a summary of the options that are available in this script as of 09-June-2026:
 
    ```
    Usage:
@@ -168,15 +168,23 @@ Here are the suggested steps:
           - it can be a pipe-delimited string with a list of repos, e.g. 'dfmodules|trigger'
           - it can have the special value of "all" - integtests in all repos will be run
           - it can have the special value of "local" - integtests in locally-cloned repos will be run
+       -R <the list of repositories to be excluded>
+          - this can be the name of a single repo
+          - it can be a pipe-delimited string with a list of repos, e.g. 'dfmodules|trigger'
        -k, --include <pipe-delimited string to select the tests that will be run ('egrep -i' match to test name)>
        -x, --exclude <pipe-delimited string to specify tests to be excluded ('egrep -i' match to test name)>
+       --random-subset <count> : randomly picks the specified number of tests from the results of -r/-k/-x
+       --list-only : list the tests that match the requested patterns without running them
+       --verbosity <level> : requested level of console messages, in range 1-6, where 1 is least, 6 is DRUNC debug
+       --stop-on-failure : causes the script to stop when one of the integtests reports a failure
+       --tmpdir <dir> : specifies a root directory to use for test output, e.g. a directory instead of '/tmp'
+       --trigger-full-rc-output <phrase that will trigger the full printout of run control messages>
+          - the phrase can be a Python regex, which can be useful in handling colorized text
+       --concise-output : suppresses run control and DAQApp messages in order to focus on test results
+          - this is equivalent to "--verbosity 1", and this option may be removed at some point in time
        -n <number of times to run each individual test, default=1>
        -N <number of times to run the full set of selected tests, default=1>
-       --stop-on-failure : causes the script to stop when one of the integtests reports a failure
-       --concise-output : suppresses run control and DAQApp messages in order to focus on test results
-       --tmpdir : specifies a root directory to use for test output, e.g. a directory instead of '/tmp'
-       --list-only : list the tests that match the requested patterns without running them
-       --pytest-options : string with one or more dunedaq-specific command-line options to pass to Pytest
+       --pytest-options <options> : string with one or more dunedaq-specific command-line options to pass to Pytest
           - available options include the following:
             --dunerc-path <path> : Path to DUNE run control. Default is to search in $PATH
             --skip-resource-checks : Whether to skip the node resource (CPU/Memory) checks for this test
