@@ -130,7 +130,7 @@ Here are the suggested steps:
 
    There are a substantial number of integration/regression tests available.  They are located in the _integtest_ directory of several repositories, including _daqsystemtest_.  To run them, we can use the global bundle script (_dunedaq_integtest_bundle.sh_) or we can run them directly.
 
-   The global bundle script has the word "bundle" in its name because it can be used to run many integration tests with one command.  It is referred to as the "global" bundle script because it provides access to the integration tests in all of the C++ repositories.  It has options that allow users to select which tests are run and the conditions under which they are run.  Please see [text](https://github.com/DUNE-DAQ/daqsystemtest/blob/develop/docs/bundle_script_overview.md) for more information about this script.  Here is a summary of the options that are available in the _fddaq-v5.6.0_ version of this script:
+   The global bundle script has the word "bundle" in its name because it can be used to run many integration tests with one command.  It is referred to as the "global" bundle script because it provides access to the integration tests in all of the C++ repositories.  It has options that allow users to select which tests are run and the conditions under which they are run.  Please see [this page](https://github.com/DUNE-DAQ/daqsystemtest/blob/develop/docs/bundle_script_overview.md) for more information about this script.  Here is a summary of the options that are available in the _fddaq-v5.6.0_ version of this script:
 
    ```
    Usage:
