@@ -151,11 +151,53 @@ Here are the suggested steps:
    dbt-build --unittest
    ```
 
-1. Integration tests can be run straight from the release with
+1. Running integration tests
+
+   There are a substantial number of integration/regression tests available.  They are located in the _integtest_ directory of several repositories, including _daqsystemtest_.  To run them, we can use the global bundle script (_dunedaq_integtest_bundle.sh_) or we can run them directly.
+
+   The global bundle script has the word "bundle" in its name because it can be used to run many integration tests with one command.  It is referred to as the "global" bundle script because it provides access to the integration tests in all of the C++ repositories.  It has options that allow users to select which tests are run and the conditions under which they are run.  Please see [this page](https://github.com/DUNE-DAQ/daqsystemtest/blob/develop/docs/bundle_script_overview.md) for more information about this script.  Here is a summary of the options that are available in the _fddaq-v5.6.0_ version of this script:
+
+   ```
+   Usage:
+   dunedaq_integtest_bundle.sh [option(s)]
+
+   Options:
+       -h, --help : prints out usage information
+       -r <the list of repositories for which integtests will be run>
+          - this can be the name of a single repo; it defaults to "daqsystemtest"
+          - it can be a pipe-delimited string with a list of repos, e.g. 'dfmodules|trigger'
+          - it can have the special value of "all" - integtests in all repos will be run
+          - it can have the special value of "local" - integtests in locally-cloned repos will be run
+       -k, --include <pipe-delimited string to select the tests that will be run ('egrep -i' match to test name)>
+       -x, --exclude <pipe-delimited string to specify tests to be excluded ('egrep -i' match to test name)>
+       -n <number of times to run each individual test, default=1>
+       -N <number of times to run the full set of selected tests, default=1>
+       --stop-on-failure : causes the script to stop when one of the integtests reports a failure
+       --concise-output : suppresses run control and DAQApp messages in order to focus on test results
+       --tmpdir : specifies a root directory to use for test output, e.g. a directory instead of '/tmp'
+       --list-only : list the tests that match the requested patterns without running them
+       --pytest-options : string with one or more dunedaq-specific command-line options to pass to Pytest
+          - available options include the following:
+            --dunerc-path <path> : Path to DUNE run control. Default is to search in $PATH
+            --skip-resource-checks : Whether to skip the node resource (CPU/Memory) checks for this test
+            --process-manager-type <type> : The run control process manager type to use for this test, e.g. ssh-standalone
+            --dunerc-option <option-name> <option-value> : Repeatable, run control arguments without leading dashes
+                for example, --dunerc-option log-level debug
+          - example: --pytest-options "--skip-resource-checks --process-manager-type ssh-standalone --dunerc-option no-override-logs"
+   ```
+
+   If we want to run an integration test directly, we can use commands like the following:
+
    ```
    pytest -s ${DAQSYSTEMTEST_SHARE}/integtest/minimal_system_quick_test.py
    ```
-   In case of errors, a more verbose log can be found in the `/tmp/pytest-of-${USER}` directory.  `pytest` creates a new subdirectory for each of our integration/regression tests, so you will see subdirs with names like `pytest-1234`.  The application log files will be in "run" directories underneath those subdirs, e.g. `runcurrent`.  A quick short-hand is `cd /tmp/pytest-of-${USER}/pytest-current/runcurrent`.
+   or
+   ```
+   cd $DBT_AREA_ROOT/sourcecode/daqsystemtest/integtest
+   pytest -s minimal_system_quick_test.py
+   ```
+
+   In case of errors, log files from the bundle script and the DAQ processes can be found in the `/tmp/pytest-of-${USER}` directory.  `pytest` creates a new subdirectory for each of our integration/regression tests, so you will see subdirs with names like `pytest-1234`.  The application log files will be in "run" directories underneath those subdirs, e.g. `runcurrent`.  A quick short-hand is `cd /tmp/pytest-of-${USER}/pytest-current/runcurrent`.
 
 1. If developing `drunc` or `druncschema`, after these are cloned, run `pip install` in the corresponding `pythoncode` subdirectories. Run `dbt-workarea-env` in the root of the working directory. 
 
@@ -272,16 +314,6 @@ Once you have the binary file, you can examine it with tools like Linux `od` (oc
 od -x dataset1.bin
 ```
 
-### Running integration tests
-
-There are several integration tests available in the _integtest_ directory of the _daqsystemtest_ package.  To run them, we suggest adding the _daqsystemtest_ package to your software area (if not already done), `cd $DBT_AREA_ROOT/sourcecode/daqsystemtest/integtest`, and cat the README file to view the suggestions listed within it. To run a test, type
-```python
-pytest -s <test_name>
-```
-For example,
-```python
-pytest -s minimal_system_quick_test.py
-```
 
 ### Monitoring the system
 
@@ -292,7 +324,7 @@ When running the DAQ system outside of CERN, metrics reports appear in the `info
     * edit `opmon_collated.json`
 * Note that when we run the system multiple times from the same directory, the file-based metrics are added to existing files for each new run.  So, it is possible to have metrics from different, widely-separated-in-time, runs in the same opmon files.
 
-It is also possible to monitor the system using a [graphic interface](https://github.com/DUNE-DAQ/kafkaopmon/wiki/Graphic-operational-monitoring).
+When running the system at EHN1, we typically monitor the system using a [graphic interface](https://github.com/DUNE-DAQ/kafkaopmon/wiki/Graphic-operational-monitoring).
 
 ### Steps to enable and view TRACE debug messages 
 
