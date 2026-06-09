@@ -71,7 +71,18 @@ Here are the suggested steps:
    dbt-workarea-env
    ```
 
-1. Set the ConnectivityService and drunc root controller ports in your local copy of the example configurations to random available port numbers. This helps avoids conflicts between users running example systems on the same computer at the same time.
+   1. If you clone a Python package into your software area, it is recommended that you do that in the pythoncode subdirectory.  For example:
+
+      ```
+      cd $DBT_AREA_ROOT
+      cd pythoncode
+      git clone https://github.com/DUNE-DAQ/drunc.git
+      pip install drunc/.  # remember to include the dot! (or at least the slash)
+      cd $DBT_AREA_ROOT      
+      dbt-workarea-env
+      ```
+
+1. If you are running software tests that are not part of official data taking, set the ConnectivityService and `drunc` root controller ports in your local copy of the example configurations to random available port numbers.  This helps avoids conflicts between users running test systems on the same computer at the same time.
    ```
    daqconf_set_connectivity_service_port local-1x1-config config/daqsystemtest/example-configs.data.xml
    daqconf_set_rc_controller_port local-1x1-config config/daqsystemtest/example-configs.data.xml
