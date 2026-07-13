@@ -351,7 +351,7 @@ Here are suggested steps for enabling and viewing debug messages in the TRACE me
 * enable levels with `tonM -n <TRACE NAME> <level>`
    * for example, `tonM -n DataWriter DEBUG+5` (where "5" is the level that you see in the `TLOG_DEBUG` statement in the C++ code)
 * re-run `tlvls` to confirm that the expected level is now set
-* re-run the application
+* re-run the demo DAQ system
 * view the TRACE messages using `tshow | tdelta -ct 1 | more`
    * note that the messages are displayed in reverse time order
 
