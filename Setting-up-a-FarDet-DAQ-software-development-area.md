@@ -337,65 +337,12 @@ When running the system at EHN1, we typically monitor the system using a [graphi
 ### Steps to enable and view TRACE debug messages 
 
 Here are suggested steps for enabling and viewing debug messages in the TRACE memory buffer:
-* set up your software area, if needed (e.g. `cd <work_dir>; source ./dbt-env.sh ; dbt-workarea-env`)
+* set up your software area, if needed (e.g. `cd <work_dir>; source ./env.sh ; dbt-workarea-env`)
 * `export TRACE_FILE=$DBT_AREA_ROOT/log/${USER}_dunedaq.trace`
-   * this tells TRACE which file on disk to use for its memory buffer, and in this way, enables TRACE in your shell environment and in subsequent runs of the system with `nanorc`.
-* edit your the OKS session that you are using to add the TRACE_FILE env var to the `drunc` environment:
-   * the highlighted lines in the following snippet of a config.data.xml file should be added (with the appropriate value for TRACE_FILE for your software area)
-
-      <details>
-         <summary>Session snippet: (expand this section to see the snippet)</summary>
-
-      ```
-      <obj class="Session" id="mdapp-basic-session">
-       <attr name="use_connectivity_server" type="bool" val="1"/>
-       <attr name="connectivity_service_interval_ms" type="u32" val="2000"/>
-       <attr name="data_request_timeout_ms" type="u32" val="1000"/>
-       <attr name="data_rate_slowdown_factor" type="u32" val="1"/>
-       <rel name="environment">
-        <ref class="Variable" id="session-env-session-name-0"/>
-        <ref class="Variable" id="session-env-session-name-1"/>
-        <ref class="Variable" id="session-env-ers-verb"/>
-        <ref class="Variable" id="session-env-ers-info"/>
-        <ref class="Variable" id="session-env-ers-warning"/>
-        <ref class="Variable" id="session-env-ers-error"/>
-        <ref class="Variable" id="session-env-ers-fatal"/>
-        <ref class="Variable" id="session-env-connectivity-server"/>
-        <ref class="Variable" id="session-env-connectivity-port"/>
-        <ref class="Variable" id="daqapp-cli-configuration"/>
-        <ref class="Variable" id="session-env-trace_file"/>   ### add a line like this ###
-       </rel>
-       <rel name="disabled">
-       </rel>
-       <rel name="segment" class="Segment" id="root-segment"/>
-       <rel name="infrastructure_applications">
-        <ref class="ConnectionService" id="local-connection-server"/>
-        <ref class="OpMonService" id="local-opmon-application-service"/>
-       </rel>
-       <rel name="detector_configuration" class="DetectorConfig" id="dummy-detector"/>
-      </obj>
-
-      ...
-
-      <obj class="Variable" id="session-env-ers-warning">
-       <attr name="name" type="string" val="DUNEDAQ_ERS_WARNING"/>
-       <attr name="value" type="string" val="erstrace,throttle,lstdout"/>
-      </obj>
-
-      <obj class="Variable" id="session-env-trace_file">  ### add these 4 lines, also ###
-       <attr name="name" type="string" val="TRACE_FILE"/>
-       <attr name="value" type="string" val="/home/nfs/biery/dunedaq/16SepFDv5Test_0858/log/biery_dunedaq.trace"/>
-      </obj>
-
-      <obj class="Variable" id="session-env-session-name-0">
-       <attr name="name" type="string" val="DUNEDAQ_PARTITION"/>
-       <attr name="value" type="string" val="mdapp-basic-session"/>
-      </obj>
-      ```
-
-      </details>
-
-* run the application using the `nanorc` commands described above
+   * this tells TRACE which file on disk to use for its memory buffer, and in this way, enables TRACE in your shell environment and in subsequent runs of the system with `drunc`.
+* modify your the OKS session that you are using to add the TRACE_FILE env var to the `drunc` environment.  There is a script available to do this:
+   * `daqconf_set_session_env_var local-1x1-config config/daqsystemtest/example-configs.data.xml TRACE_FILE $TRACE_FILE`
+* run the application using the `drunc` commands described above
    * this populates the list of already-enabled TRACE levels so that you can view them in the next step
 * run `tlvls`
    * this command outputs a list of all the TRACE names that are currently known, and which levels are enabled for each name
