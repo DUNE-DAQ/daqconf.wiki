@@ -349,11 +349,13 @@ Here are suggested steps for enabling and viewing debug messages in the TRACE me
    * TRACE names allow us to group related messages, and these names typically correspond to the name of the C++ source file
    * the bitmasks that are relevant for the TRACE memory buffer are the ones in the "maskM" column
 * enable levels with `tonM -n <TRACE NAME> <level>`
-   * for example, `tonM -n DataWriter DEBUG+5` (where "5" is the level that you see in the `TLOG_DEBUG` statement in the C++ code)
+   * for example, `tonM -n DataWriterModule DEBUG+5` (where "5" is the level that you see in the `TLOG_DEBUG` statement in the C++ code)
 * re-run `tlvls` to confirm that the expected level is now set
+   * e.g. `tlvls | grep DataWriter`
 * re-run the demo DAQ system
 * view the TRACE messages using `tshow | tdelta -ct 1 | more`
    * note that the messages are displayed in reverse time order
+   * e.g. `tshow | tdelta -ct 1 | grep DataWriterModule | head`
 
 A couple of additional notes:
 * For debug statements in our code that look like `TLOG_DEBUG(5) << "test, test";`, we would enable the output of those messages using a shell command like `tonM -n <TRACE_NAME> DEBUG+5`.  A couple of notes on this...
