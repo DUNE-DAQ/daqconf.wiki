@@ -342,8 +342,8 @@ Here are suggested steps for enabling and viewing debug messages in the TRACE me
    * this tells TRACE which file on disk to use for its memory buffer, and in this way, enables TRACE in your shell environment and in subsequent runs of the system with `drunc`.
 * modify the OKS session that you are using to add the TRACE_FILE env var to the `drunc` environment.  There is a script available to do this.  Here is an example of modifying the `local-1x1-config` OKS session in the `daqsystemtest` example configs:
    * `daqconf_set_session_env_var local-1x1-config config/daqsystemtest/example-configs.data.xml TRACE_FILE $TRACE_FILE`
-* run the application using the `drunc` commands described above
-   * this populates the list of already-enabled TRACE levels so that you can view them in the next step
+* run a demo DAQ system using the `drunc` commands described above
+   * this populates the list of available TRACE names so that you can view them in the next step
 * run `tlvls`
    * this command outputs a list of all the TRACE names that are currently known, and which levels are enabled for each name
    * TRACE names allow us to group related messages, and these names typically correspond to the name of the C++ source file
