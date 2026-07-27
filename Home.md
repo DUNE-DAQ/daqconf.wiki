@@ -3,6 +3,6 @@
 
 Developer Notes:
 * [[Setting up a FarDet DAQ software development area]]
-* [[Setting up a fddaq‐v5.6.1 software area]]
+* [[Setting up a fddaq‐v5.6.2 software area]]
 * [[Setting up a fddaq‐v5.5.0 software area]]
 * [Instructions for setting up an fddaq-v4.4.8 software area](https://github.com/DUNE-DAQ/daqconf/wiki/Setting-up-a-fddaq%E2%80%90v4.4.8-software-area)
