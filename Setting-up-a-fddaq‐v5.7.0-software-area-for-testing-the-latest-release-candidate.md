@@ -38,7 +38,7 @@ Here are the suggested steps:
       setup_dbt latest
       dbt-create -b candidate fddaq-v5.7.0-rc1-a9 [work_dir_name]  # work_dir_name is optional
       cd <work_dir_name if you specified one, or fddaq-v5.7.0-rc1-a9-1 otherwise>
-      # or dbt-setup-release fddaq-v5.7.0-rc1-a9
+      # or dbt-setup-release -b candidate fddaq-v5.7.0-rc1-a9
       ```
 
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/alma9-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
