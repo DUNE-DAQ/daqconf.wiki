@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area for v5.7.0 development based on a recent nightly build
-23-Aug-2026 - &#x1F53A; Work in progress! &#x1F53A;   Steps 1-8 in the first section have been verified to work.  The Reference Information, and the remaining sections, will be (re)verified soon.
+11-Sep-2026 - &#x1F53A; Work in progress! &#x1F53A;   Steps 1-8 in the first section have been verified to work.  The Reference Information, and the remaining sections, will be (re)verified soon.
 
 Reference information:
 * DUNE DAQ workflow statuses:
@@ -41,8 +41,8 @@ Here are the suggested steps:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest
-      dbt-create -n NFD_DEV_260823_A9 [work_dir_name]  # work_dir_name is optional
-      cd <work_dir_name if you specified one, or NFD_DEV_260823_A9 otherwise>
+      dbt-create -n NFD_DEV_260911_A9 [work_dir_name]  # work_dir_name is optional
+      cd <work_dir_name if you specified one, or NFD_DEV_260911_A9 otherwise>
       ```
 
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/alma9-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -80,9 +80,9 @@ Here are the suggested steps:
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/daqsystemtest.git -b develop
             if [[ "$use_very_latest_dunedaq_code" == "" ]]; then
-                cd appmodel; git checkout 23282436cd; cd ..
-                cd dfmodules; git checkout 9b1fbc2147; cd ..
-                cd daqsystemtest; git checkout 0386a71281; cd ..
+                cd appmodel; git checkout 187dc98791; cd ..
+                cd dfmodules; git checkout ca0d31f42c; cd ..
+                cd daqsystemtest; git checkout c2f8fec13b; cd ..
             fi
             cd ..
         fi
