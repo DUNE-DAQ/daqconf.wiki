@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area for v5.8.0 development based on a recent nightly build
-11-Sep-2026 - &#x1F53A; Work in progress! &#x1F53A;   Steps 1-8 in the first section have been verified to work.  The Reference Information, and the remaining sections, will be (re)verified soon.
+19-Sep-2026 - &#x1F53A; Work in progress! &#x1F53A;   Steps 1-8 in the first section have been verified to work.  The Reference Information, and the remaining sections, will be (re)verified soon.
 
 Reference information:
 * DUNE DAQ workflow statuses:
