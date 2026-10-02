@@ -1,5 +1,5 @@
 ## Instructions for setting up a Far Detector software area for testing fddaq-v5.7.0 release candidates
-19-Sep-2026 - &#x1F53A; Work in progress! &#x1F53A;   Steps 1-8 in the first section have been verified to work.  The Reference Information, and the remaining sections, will be (re)verified soon.
+02-Oct-2026 - &#x1F53A; Work in progress! &#x1F53A;   Steps 1-8 in the first section have been verified to work.  The Reference Information, and the remaining sections, will be (re)verified soon.
 
 Reference information:
 * general development: [software development workflow](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/development_workflow_gitflow/#phase-1-active-development-period), [DUNE DAQ Software Style Guide](https://dune-daq-sw.readthedocs.io/en/latest/packages/styleguide/)
@@ -15,7 +15,7 @@ Reference information:
 
 Here are the suggested steps:
 
-1. create a new software area based on the v5.7.0 candidate build (see step 1.v for the exact `dbt-create` command to use)
+1. create a new software area based on the v5.7.0 stable release (see step 1.v for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
    1. If you are using one of the _np04daq_ computers, and need to interact with GitHub servers (e.g clone packages), add the following lines to your $HOME/.gitconfig file.  (Once you do this, there will be no need to activate the web proxy each time you want to run a git command that talks to the GitHub servers, and this means that you won't forget to disable it before running `drunc`...):
@@ -35,10 +35,10 @@ Here are the suggested steps:
       ```
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-      setup_dbt latest
-      dbt-create -b candidate fddaq-v5.7.0-rc3-a9 [work_dir_name]  # work_dir_name is optional
-      cd <work_dir_name if you specified one, or fddaq-v5.7.0-rc3-a9 otherwise>
-      # or dbt-setup-release -b candidate fddaq-v5.7.0-rc3-a9
+      setup_dbt fddaq-v5.7.0
+      dbt-create -b stable fddaq-v5.7.0-a9 [work_dir_name]  # work_dir_name is optional
+      cd <work_dir_name if you specified one, or fddaq-v5.7.0-a9 otherwise>
+      # or dbt-setup-release -b candidate fddaq-v5.7.0-a9
       ```
 
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/alma9-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
